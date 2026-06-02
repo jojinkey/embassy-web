@@ -1,0 +1,136 @@
+/* ============================================================
+   THE EMBASSY CATERING — TYPOGRAPHY SYSTEM
+   Phase 0 — LOCKED.
+   ============================================================ */
+
+/* ── DISPLAY / HEADLINE CLASSES ── */
+
+.type-hero {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-hero);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.type-h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-h1);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.type-h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-h2);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.type-h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-h3);
+  line-height: 1.2;
+}
+
+.type-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: var(--text-script);
+  line-height: 1.1;
+}
+
+.type-editorial {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: var(--text-editorial);
+  line-height: 1.5;
+}
+
+.type-body-large {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-body-large);
+  line-height: 1.7;
+}
+
+.type-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-body);
+  line-height: 1.7;
+}
+
+.type-caption {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+
+.type-nav {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--text-nav);
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.type-button {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--text-button);
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.type-eyebrow {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--text-eyebrow);
+  line-height: 1;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+/* ── UTILITY COLOUR CLASSES ── */
+.color-crimson      { color: var(--heritage-crimson); }
+.color-white        { color: var(--pure-white); }
+.color-gold         { color: var(--estate-gold); }
+.color-ink          { color: var(--ink-black); }
+.color-parchment    { color: var(--ivory-parchment); }
+.color-obsidian     { color: var(--obsidian); }
+.color-parchment-72 { color: rgba(250,247,242,0.72); }
+.color-parchment-55 { color: rgba(250,247,242,0.55); }
+.color-gold-45      { color: rgba(201,168,76,0.45); }
+.color-ink-60       { color: rgba(26,26,26,0.6); }
+.color-ink-78       { color: rgba(26,26,26,0.78); }
+
+/* ── GLOBAL RESET TYPOGRAPHY DEFAULTS ── */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+p, span, a, li, label, input, textarea, select {
+  font-family: var(--font-body);
+}
+
+/* ── SELECTION HIGHLIGHT ── */
+::selection {
+  background: rgba(139,26,26,0.15);
+  color: var(--ink-black);
+}
