@@ -1,7 +1,3 @@
-/* ============================================================
-   THE EMBASSY CATERING — GLOBAL STYLES
-   ============================================================ */
-
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -9,21 +5,33 @@
 }
 
 html {
-  scroll-behavior: auto; /* Lenis handles smooth scroll */
+  scroll-behavior: auto;
   overflow-x: hidden;
 }
 
 body {
-  background-color: var(--obsidian);
-  color: var(--ivory-parchment);
+  background-color: var(--color-white);
+  color: var(--color-text-dark);
   font-family: var(--font-body);
   font-weight: 400;
   line-height: 1.7;
   overflow-x: hidden;
-  cursor: none; /* Custom cursor active */
+  cursor: none;
 }
 
-/* ── CUSTOM CURSOR ── */
+/* CURSOR */
+.custom-pointer {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background-color: var(--color-red-accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+}
+
 .cursor-spotlight {
   position: fixed;
   top: 0;
@@ -33,23 +41,312 @@ body {
   pointer-events: none;
   z-index: var(--z-cursor);
   transform: translate(-50%, -50%);
+
   background: radial-gradient(
     circle,
-    rgba(139,26,26,0.09) 0%,
+    rgba(177, 18, 38, 0.08) 0%,
     transparent 65%
   );
+
   transition: transform 0.7s var(--ease-embassy);
+
   will-change: transform;
 }
 
-/* ── CONTAINER ── */
+/* LAYOUT */
 .container {
   width: 100%;
   max-width: var(--container-max);
+
   margin-left: auto;
   margin-right: auto;
+
   padding-left: var(--space-3xl);
   padding-right: var(--space-3xl);
+}
+
+.section {
+  position: relative;
+
+  padding-top: var(--section-gap-desktop);
+  padding-bottom: var(--section-gap-desktop);
+}
+
+/* ALTERNATING SECTIONS */
+.section-white-red {
+  position: relative;
+
+  background: var(--section-white-bg) !important;
+
+  color: var(--color-red-premium) !important;
+
+  overflow: hidden;
+}
+
+.section-red-white {
+  position: relative;
+
+  background: #B11226 !important;
+
+  color: var(--color-white) !important;
+
+  overflow: hidden;
+}
+
+.section-white-red::before,
+.section-red-white::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+.section-white-red::before {
+  background:
+    radial-gradient(
+      circle at 35% 45%,
+      rgba(177,18,38,0.08),
+      transparent 55%
+    );
+}
+
+.section-red-white::before {
+  background:
+    radial-gradient(
+      circle at 70% 30%,
+      rgba(255,255,255,0.12),
+      transparent 55%
+    );
+}
+
+.section-white-red > *,
+.section-red-white > * {
+  position: relative;
+  z-index: 1;
+}
+
+.section-white-red h1,
+.section-white-red h2,
+.section-white-red h3,
+.section-white-red p,
+.section-white-red span,
+.section-white-red a,
+.section-red-white h1,
+.section-red-white h2,
+.section-red-white h3,
+.section-red-white p,
+.section-red-white span,
+.section-red-white a {
+  color: inherit;
+}
+
+/* NAVBAR */
+header {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+nav[aria-label="Main navigation"] {
+  background: #B11226 !important;
+
+  border-bottom:
+    1px solid rgba(255,255,255,0.12) !important;
+
+  color: #FFFFFF !important;
+}
+
+nav[aria-label="Main navigation"] a {
+  color: #FFFFFF !important;
+}
+
+nav[aria-label="Main navigation"] a:hover {
+  color: #FFFFFF !important;
+}
+
+nav[aria-label="Main navigation"] button span {
+  background: #FFFFFF !important;
+}
+
+/* FOOTER FIX */
+footer nav,
+#moment-07-departure nav {
+  background: transparent !important;
+
+  background-image: none !important;
+
+  border: none !important;
+
+  box-shadow: none !important;
+
+  backdrop-filter: none !important;
+
+  -webkit-backdrop-filter: none !important;
+}
+
+/* GLOBAL INTERACTION */
+nav a,
+header a,
+button,
+a[class*="Button"],
+[class*="button"] {
+  cursor: none !important;
+
+  transition:
+    all var(--dur-hover) var(--ease-embassy);
+}
+
+/* BUTTONS */
+.luxury-btn-red {
+  background:
+    linear-gradient(
+      135deg,
+      #B11226 0%,
+      #A30000 45%,
+      #8B0000 100%
+    ) !important;
+
+  color: #FFFFFF !important;
+
+  border:
+    1px solid rgba(255,255,255,0.12) !important;
+
+  transition:
+    all 0.35s var(--ease-embassy) !important;
+
+  box-shadow:
+    0 14px 42px rgba(163,0,0,0.28);
+}
+
+.luxury-btn-red:hover {
+  transform:
+    translateY(-2px) scale(1.02);
+
+  box-shadow:
+    0 20px 58px rgba(163,0,0,0.38);
+}
+
+.luxury-btn-white {
+  background: #FFFFFF !important;
+
+  color: var(--color-red-premium) !important;
+
+  border:
+    1px solid rgba(255,255,255,0.55) !important;
+
+  transition:
+    all 0.35s var(--ease-embassy) !important;
+}
+
+.luxury-btn-white:hover {
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 14px 42px rgba(255,255,255,0.24);
+}
+
+/* BRAND INTELLIGENCE BUTTON */
+.brand-intelligence-btn {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  height: 46px;
+
+  padding: 0 28px;
+
+  background: #B11226 !important;
+
+  color: #FFFFFF !important;
+
+  text-decoration: none;
+
+  border:
+    1px solid rgba(255,255,255,0.14);
+
+  border-radius: 999px;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  transition: all 0.35s ease;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.16);
+
+  backdrop-filter: blur(10px);
+
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.brand-intelligence-btn:hover {
+  transform:
+    translateY(-2px);
+
+  background: #B11226 !important;
+
+  color: #FFFFFF !important;
+
+  box-shadow:
+    0 16px 42px rgba(0,0,0,0.22);
+}
+
+/* HERO MARQUEE */
+.luxury-marquee-track {
+  display: flex;
+
+  align-items: center;
+
+  gap: 44px;
+
+  width: max-content;
+
+  padding-left: 44px;
+
+  animation:
+    luxuryMarquee 18s linear infinite;
+}
+
+@keyframes luxuryMarquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* CARDS */
+[class*="card"],
+[class*="Card"],
+[class*="panel"] {
+  border-radius: 24px;
+}
+
+.underline-draw::after {
+  background: currentColor;
+}
+
+/* FOCUS */
+:focus-visible {
+  outline:
+    2px solid var(--color-red-premium);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .brand-intelligence-btn {
+    display: none !important;
+  }
 }
 
 @media (max-width: 768px) {
@@ -57,145 +354,9 @@ body {
     padding-left: var(--space-lg);
     padding-right: var(--space-lg);
   }
-}
 
-/* ── READING COLUMN ── */
-.reading-col {
-  max-width: var(--reading-max);
-}
-
-/* ── CLIP OVERFLOW WRAPPER (for line-by-line reveals) ── */
-.clip-overflow {
-  overflow: hidden;
-  display: block;
-}
-
-/* ── SECTION SPACING ── */
-.section {
-  padding-top: var(--section-gap-desktop);
-  padding-bottom: var(--section-gap-desktop);
-}
-
-@media (max-width: 768px) {
   .section {
     padding-top: var(--section-gap-mobile);
     padding-bottom: var(--section-gap-mobile);
   }
-}
-
-/* ── FOCUS RING — GOLD 2px — NEVER REMOVED ── */
-:focus-visible {
-  outline: 2px solid var(--estate-gold);
-  outline-offset: 4px;
-}
-
-/* ── IMAGE DEFAULTS ── */
-img, video {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-/* ── LINK RESET ── */
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* ── ATMOSPHERIC BACKGROUND BREATHE — used in hero & Moment 04 ── */
-@keyframes bgBreathe {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.7;
-    transform: scale(1.07);
-  }
-}
-
-@keyframes bgBreatheSlow {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.7;
-    transform: scale(1.05);
-  }
-}
-
-/* ── GOLD SHIMMER — diagonal band passes across hero every 8s ── */
-@keyframes goldShimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
-/* ── SCAN LINE — imperceptible, subliminal ── */
-@keyframes scanLine {
-  0%   { top: -1px; opacity: 0; }
-  5%   { opacity: 1; }
-  95%  { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
-}
-
-/* ── SCROLL INDICATOR — draining gold ── */
-@keyframes scrollDrain {
-  0%   { transform: translateY(-100%); }
-  100% { transform: translateY(100%); }
-}
-
-/* ── KEN BURNS — slow zoom and pan for Moment 06 ── */
-@keyframes kenBurns {
-  0%   { transform: scale(1) translateY(0); }
-  50%  { transform: scale(1.08) translateY(-2%); }
-  100% { transform: scale(1) translateY(2%); }
-}
-
-/* ── MARQUEE — for mobile trust strip ── */
-@keyframes marquee {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-/* ── UNDERLINE DRAW — hover text links ── */
-.underline-draw {
-  position: relative;
-  display: inline-block;
-}
-.underline-draw::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--estate-gold);
-  transition: width var(--dur-hover) var(--ease-heritage);
-}
-.underline-draw:hover::after {
-  width: 100%;
-}
-
-/* ── VISUALLY HIDDEN (for SEO/A11y) ── */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0,0,0,0);
-  white-space: nowrap;
-  border-width: 0;
-}
-
-/* ── REDUCED MOTION ── */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  html { scroll-behavior: auto !important; }
 }

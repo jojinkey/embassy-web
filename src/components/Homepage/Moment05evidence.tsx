@@ -2,11 +2,6 @@
 
 import React, { useRef, useEffect } from 'react';
 
-/**
- * Moment 05 — THE EVIDENCE (One Testimonial)
- * One quote. One name. No carousel. No "what our clients say" header.
- * [ANIM_QUOTE-REVEAL_split-text-line-stagger_1.4s_embassyReveal]
- */
 export default function Moment05Evidence() {
   const sectionRef = useRef<HTMLElement>(null);
   const quoteMarkRef = useRef<HTMLSpanElement>(null);
@@ -21,12 +16,10 @@ export default function Moment05Evidence() {
 
     const ease = 'cubic-bezier(0.16,1,0.3,1)';
 
-    // Initial hidden states
     [quoteMarkRef.current, attributionRef.current].forEach(el => {
-      if (el) { el.style.opacity = '0'; }
+      if (el) el.style.opacity = '0';
     });
 
-    // Headline lines — clip reveal
     [line1Ref.current, line2Ref.current].forEach(ref => {
       if (!ref) return;
       const inner = ref.querySelector('.quote-inner') as HTMLElement;
@@ -39,7 +32,6 @@ export default function Moment05Evidence() {
           if (entry.isIntersecting && !triggered.current) {
             triggered.current = true;
 
-            // Quote mark
             setTimeout(() => {
               if (quoteMarkRef.current) {
                 quoteMarkRef.current.style.transition = `opacity 0.8s ${ease}`;
@@ -47,7 +39,6 @@ export default function Moment05Evidence() {
               }
             }, 100);
 
-            // Line 1 — 0.18s stagger
             setTimeout(() => {
               const inner = line1Ref.current?.querySelector('.quote-inner') as HTMLElement;
               if (inner) {
@@ -56,16 +47,14 @@ export default function Moment05Evidence() {
               }
             }, 300);
 
-            // Line 2
             setTimeout(() => {
               const inner = line2Ref.current?.querySelector('.quote-inner') as HTMLElement;
               if (inner) {
                 inner.style.transition = `transform 1.4s ${ease}`;
                 inner.style.transform = 'translateY(0)';
               }
-            }, 480); // 300 + 180ms stagger
+            }, 480);
 
-            // Attribution
             setTimeout(() => {
               if (attributionRef.current) {
                 attributionRef.current.style.transition = `opacity 1.0s cubic-bezier(0.6,0,0.4,1)`;
@@ -75,7 +64,7 @@ export default function Moment05Evidence() {
           }
         });
       },
-      { threshold: 0.30 }
+      { threshold: 0.3 }
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
@@ -86,26 +75,19 @@ export default function Moment05Evidence() {
     <section
       id="moment-05-evidence"
       ref={sectionRef}
+      className="section-red-white"
       aria-label="A word from our guests"
       style={{
         position: 'relative',
         width: '100%',
         minHeight: '100vh',
-        background: 'var(--ivory-parchment)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         padding: 'var(--space-6xl) var(--space-lg)',
       }}
     >
-      <div
-        style={{
-          maxWidth: 720,
-          width: '100%',
-          textAlign: 'center',
-        }}
-      >
-        {/* Decorative opening quote glyph */}
+      <div style={{ maxWidth: 720, width: '100%', textAlign: 'center' }}>
         <span
           ref={quoteMarkRef}
           aria-hidden="true"
@@ -113,7 +95,7 @@ export default function Moment05Evidence() {
             opacity: 0,
             fontFamily: 'var(--font-script)',
             fontSize: 60,
-            color: 'rgba(201,168,76,0.4)',
+            color: 'rgba(255,255,255,0.45)',
             lineHeight: 1,
             display: 'block',
             marginBottom: 24,
@@ -122,12 +104,7 @@ export default function Moment05Evidence() {
           &#8220;
         </span>
 
-        {/* Quote Line 1 */}
-        <div
-          ref={line1Ref}
-          style={{ overflow: 'hidden' }}
-          aria-hidden="true"
-        >
+        <div ref={line1Ref} style={{ overflow: 'hidden' }} aria-hidden="true">
           <div
             className="quote-inner"
             style={{
@@ -135,7 +112,7 @@ export default function Moment05Evidence() {
               fontWeight: 400,
               fontStyle: 'italic',
               fontSize: 'clamp(28px, 3.2vw, 44px)',
-              color: 'var(--ink-black)',
+              color: 'var(--color-white)',
               lineHeight: 1.4,
               transform: 'translateY(110%)',
               willChange: 'transform',
@@ -145,12 +122,7 @@ export default function Moment05Evidence() {
           </div>
         </div>
 
-        {/* Quote Line 2 */}
-        <div
-          ref={line2Ref}
-          style={{ overflow: 'hidden' }}
-          aria-hidden="true"
-        >
+        <div ref={line2Ref} style={{ overflow: 'hidden' }} aria-hidden="true">
           <div
             className="quote-inner"
             style={{
@@ -158,7 +130,7 @@ export default function Moment05Evidence() {
               fontWeight: 400,
               fontStyle: 'italic',
               fontSize: 'clamp(28px, 3.2vw, 44px)',
-              color: 'var(--ink-black)',
+              color: 'var(--color-white)',
               lineHeight: 1.4,
               transform: 'translateY(110%)',
               willChange: 'transform',
@@ -168,13 +140,11 @@ export default function Moment05Evidence() {
           </div>
         </div>
 
-        {/* SR-accessible full quote */}
         <blockquote className="sr-only">
           <p>Piping hot food at four in the morning. And that too — with a smile.</p>
           <footer>— Shradha, Wedding Reception 2023</footer>
         </blockquote>
 
-        {/* Attribution */}
         <div
           ref={attributionRef}
           style={{
@@ -187,15 +157,7 @@ export default function Moment05Evidence() {
           }}
           aria-hidden="true"
         >
-          {/* Thin gold rule */}
-          <span
-            style={{
-              display: 'block',
-              width: 40,
-              height: 1,
-              background: 'var(--estate-gold)',
-            }}
-          />
+          <span style={{ display: 'block', width: 40, height: 1, background: 'rgba(255,255,255,0.55)' }} />
 
           <span
             style={{
@@ -204,7 +166,7 @@ export default function Moment05Evidence() {
               fontSize: 11,
               letterSpacing: '0.24em',
               textTransform: 'uppercase',
-              color: 'var(--ink-black)',
+              color: 'var(--color-white)',
               lineHeight: 1,
             }}
           >
@@ -218,7 +180,7 @@ export default function Moment05Evidence() {
               fontSize: 10,
               letterSpacing: '0.18em',
               textTransform: 'uppercase',
-              color: 'rgba(26,26,26,0.5)',
+              color: 'rgba(255,255,255,0.65)',
               lineHeight: 1,
               marginTop: -8,
             }}

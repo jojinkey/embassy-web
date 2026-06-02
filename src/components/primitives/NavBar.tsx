@@ -1,307 +1,371 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import BrandMark from './BrandMark';
 
 const NAV_LINKS = [
-  { label: 'Legacy',      href: '/legacy' },
-  { label: 'Weddings',    href: '/weddings' },
-  { label: 'Events',      href: '/events' },
-  { label: 'Gastronomy',  href: '/gastronomy' },
-  { label: 'Journal',     href: '/journal' },
+  { label: 'Legacy', href: '/legacy' },
+  { label: 'Weddings', href: '/weddings' },
+  { label: 'Events', href: '/events' },
+  { label: 'Gastronomy', href: '/gastronomy' },
+  { label: 'Journal', href: '/journal' },
 ];
 
-/**
- * NavBar — global navigation.
- * Transparent → solid on scroll past 80px.
- * Mobile: hamburger triggers NavOverlay.
- */
 export default function NavBar() {
   const [scrolled, setScrolled] = useState(false);
   const [overlayOpen, setOverlayOpen] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
+  const [logoSettled, setLogoSettled] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLogoSettled(true);
+    }, 1700);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 80);
+      setScrolled(window.scrollY > 40);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll when overlay is open
   useEffect(() => {
     document.body.style.overflow = overlayOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [overlayOpen]);
 
-  const navStyle: React.CSSProperties = {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    right: 0,
-    zIndex: 'var(--z-nav)' as any,
-    height: 72,
-    display: 'flex',
-    alignItems: 'center',
-    padding: '0 var(--space-3xl)',
-    background: scrolled
-      ? 'rgba(8,8,8,0.92)'
-      : 'transparent',
-    backdropFilter: scrolled ? 'blur(12px)' : 'none',
-    borderBottom: scrolled
-      ? '1px solid rgba(201,168,76,0.12)'
-      : '1px solid transparent',
-    transition: `
-      background 0.6s var(--ease-ceremonial),
-      border-color 0.6s var(--ease-ceremonial),
-      backdrop-filter 0.6s var(--ease-ceremonial)
-    `,
-  };
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [overlayOpen]);
 
   return (
     <>
       <nav
-        ref={navRef}
-        style={navStyle}
         aria-label="Main navigation"
-        role="navigation"
+        className="main-navigation"
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+
+          zIndex: 100,
+
+          height: 82,
+
+          display: 'flex',
+          alignItems: 'center',
+
+          padding: '0 34px',
+
+          background: '#B11226',
+
+          borderBottom: '1px solid rgba(255,255,255,0.10)',
+
+          boxShadow: scrolled
+            ? '0 10px 32px rgba(0,0,0,0.18)'
+            : '0 4px 18px rgba(0,0,0,0.08)',
+
+          transition: 'all 0.6s cubic-bezier(0.16,1,0.3,1)',
+        }}
       >
-        {/* Brand Mark */}
+        {/* LOGO */}
         <Link
           href="/"
-          aria-label="The Embassy Catering — Home"
-          style={{ textDecoration: 'none', flexShrink: 0 }}
+          aria-label="Home"
+          style={{
+            position: 'absolute',
+
+            top: '50%',
+
+            left: logoSettled ? '18px' : '50%',
+
+            transform: logoSettled
+              ? 'translateY(-50%) scale(0.88)'
+              : 'translate(-50%, -50%) scale(1.08)',
+
+            transformOrigin: 'center',
+
+            textDecoration: 'none',
+
+            zIndex: 20,
+
+            transition:
+              'left 1.2s cubic-bezier(0.16,1,0.3,1), transform 1.2s cubic-bezier(0.16,1,0.3,1)',
+          }}
         >
-          <BrandMark variant="light" size="sm" />
+          <BrandMark variant="dark" size="sm" />
         </Link>
 
-        {/* Desktop nav links — centred */}
+        {/* DESKTOP NAV */}
         <div
+          role="list"
           style={{
             flex: 1,
+
             display: 'flex',
             justifyContent: 'center',
-            gap: 40,
+            alignItems: 'center',
+
+            gap: 54,
+
+            paddingLeft: 180,
+
+            opacity: logoSettled ? 1 : 0,
+
+            transform: logoSettled
+              ? 'translateY(0)'
+              : 'translateY(10px)',
+
+            transition:
+              'opacity 0.8s ease 0.7s, transform 0.8s ease 0.7s',
           }}
-          role="list"
-          aria-label="Navigation links"
         >
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              role="listitem"
+              className="nav-desktop-link"
               style={{
                 fontFamily: 'var(--font-body)',
+
                 fontWeight: 500,
+
                 fontSize: 11,
-                letterSpacing: '0.22em',
+
+                letterSpacing: '0.24em',
+
                 textTransform: 'uppercase',
-                color: 'rgba(250,247,242,0.72)',
+
+                color: '#FFFFFF',
+
+                opacity: 0.92,
+
                 textDecoration: 'none',
-                transition: `color var(--dur-hover) var(--ease-heritage)`,
-                lineHeight: 1,
+
+                transition:
+                  'all 0.35s cubic-bezier(0.16,1,0.3,1)',
               }}
-              onMouseEnter={e => (e.currentTarget.style.color = 'var(--estate-gold)')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'rgba(250,247,242,0.72)')}
-              className="nav-desktop-link"
+              onMouseEnter={(e) => {
+                e.currentTarget.style.opacity = '1';
+                e.currentTarget.style.transform =
+                  'translateY(-2px)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.opacity = '0.92';
+                e.currentTarget.style.transform =
+                  'translateY(0)';
+              }}
             >
               {link.label}
             </Link>
           ))}
+
+          {/* BRAND INTELLIGENCE BUTTON */}
+          <Link
+            href="/embassy_catering_brand_intelligence.html"
+            target="_blank"
+            className="brand-intelligence-btn"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+
+              height: 46,
+
+              padding: '0 26px',
+
+              borderRadius: 999,
+
+              background: '#8B0000',
+
+              border: '1px solid rgba(255,255,255,0.12)',
+
+              color: '#FFFFFF',
+
+              textDecoration: 'none',
+
+              fontFamily: 'var(--font-body)',
+              fontWeight: 600,
+              fontSize: 10,
+
+              letterSpacing: '0.18em',
+              textTransform: 'uppercase',
+
+              transition:
+                'all 0.35s cubic-bezier(0.16,1,0.3,1)',
+
+              boxShadow:
+                '0 10px 24px rgba(0,0,0,0.18)',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform =
+                'translateY(-2px) scale(1.02)';
+
+              e.currentTarget.style.background =
+                '#980014';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform =
+                'translateY(0) scale(1)';
+
+              e.currentTarget.style.background =
+                '#8B0000';
+            }}
+          >
+            Brand Intelligence
+          </Link>
         </div>
 
-        {/* CTA — Book a Tasting */}
-        <Link
-          href="/book-a-tasting"
-          style={{
-            fontFamily: 'var(--font-body)',
-            fontWeight: 500,
-            fontSize: 10,
-            letterSpacing: '0.18em',
-            textTransform: 'uppercase',
-            color: 'var(--estate-gold)',
-            border: '1px solid rgba(201,168,76,0.45)',
-            padding: '10px 20px',
-            textDecoration: 'none',
-            transition: `
-              border-color var(--dur-hover) var(--ease-heritage),
-              color var(--dur-hover) var(--ease-heritage),
-              background var(--dur-hover) var(--ease-heritage)
-            `,
-            display: 'none', // hidden on mobile, shown via CSS below
-          }}
-          className="nav-cta"
-          onMouseEnter={e => {
-            e.currentTarget.style.background = 'rgba(201,168,76,0.08)';
-            e.currentTarget.style.borderColor = 'var(--estate-gold)';
-          }}
-          onMouseLeave={e => {
-            e.currentTarget.style.background = 'transparent';
-            e.currentTarget.style.borderColor = 'rgba(201,168,76,0.45)';
-          }}
-        >
-          Book a Tasting
-        </Link>
-
-        {/* Hamburger — mobile only */}
+        {/* MOBILE MENU */}
         <button
           onClick={() => setOverlayOpen(true)}
-          aria-label="Open navigation menu"
-          aria-expanded={overlayOpen}
-          aria-controls="nav-overlay"
+          className="nav-hamburger"
           style={{
             background: 'none',
             border: 'none',
-            cursor: 'pointer',
-            padding: '8px',
+
             display: 'flex',
             flexDirection: 'column',
-            gap: '5px',
+
+            gap: 5,
+
+            padding: 8,
+
             marginLeft: 'auto',
+
+            opacity: logoSettled ? 1 : 0,
           }}
-          className="nav-hamburger"
         >
           {[0, 1, 2].map((i) => (
             <span
               key={i}
               style={{
-                display: 'block',
                 width: 24,
                 height: 1,
-                background: 'var(--ivory-parchment)',
+
+                background: '#FFFFFF',
+
+                display: 'block',
               }}
             />
           ))}
         </button>
       </nav>
 
-      {/* Mobile Nav Overlay */}
       <NavOverlay
         open={overlayOpen}
         onClose={() => setOverlayOpen(false)}
         links={NAV_LINKS}
       />
 
-      {/* Responsive styles via style tag */}
       <style jsx>{`
-        @media (min-width: 900px) {
-          .nav-cta { display: inline-flex !important; }
-          .nav-hamburger { display: none !important; }
+        @media (max-width: 1100px) {
+          .brand-intelligence-btn {
+            display: none !important;
+          }
         }
+
+        @media (min-width: 900px) {
+          .nav-hamburger {
+            display: none !important;
+          }
+        }
+
         @media (max-width: 899px) {
-          .nav-desktop-link { display: none !important; }
+          nav {
+            height: 76px !important;
+            padding: 0 18px !important;
+          }
+
+          .nav-desktop-link {
+            display: none !important;
+          }
         }
       `}</style>
     </>
   );
 }
 
-/* ── NAV OVERLAY ── */
-interface NavOverlayProps {
+function NavOverlay({
+  open,
+  onClose,
+  links,
+}: {
   open: boolean;
   onClose: () => void;
   links: { label: string; href: string }[];
-}
-
-function NavOverlay({ open, onClose, links }: NavOverlayProps) {
-  const overlayStyle: React.CSSProperties = {
-    position: 'fixed',
-    inset: 0,
-    zIndex: 'calc(var(--z-nav) + 10)' as any,
-    background: 'var(--obsidian)',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 40,
-    opacity: open ? 1 : 0,
-    pointerEvents: open ? 'all' : 'none',
-    transition: `opacity 0.6s var(--ease-ceremonial)`,
-  };
-
+}) {
   return (
     <div
-      id="nav-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Navigation menu"
-      style={overlayStyle}
+      style={{
+        position: 'fixed',
+        inset: 0,
+
+        zIndex: 200,
+
+        background: '#B11226',
+
+        display: 'flex',
+        flexDirection: 'column',
+
+        justifyContent: 'center',
+        alignItems: 'center',
+
+        gap: 40,
+
+        opacity: open ? 1 : 0,
+
+        pointerEvents: open ? 'all' : 'none',
+
+        transition: 'opacity 0.6s ease',
+      }}
     >
-      {/* Close button */}
       <button
         onClick={onClose}
-        aria-label="Close navigation menu"
         style={{
           position: 'absolute',
           top: 24,
           right: 24,
+
           background: 'none',
           border: 'none',
+
+          color: '#FFFFFF',
+
+          fontSize: 34,
+
           cursor: 'pointer',
-          color: 'var(--ivory-parchment)',
-          fontSize: 28,
-          lineHeight: 1,
-          opacity: 0.6,
         }}
-        onMouseEnter={e => (e.currentTarget.style.opacity = '1')}
-        onMouseLeave={e => (e.currentTarget.style.opacity = '0.6')}
       >
         ×
       </button>
 
-      {/* Links */}
-      {links.map((link, i) => (
+      {links.map((link) => (
         <Link
           key={link.href}
           href={link.href}
           onClick={onClose}
           style={{
             fontFamily: 'var(--font-display)',
-            fontWeight: 500,
-            fontSize: 'clamp(32px, 8vw, 56px)',
-            color: open ? 'var(--ivory-parchment)' : 'transparent',
-            letterSpacing: '-0.01em',
-            lineHeight: 1.2,
+
+            fontSize: '48px',
+
+            color: '#FFFFFF',
+
             textDecoration: 'none',
-            opacity: open ? 1 : 0,
-            transform: open ? 'translateY(0)' : 'translateY(20px)',
-            transition: `
-              opacity 0.6s var(--ease-heritage) ${0.1 * i}s,
-              transform 0.6s var(--ease-heritage) ${0.1 * i}s,
-              color var(--dur-hover) var(--ease-heritage)
-            `,
           }}
-          onMouseEnter={e => (e.currentTarget.style.color = 'var(--estate-gold)')}
-          onMouseLeave={e => (e.currentTarget.style.color = 'var(--ivory-parchment)')}
         >
           {link.label}
         </Link>
       ))}
-
-      {/* Book a Tasting in overlay */}
-      <Link
-        href="/book-a-tasting"
-        onClick={onClose}
-        style={{
-          fontFamily: 'var(--font-body)',
-          fontWeight: 500,
-          fontSize: 11,
-          letterSpacing: '0.18em',
-          textTransform: 'uppercase',
-          color: 'var(--estate-gold)',
-          border: '1px solid rgba(201,168,76,0.45)',
-          padding: '14px 28px',
-          textDecoration: 'none',
-          opacity: open ? 1 : 0,
-          transition: `opacity 0.6s var(--ease-heritage) 0.5s`,
-          marginTop: 16,
-        }}
-      >
-        Book a Tasting
-      </Link>
     </div>
   );
 }

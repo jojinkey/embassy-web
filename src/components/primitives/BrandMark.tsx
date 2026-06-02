@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 type BrandMarkVariant = 'light' | 'dark';
 type BrandMarkSize = 'sm' | 'md' | 'lg';
@@ -11,112 +11,99 @@ interface BrandMarkProps {
   className?: string;
 }
 
-const sizes: Record<BrandMarkSize, { name: number; est: number; width: number }> = {
-  sm: { name: 16, est: 13, width: 140 },
-  md: { name: 20, est: 16, width: 180 },
-  lg: { name: 28, est: 20, width: 240 },
+const sizes: Record<BrandMarkSize, { width: number }> = {
+  sm: { width: 108 },
+  md: { width: 150 },
+  lg: { width: 215 },
 };
 
 export default function BrandMark({
-  variant = 'light',
   size = 'md',
   className = '',
 }: BrandMarkProps) {
-  const nameColor = variant === 'light' ? '#FAF7F2' : '#1A1A1A';
-  const goldColor = '#C9A84C';
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setMounted(true);
+    }, 120);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   const s = sizes[size];
 
   return (
     <div
       className={`brand-mark ${className}`}
       style={{
-        display: 'inline-flex',
-        flexDirection: 'column',
-        alignItems: 'flex-start',
-        gap: '2px',
+        position: 'relative',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         width: s.width,
-        userSelect: 'none',
+        maxWidth: '100%',
+        transition:
+          'transform 1.2s cubic-bezier(0.16,1,0.3,1), opacity 1.2s cubic-bezier(0.16,1,0.3,1)',
+        transform: mounted
+          ? 'translateY(0px) scale(1)'
+          : 'translateY(10px) scale(0.94)',
+        opacity: mounted ? 1 : 0,
       }}
     >
-      {/* Primary wordmark */}
-      <span
-        style={{
-          fontFamily: 'var(--font-display)',
-          fontWeight: 600,
-          fontSize: s.name,
-          letterSpacing: '0.18em',
-          textTransform: 'uppercase',
-          color: nameColor,
-          lineHeight: 1,
-          whiteSpace: 'nowrap',
-        }}
-      >
-        The Embassy
-      </span>
-
-      {/* Divider row with Est. 1948 */}
       <div
+        aria-hidden="true"
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          width: '100%',
+          position: 'absolute',
+          inset: '-14%',
+          background:
+            'radial-gradient(circle, rgba(177,18,38,0.08), transparent 72%)',
+          filter: 'blur(22px)',
+          pointerEvents: 'none',
+          animation: 'logoGlow 5s ease-in-out infinite',
         }}
-      >
-        {/* Left rule */}
-        <span
-          style={{
-            display: 'block',
-            height: '1px',
-            flex: 1,
-            background: `rgba(201,168,76,0.45)`,
-          }}
-        />
+      />
 
-        {/* Est. 1948 in Great Vibes */}
-        <span
-          style={{
-            fontFamily: 'var(--font-script)',
-            fontWeight: 400,
-            fontSize: s.est,
-            color: goldColor,
-            lineHeight: 1,
-            whiteSpace: 'nowrap',
-          }}
-        >
-          Est. 1948
-        </span>
-
-        {/* Right rule */}
-        <span
-          style={{
-            display: 'block',
-            height: '1px',
-            flex: 1,
-            background: `rgba(201,168,76,0.45)`,
-          }}
-        />
-      </div>
-
-      {/* Catering sub-label */}
-      <span
+      <img
+        src="/assets/embassy-logo.png"
+        alt="The Embassy Catering"
         style={{
-          fontFamily: 'var(--font-body)',
-          fontWeight: 500,
-          fontSize: 9,
-          letterSpacing: '0.30em',
-          textTransform: 'uppercase',
-          color: nameColor === '#FAF7F2'
-            ? 'rgba(250,247,242,0.55)'
-            : 'rgba(26,26,26,0.5)',
-          lineHeight: 1,
-          whiteSpace: 'nowrap',
           width: '100%',
-          textAlign: 'center',
+          height: 'auto',
+          objectFit: 'contain',
+          display: 'block',
+          position: 'relative',
+          zIndex: 2,
+          filter: 'drop-shadow(0 8px 20px rgba(163,0,0,0.10))',
+          animation: 'logoFloat 5s ease-in-out infinite',
         }}
-      >
-        Catering
-      </span>
+      />
+
+      <style jsx>{`
+        @keyframes logoFloat {
+          0%,
+          100% {
+            transform: translateY(0px);
+          }
+
+          50% {
+            transform: translateY(-2px);
+          }
+        }
+
+        @keyframes logoGlow {
+          0%,
+          100% {
+            opacity: 0.45;
+            transform: scale(1);
+          }
+
+          50% {
+            opacity: 0.9;
+            transform: scale(1.03);
+          }
+        }
+      `}</style>
     </div>
   );
 }
