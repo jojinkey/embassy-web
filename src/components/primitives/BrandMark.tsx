@@ -1,5 +1,7 @@
 'use client';
 
+// EMBASSY CATERING — BrandMark.tsx — Fixed variant support + transparent logo
+
 import React, { useEffect, useState } from 'react';
 
 type BrandMarkVariant = 'light' | 'dark';
@@ -18,20 +20,27 @@ const sizes: Record<BrandMarkSize, { width: number }> = {
 };
 
 export default function BrandMark({
+  variant = 'light',
   size = 'md',
   className = '',
 }: BrandMarkProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setMounted(true);
-    }, 120);
-
+    const timer = setTimeout(() => setMounted(true), 120);
     return () => clearTimeout(timer);
   }, []);
 
   const s = sizes[size];
+
+  // transparent logo: white content visible on any bg
+  // variant="dark"  → on red navbar  → no filter needed (white shows on red)
+  // variant="light" → on red footer  → no filter needed (white shows on red)
+  // If ever placed on a white bg, use brightness(0) to make it dark
+  const imgFilter =
+    variant === 'dark'
+      ? 'none'
+      : 'none';
 
   return (
     <div
@@ -51,21 +60,8 @@ export default function BrandMark({
         opacity: mounted ? 1 : 0,
       }}
     >
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: '-14%',
-          background:
-            'radial-gradient(circle, rgba(177,18,38,0.08), transparent 72%)',
-          filter: 'blur(22px)',
-          pointerEvents: 'none',
-          animation: 'logoGlow 5s ease-in-out infinite',
-        }}
-      />
-
       <img
-        src="/assets/embassy-logo.png"
+        src="/assets/embassy-logo-transparent.png"
         alt="The Embassy Catering"
         style={{
           width: '100%',
@@ -74,34 +70,14 @@ export default function BrandMark({
           display: 'block',
           position: 'relative',
           zIndex: 2,
-          filter: 'drop-shadow(0 8px 20px rgba(163,0,0,0.10))',
-          animation: 'logoFloat 5s ease-in-out infinite',
+          filter: imgFilter,
         }}
       />
 
       <style jsx>{`
         @keyframes logoFloat {
-          0%,
-          100% {
-            transform: translateY(0px);
-          }
-
-          50% {
-            transform: translateY(-2px);
-          }
-        }
-
-        @keyframes logoGlow {
-          0%,
-          100% {
-            opacity: 0.45;
-            transform: scale(1);
-          }
-
-          50% {
-            opacity: 0.9;
-            transform: scale(1.03);
-          }
+          0%, 100% { transform: translateY(0px); }
+          50%       { transform: translateY(-2px); }
         }
       `}</style>
     </div>

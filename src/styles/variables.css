@@ -1,44 +1,67 @@
+/* EMBASSY CATERING — src/styles/variables.css — Final Optimized June 8, 2026 */
+
 :root {
-  --color-primary: #A30000;
-  --color-secondary: #B11226;
+  /* ==========================================================================
+     COLOR SYSTEM — The Embassy Red & Monochromes (LOCKED)
+     ========================================================================== */
+  --color-primary: #B11226;
+  --color-secondary: #8B0000;
   --color-red-deep: #8B0000;
-  --color-red-premium: #A30000;
-  --color-red-accent: #B11226;
+  --color-red-premium: #B11226;
+  --color-red-accent: #A30000;
 
   --color-white: #FFFFFF;
-  --color-ivory: #FFFDF8;
-  --color-offwhite: #F8F8F8;
-  --color-soft-bg: #FFF5F5;
+  --color-ivory: #FFFFF0;
+  --color-offwhite: #FFF7F7;
+  --color-soft-bg: #F9F9F9;
 
   --color-text-dark: #1A1A1A;
-  --color-text-muted: #4A4A4A;
-  --color-border: #F3D6D6;
+  --color-text-muted: rgba(26, 26, 26, 0.65);
+  
+  --color-border: rgba(255, 255, 255, 0.22);
+  --color-border-dark: rgba(26, 26, 26, 0.12);
 
-  --section-red-bg: linear-gradient(135deg, #8B0000 0%, #A30000 45%, #B11226 100%);
-  --section-white-bg: linear-gradient(180deg, #FFFFFF 0%, #F8F8F8 100%);
+  /* ==========================================================================
+     GRADIENTS & OVERLAYS
+     ========================================================================== */
+  --section-red-bg: linear-gradient(135deg, #B11226 0%, #A30000 45%, #8B0000 100%);
+  --section-white-bg: linear-gradient(180deg, #FFFFFF 0%, #FFF7F7 40%, #FFFFFF 100%);
 
-  --shadow-deep: 0 32px 80px rgba(163, 0, 0, 0.18);
-  --shadow-card: 0 18px 45px rgba(163, 0, 0, 0.12);
-  --shadow-red: 0 20px 60px rgba(163, 0, 0, 0.18);
-  --shadow-white: 0 20px 60px rgba(255,255,255,0.16);
+  /* ==========================================================================
+     SHADOWS & DEPTH
+     ========================================================================== */
+  --shadow-deep: 0 32px 80px rgba(0, 0, 0, 0.32);
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --shadow-red: 0 8px 24px rgba(177, 18, 38, 0.25);
+  --shadow-white: 0 8px 24px rgba(255, 255, 255, 0.15);
 
-  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
+  /* ==========================================================================
+     TYPOGRAPHY STACK
+     ========================================================================== */
+  --font-display: 'Cormorant Garamond', serif;
   --font-script: 'Great Vibes', cursive;
-  --font-body: 'Jost', 'Inter', sans-serif;
+  --font-body: 'Jost', sans-serif;
 
-  --text-hero: clamp(48px, 7vw, 96px);
-  --text-h1: clamp(40px, 5.5vw, 72px);
-  --text-h2: clamp(32px, 4vw, 56px);
+  /* ==========================================================================
+     FLUID TYPOGRAPHY SCALE (Editorial Hierarchy)
+     ========================================================================== */
+  --text-stat: clamp(72px, 10vw, 140px);
+  --text-hero: clamp(48px, 6vw, 92px);
+  --text-h1: clamp(40px, 5vw, 80px);
+  --text-h2: clamp(28px, 3.2vw, 44px);
   --text-h3: clamp(24px, 2.4vw, 36px);
   --text-script: clamp(32px, 3.5vw, 56px);
   --text-editorial: clamp(20px, 1.8vw, 28px);
   --text-body-large: 18px;
   --text-body: 16px;
-  --text-caption: 13px;
+  --text-caption: 11px;
   --text-nav: 11px;
   --text-button: 11px;
   --text-eyebrow: 10px;
 
+  /* ==========================================================================
+     SPACING RHYTHM (Whitespace is prestige)
+     ========================================================================== */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
@@ -52,9 +75,10 @@
 
   --container-max: 1440px;
   --reading-max: 640px;
-  --section-gap-desktop: var(--space-6xl);
-  --section-gap-mobile: var(--space-4xl);
 
+  /* ==========================================================================
+     EASING & DURATIONS (Cinematic reveals, no bounce)
+     ========================================================================== */
   --dur-major-reveal: 1.5s;
   --dur-image-reveal: 1.8s;
   --dur-text-fade: 1s;
@@ -63,12 +87,11 @@
 
   --ease-embassy: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-heritage: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --ease-ceremonial: cubic-bezier(0.6, 0, 0.4, 1);
+  --ease-ceremonial: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --border-rule: 1px solid var(--color-primary);
-  --border-rule-subtle: 1px solid rgba(163, 0, 0, 0.28);
-  --border-rule-faint: 0.5px solid rgba(163, 0, 0, 0.18);
-
+  /* ==========================================================================
+     Z-INDEX SYSTEM
+     ========================================================================== */
   --z-base: 0;
   --z-content: 10;
   --z-overlay: 100;

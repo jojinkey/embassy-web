@@ -1,6 +1,7 @@
+// EMBASSY CATERING — src/app/page.tsx — Optimized June 8, 2026
 import type { Metadata } from 'next';
 import NavBar from '@/components/primitives/NavBar';
-import Moment01Hero from '@/components/Homepage/Moment01Hero';
+import Hero from '@/components/Homepage/Hero'; // Corrected import to match our optimized Moment 01 file
 import Moment02Whisper from '@/components/Homepage/Moment02Whisper';
 import Moment03Mastery from '@/components/Homepage/Moment03Mastery';
 import Moment04Scale from '@/components/Homepage/Moment04scale';
@@ -8,8 +9,9 @@ import Moment05Evidence from '@/components/Homepage/Moment05evidence';
 import Moment06Invitation from '@/components/Homepage/Moment06invitation';
 import Moment07Departure from '@/components/Homepage/Moment07departure';
 import LenisInit from '@/components/providers/LenisInit';
+import CustomCursor from '@/components/ui/CustomCursor';
 import CursorSpotlight from '@/components/ui/CursorSpotlight';
-import WhatsAppButton from '@/components/ui/WhatsappButton';
+import WhatsappButton from '@/components/ui/WhatsappButton';
 
 export const metadata: Metadata = {
   title: 'The Embassy Catering — Luxury Multi-Cuisine Catering Delhi NCR Since 1948',
@@ -37,19 +39,20 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      {/* Lenis smooth scroll + GSAP custom eases (client-side init) */}
+      {/* Scroll orchestration */}
       <LenisInit />
 
-      {/* Custom cursor spotlight */}
+      {/* Signature Interaction Layer */}
+      <CustomCursor />
       <CursorSpotlight />
 
-      {/* Global navigation */}
+      {/* Global Navigation */}
       <NavBar />
 
       {/* ─── THE SEVEN-MOMENT FILM ─── */}
       <main id="main-content" role="main">
         {/* 01 — ARRIVAL */}
-        <Moment01Hero />
+        <Hero />
 
         {/* 02 — THE WHISPER */}
         <Moment02Whisper />
@@ -70,8 +73,8 @@ export default function HomePage() {
       {/* 07 — THE DEPARTURE */}
       <Moment07Departure />
 
-      {/* Persistent WhatsApp button (hidden on hero for 4s, hidden on /contact & /book) */}
-      <WhatsAppButton />
+      {/* Persistent global CTA */}
+      <WhatsappButton />
     </>
   );
 }

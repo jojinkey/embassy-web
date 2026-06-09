@@ -1,3 +1,4 @@
+// EMBASSY CATERING — src/components/Homepage/Moment03Mastery.tsx — Optimized June 8, 2026
 'use client';
 
 import React, { useRef, useEffect } from 'react';
@@ -10,27 +11,27 @@ export default function Moment03Mastery() {
   const triggered = useRef(false);
 
   useEffect(() => {
+    // Respect accessibility constraints
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    // Initialize pre-animation states using strict easing tokens
     if (videoRef.current) {
       videoRef.current.style.opacity = '0';
-      videoRef.current.style.transition = `opacity 1.2s cubic-bezier(0.6,0,0.4,1)`;
+      videoRef.current.style.transition = 'opacity 1.5s var(--ease-embassy)';
     }
 
     if (textRef.current) {
       textRef.current.style.opacity = '0';
-      textRef.current.style.transform = 'translateY(20px)';
-      textRef.current.style.transition = `
-        opacity 1.2s cubic-bezier(0.25,0.46,0.45,0.94) 0.3s,
-        transform 1.2s cubic-bezier(0.25,0.46,0.45,0.94) 0.3s
-      `;
+      textRef.current.style.transform = 'translateY(24px)';
+      textRef.current.style.transition = 'opacity 1.2s var(--ease-heritage) 0.3s, transform 1.2s var(--ease-heritage) 0.3s';
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && !triggered.current) {
-            triggered.current = true;
+            triggered.current = true; // One-shot reveal execution
+            
             if (videoRef.current) videoRef.current.style.opacity = '1';
             if (textRef.current) {
               textRef.current.style.opacity = '1';
@@ -39,101 +40,167 @@ export default function Moment03Mastery() {
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 } // Fire when 30% of the element is visible
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
+    
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section
-      id="moment-03-mastery"
-      ref={sectionRef}
-      className="section-red-white"
-      aria-label="Gastronomy — The Mastery of Craft"
-      style={{
-        position: 'relative',
-        width: '100%',
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        overflow: 'hidden',
-      }}
-    >
-      <div
-        className="container"
+    <>
+      <section
+        id="moment-03-mastery"
+        ref={sectionRef}
+        className="section section-red-white"
+        aria-label="Gastronomy — The Mastery of Craft"
         style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 0,
+          minHeight: '100svh',
+          display: 'flex',
           alignItems: 'center',
-          minHeight: '100vh',
-        }}
+          overflow: 'hidden',
+        } as React.CSSProperties}
       >
-        <div ref={videoRef} style={{ opacity: 0, padding: 64, willChange: 'opacity' }}>
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-label="Chef's hands plating a dish"
-            poster="/assets/chef-plating-poster.webp"
-            style={{
-              width: '100%',
-              aspectRatio: '4/5',
-              objectFit: 'cover',
-              display: 'block',
-              border: '1px solid rgba(255,255,255,0.22)',
-              boxShadow: 'var(--shadow-white)',
-            }}
+        <div className="container mastery-grid">
+          
+          {/* CINEMATIC VIDEO PANEL */}
+          <div 
+            ref={videoRef} 
+            className="mastery-video-panel"
+            style={{ opacity: 0, willChange: 'opacity' } as React.CSSProperties}
           >
-            <source src="/assets/chef-plating.webm" type="video/webm" />
-            <source src="/assets/chef-plating.mp4" type="video/mp4" />
-          </video>
-        </div>
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              aria-label="Chef's hands plating a dish"
+              poster="/assets/chef-plating-poster.webp"
+              style={{
+                width: '100%',
+                aspectRatio: '4/5',
+                objectFit: 'cover',
+                display: 'block',
+                border: '1px solid var(--color-border)', // 1px solid rgba(255,255,255,0.22)
+                boxShadow: 'var(--shadow-deep)', // Deep contrast against the red
+                borderRadius: '4px', // Maximum allowed radius for structural elements
+              } as React.CSSProperties}
+            >
+              <source src="/assets/chef-plating.webm" type="video/webm" />
+              <source src="/assets/chef-plating.mp4" type="video/mp4" />
+            </video>
+          </div>
 
-        <div ref={textRef} style={{ opacity: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', maxWidth: 420, padding: '64px 48px' }}>
-          <span style={{ fontFamily: 'var(--font-body)', fontWeight: 600, fontSize: 10, letterSpacing: '0.26em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.86)', lineHeight: 1 }}>
-            Gastronomy
-          </span>
-
-          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 'clamp(32px, 3.6vw, 52px)', color: 'var(--color-white)', lineHeight: 1.15, letterSpacing: '-0.01em', marginTop: 24 }}>
-            Recipes carried forward by memory.
-          </h2>
-
-          <p style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontStyle: 'italic', fontSize: 18, lineHeight: 1.65, color: 'rgba(255,255,255,0.92)', marginTop: 32, maxWidth: 420 }}>
-            Our chefs do not follow recipes. They carry forward the flavours that made
-            The Embassy Restaurant the talk of Connaught Place for three decades —
-            passed from generation to generation, plated as it has always been plated.
-          </p>
-
-          <Link
-            href="/gastronomy"
-            className="underline-draw"
-            style={{
-              fontFamily: 'var(--font-body)',
-              fontWeight: 500,
-              fontSize: 13,
-              letterSpacing: '0.06em',
-              color: 'var(--color-white)',
-              textDecoration: 'none',
-              marginTop: 40,
-              display: 'inline-block',
-            }}
+          {/* CURATED EDITORIAL PANEL */}
+          <div 
+            ref={textRef} 
+            className="mastery-text-panel"
+            style={{ opacity: 0 } as React.CSSProperties}
           >
-            Visit our gastronomy →
-          </Link>
-        </div>
-      </div>
+            <div style={{ maxWidth: '420px', margin: '0 auto' } as React.CSSProperties}>
+              
+              <span 
+                className="type-eyebrow" 
+                style={{ color: 'rgba(255, 255, 255, 0.86)' } as React.CSSProperties}
+              >
+                Gastronomy
+              </span>
 
-      <style jsx>{`
-        @media (max-width: 768px) {
-          #moment-03-mastery > .container {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
-    </section>
+              <h2 
+                className="type-h2" 
+                style={{ 
+                  color: 'var(--color-white)', 
+                  marginTop: 'var(--space-lg)' 
+                } as React.CSSProperties}
+              >
+                Recipes carried forward by memory.
+              </h2>
+
+              <p 
+                className="type-editorial" 
+                style={{ 
+                  color: 'rgba(255, 255, 255, 0.92)', 
+                  marginTop: 'var(--space-xl)' 
+                } as React.CSSProperties}
+              >
+                Our chefs do not follow recipes. They carry forward the flavours that made
+                The Embassy Restaurant the talk of Connaught Place for three decades —
+                passed from generation to generation, plated as it has always been plated.
+              </p>
+
+              <Link
+                href="/gastronomy"
+                className="underline-draw"
+                style={{
+                  position: 'relative', // Critical for the ::after underline to attach correctly
+                  fontFamily: 'var(--font-body)',
+                  fontWeight: 500,
+                  fontSize: '13px',
+                  letterSpacing: '0.06em',
+                  color: 'var(--color-white)',
+                  textDecoration: 'none',
+                  marginTop: 'var(--space-2xl)',
+                  display: 'inline-block',
+                  width: 'max-content',
+                } as React.CSSProperties}
+              >
+                Visit our gastronomy →
+              </Link>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* REACT-SAFE STYLESHEET (Handles Grid Responsiveness & Whitespace) */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            .mastery-grid {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              align-items: center;
+              min-height: 100svh;
+            }
+
+            .mastery-video-panel {
+              padding: var(--space-4xl);
+            }
+
+            .mastery-text-panel {
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              padding: var(--space-3xl) var(--space-2xl);
+            }
+
+            @media (max-width: 900px) {
+              .mastery-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+              }
+
+              .mastery-video-panel {
+                padding: var(--space-xl) 0 0 0;
+                max-width: 500px;
+                margin: 0 auto;
+                width: 100%;
+              }
+
+              .mastery-text-panel {
+                padding: var(--space-xl) 0;
+                text-align: center;
+              }
+
+              .mastery-text-panel .underline-draw {
+                margin-left: auto;
+                margin-right: auto;
+              }
+            }
+          `,
+        }}
+      />
+    </>
   );
 }

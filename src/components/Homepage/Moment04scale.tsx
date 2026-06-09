@@ -1,12 +1,13 @@
+// EMBASSY CATERING — src/components/Homepage/Moment04scale.tsx — Optimized June 8, 2026
 'use client';
 
 import React, { useRef, useEffect } from 'react';
 
+// Strict adherence to the Phase 0 approved metrics
 const STATS = [
-  { number: 1948, suffix: '', label: 'Founded', decimals: 0 },
-  { number: 75, suffix: '+', label: 'Years', decimals: 0 },
-  { number: 10, suffix: 'M+', label: 'Guests', decimals: 0 },
-  { number: 5000, suffix: '', label: 'Per Event', decimals: 0 },
+  { number: 75, suffix: '+', label: 'Years' },
+  { number: 10, suffix: 'M+', label: 'Guests Served' },
+  { number: 50000, suffix: '+', label: 'Events' },
 ];
 
 export default function Moment04Scale() {
@@ -17,37 +18,52 @@ export default function Moment04Scale() {
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // 1. Initial State Preparation
     statsRef.current.forEach((el, i) => {
       if (!el) return;
       if (!reduceMotion) {
         el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
+        el.style.transform = 'translateY(30px)'; // Explicit 30px offset per brief
+        // Enforce 0ms, 200ms, 400ms stagger using tokenized easing
         el.style.transition = `
-          opacity 1.0s cubic-bezier(0.6,0,0.4,1) ${0.4 * i}s,
-          transform 1.0s cubic-bezier(0.25,0.46,0.45,0.94) ${0.4 * i}s
+          opacity 1.5s var(--ease-embassy) ${i * 0.2}s,
+          transform 1.5s var(--ease-embassy) ${i * 0.2}s
         `;
       }
     });
 
+    // 2. Cinematic Intersection Reveal
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && !triggered.current) {
-            triggered.current = true;
+            triggered.current = true; // One-shot execution
+            
             statsRef.current.forEach((el, i) => {
               if (!el) return;
-              setTimeout(() => {
+              
+              // Trigger structural reveal
+              requestAnimationFrame(() => {
                 el.style.opacity = '1';
                 el.style.transform = 'translateY(0)';
+              });
+
+              // Trigger numerical count up with slight delay to sync with physical reveal
+              setTimeout(() => {
                 const numEl = el.querySelector('.stat-number') as HTMLElement;
                 const stat = STATS[i];
-                if (numEl && !reduceMotion) animateCount(numEl, stat.number, stat.suffix, 2800);
-              }, 400 * i);
+                if (numEl && !reduceMotion) {
+                  animateCount(numEl, stat.number, stat.suffix, 2400); // 2.4s count duration
+                } else if (numEl && reduceMotion) {
+                  // Fallback for accessibility
+                  numEl.textContent = `${stat.number.toLocaleString('en-US')}${stat.suffix}`;
+                }
+              }, (i * 200) + 100); 
             });
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.35 } // Fire when 35% visible
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
@@ -55,86 +71,128 @@ export default function Moment04Scale() {
   }, []);
 
   return (
-    <section
-      id="moment-04-scale"
-      ref={sectionRef}
-      className="section-white-red"
-      aria-label="The Embassy by numbers"
-      style={{
-        position: 'relative',
-        width: '100%',
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        overflow: 'hidden',
-      }}
-    >
-      <div
+    <>
+      <section
+        id="moment-04-scale"
+        ref={sectionRef}
+        className="section section-white-red"
+        aria-label="The Embassy by numbers"
         style={{
-          position: 'relative',
-          zIndex: 1,
-          maxWidth: 1200,
-          width: '100%',
-          padding: '12vh var(--space-3xl)',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(4, 1fr)',
-          gap: 'var(--space-3xl)',
-          textAlign: 'center',
-        }}
+          minHeight: '100svh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          overflow: 'hidden',
+        } as React.CSSProperties}
       >
-        {STATS.map((stat, i) => (
-          <div key={stat.label} ref={el => { statsRef.current[i] = el; }} style={{ opacity: 0 }}>
-            <div
-              className="stat-number"
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontWeight: 600,
-                fontSize: 'clamp(64px, 8vw, 128px)',
-                color: 'var(--color-red-premium)',
-                lineHeight: 1,
-              }}
+        <div className="scale-grid">
+          {STATS.map((stat, i) => (
+            <div 
+              key={stat.label} 
+              ref={el => { statsRef.current[i] = el; }} 
+              className="stat-card"
+              style={{ 
+                opacity: 0, 
+                display: 'flex', 
+                flexDirection: 'column', 
+                alignItems: 'center' 
+              } as React.CSSProperties}
             >
-              {stat.number === 10 ? `10${stat.suffix}` : `${stat.number}${stat.suffix}`}
-            </div>
+              {/* THE GIANT NUMBER */}
+              <div
+                className="stat-number type-stat"
+                aria-label={`${stat.number}${stat.suffix}`}
+                style={{
+                  color: 'var(--color-primary)',
+                  marginBottom: 'var(--space-md)',
+                } as React.CSSProperties}
+              >
+                {/* Pre-fill with 0 for the animation baseline */}
+                0{stat.suffix}
+              </div>
 
-            <div
-              style={{
-                fontFamily: 'var(--font-body)',
-                fontWeight: 600,
-                fontSize: 11,
-                letterSpacing: '0.24em',
-                textTransform: 'uppercase',
-                color: 'var(--color-text-dark)',
-                marginTop: 24,
-              }}
-            >
-              {stat.label}
-            </div>
-          </div>
-        ))}
-      </div>
+              {/* DECORATIVE RULE */}
+              <div 
+                aria-hidden="true"
+                style={{
+                  width: '40px',
+                  height: '1px',
+                  background: 'var(--color-primary)',
+                  opacity: 0.22,
+                  marginBottom: 'var(--space-md)',
+                } as React.CSSProperties}
+              />
 
-      <style jsx>{`
-        @media (max-width: 768px) {
-          #moment-04-scale > div {
-            grid-template-columns: repeat(2, 1fr) !important;
-          }
-        }
-      `}</style>
-    </section>
+              {/* EYEBROW LABEL */}
+              <div
+                className="type-eyebrow"
+                style={{
+                  color: 'var(--color-primary)',
+                  opacity: 0.85,
+                } as React.CSSProperties}
+              >
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* REACT-SAFE STYLESHEET (Handles 3-column / 1-column layout) */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            .scale-grid {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: var(--space-4xl);
+              width: 100%;
+              max-width: var(--container-max);
+              padding: 0 var(--space-3xl);
+              margin: 0 auto;
+              text-align: center;
+            }
+
+            @media (max-width: 768px) {
+              .scale-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-5xl); /* Generous vertical breathing room */
+              }
+            }
+          `,
+        }}
+      />
+    </>
   );
 }
 
+/**
+ * Performant numerical counter with hardware-synced RAF tick
+ * Handles thousands separators for premium data display
+ */
 function animateCount(el: HTMLElement, target: number, suffix: string, duration: number) {
   const start = performance.now();
+  
   const tick = (now: number) => {
     const elapsed = now - start;
     const progress = Math.min(elapsed / duration, 1);
+    
+    // Custom exponential easing for a dramatic slow-down at the end
     const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
     const current = Math.floor(target * ease);
-    el.textContent = target === 10 ? `10${suffix}` : `${current}${suffix}`;
-    if (progress < 1) requestAnimationFrame(tick);
+    
+    // Ensure large numbers (like 50000) are formatted beautifully (50,000)
+    const formattedNum = current.toLocaleString('en-US');
+    
+    el.textContent = `${formattedNum}${suffix}`;
+    
+    if (progress < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      // Force exact target on completion to prevent rounding anomalies
+      el.textContent = `${target.toLocaleString('en-US')}${suffix}`;
+    }
   };
+  
   requestAnimationFrame(tick);
 }

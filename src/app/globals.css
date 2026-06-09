@@ -1,3 +1,8 @@
+/* // EMBASSY CATERING — src/app/globals.css — Optimized June 8, 2026 */
+
+/* ==========================================================================
+   GLOBAL RESETS & BASE
+   ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -5,8 +10,26 @@
 }
 
 html {
-  scroll-behavior: auto;
+  scroll-behavior: initial; /* Lenis handles smooth scrolling */
   overflow-x: hidden;
+}
+
+/* Lenis Smooth Scroll Boilerplate */
+html.lenis, html.lenis body {
+  height: auto;
+  width: 100vw;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }
 
 body {
@@ -14,22 +37,24 @@ body {
   color: var(--color-text-dark);
   font-family: var(--font-body);
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.6;
   overflow-x: hidden;
-  cursor: none;
+  cursor: none; /* Replaced by Custom Cursor */
 }
 
-/* CURSOR */
+/* ==========================================================================
+   CUSTOM CURSOR & SPOTLIGHT
+   ========================================================================== */
 .custom-pointer {
   position: fixed;
   width: 12px;
   height: 12px;
-  background-color: var(--color-red-accent);
+  background-color: var(--color-primary);
   border-radius: 50%;
   pointer-events: none;
-  z-index: 99999;
+  z-index: var(--z-cursor);
   transform: translate(-50%, -50%);
-  transition: transform 0.1s ease;
+  transition: width var(--dur-hover) var(--ease-embassy), height var(--dur-hover) var(--ease-embassy);
 }
 
 .cursor-spotlight {
@@ -39,88 +64,79 @@ body {
   width: 460px;
   height: 460px;
   pointer-events: none;
-  z-index: var(--z-cursor);
+  z-index: calc(var(--z-cursor) - 1);
   transform: translate(-50%, -50%);
-
-  background: radial-gradient(
-    circle,
-    rgba(177, 18, 38, 0.08) 0%,
-    transparent 65%
-  );
-
+  background: radial-gradient(circle, rgba(177, 18, 38, 0.08) 0%, transparent 65%);
   transition: transform 0.7s var(--ease-embassy);
-
   will-change: transform;
 }
 
-/* LAYOUT */
+/* Scale cursor when hovering interactive elements */
+a:hover ~ .custom-pointer,
+button:hover ~ .custom-pointer,
+.luxury-btn-red:hover ~ .custom-pointer,
+.luxury-btn-white:hover ~ .custom-pointer {
+  width: 18px;
+  height: 18px;
+}
+
+/* Disable custom cursor on touch devices */
+@media (pointer: coarse) {
+  body { cursor: auto; }
+  .custom-pointer, .cursor-spotlight { display: none !important; }
+  a, button, [class*="btn"] { cursor: pointer !important; }
+}
+
+/* ==========================================================================
+   LAYOUT & CONTAINERS
+   ========================================================================== */
 .container {
   width: 100%;
   max-width: var(--container-max);
-
   margin-left: auto;
   margin-right: auto;
-
   padding-left: var(--space-3xl);
   padding-right: var(--space-3xl);
 }
 
 .section {
   position: relative;
-
   padding-top: var(--section-gap-desktop);
   padding-bottom: var(--section-gap-desktop);
 }
 
-/* ALTERNATING SECTIONS */
+/* ==========================================================================
+   ALTERNATING SECTION PATTERNS
+   ========================================================================== */
 .section-white-red {
   position: relative;
-
   background: var(--section-white-bg) !important;
-
-  color: var(--color-red-premium) !important;
-
+  color: var(--color-primary) !important;
   overflow: hidden;
 }
 
 .section-red-white {
   position: relative;
-
-  background: #B11226 !important;
-
+  background: var(--color-primary) !important;
   color: var(--color-white) !important;
-
   overflow: hidden;
 }
 
 .section-white-red::before,
 .section-red-white::before {
   content: "";
-
   position: absolute;
   inset: 0;
-
   pointer-events: none;
-
   z-index: 0;
 }
 
 .section-white-red::before {
-  background:
-    radial-gradient(
-      circle at 35% 45%,
-      rgba(177,18,38,0.08),
-      transparent 55%
-    );
+  background: radial-gradient(circle at 35% 45%, rgba(177, 18, 38, 0.08), transparent 55%);
 }
 
 .section-red-white::before {
-  background:
-    radial-gradient(
-      circle at 70% 30%,
-      rgba(255,255,255,0.12),
-      transparent 55%
-    );
+  background: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.12), transparent 55%);
 }
 
 .section-white-red > *,
@@ -129,220 +145,150 @@ body {
   z-index: 1;
 }
 
-.section-white-red h1,
-.section-white-red h2,
-.section-white-red h3,
-.section-white-red p,
-.section-white-red span,
-.section-white-red a,
-.section-red-white h1,
-.section-red-white h2,
-.section-red-white h3,
-.section-red-white p,
-.section-red-white span,
-.section-red-white a {
+/* Ensure typography inherits correct color context */
+.section-white-red h1, .section-white-red h2, .section-white-red h3, .section-white-red p, .section-white-red span, .section-white-red a,
+.section-red-white h1, .section-red-white h2, .section-red-white h3, .section-red-white p, .section-red-white span, .section-red-white a {
   color: inherit;
 }
 
-/* NAVBAR */
-header {
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+/* ==========================================================================
+   GLOBAL INTERACTION & BUTTONS
+   ========================================================================== */
+nav a, header a, button, a[class*="Button"], [class*="button"], [class*="btn"] {
+  cursor: none; /* Falls back to pointer if touch */
 }
 
-nav[aria-label="Main navigation"] {
-  background: #B11226 !important;
-
-  border-bottom:
-    1px solid rgba(255,255,255,0.12) !important;
-
-  color: #FFFFFF !important;
-}
-
-nav[aria-label="Main navigation"] a {
-  color: #FFFFFF !important;
-}
-
-nav[aria-label="Main navigation"] a:hover {
-  color: #FFFFFF !important;
-}
-
-nav[aria-label="Main navigation"] button span {
-  background: #FFFFFF !important;
-}
-
-/* FOOTER FIX */
-footer nav,
-#moment-07-departure nav {
-  background: transparent !important;
-
-  background-image: none !important;
-
-  border: none !important;
-
-  box-shadow: none !important;
-
-  backdrop-filter: none !important;
-
-  -webkit-backdrop-filter: none !important;
-}
-
-/* GLOBAL INTERACTION */
-nav a,
-header a,
-button,
-a[class*="Button"],
-[class*="button"] {
-  cursor: none !important;
-
-  transition:
-    all var(--dur-hover) var(--ease-embassy);
-}
-
-/* BUTTONS */
 .luxury-btn-red {
-  background:
-    linear-gradient(
-      135deg,
-      #B11226 0%,
-      #A30000 45%,
-      #8B0000 100%
-    ) !important;
-
-  color: #FFFFFF !important;
-
-  border:
-    1px solid rgba(255,255,255,0.12) !important;
-
-  transition:
-    all 0.35s var(--ease-embassy) !important;
-
-  box-shadow:
-    0 14px 42px rgba(163,0,0,0.28);
+  background: var(--gradient-primary) !important;
+  color: var(--color-white) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 999px; /* Pill shape allowed */
+  transition: all var(--dur-hover) var(--ease-embassy) !important;
+  box-shadow: var(--shadow-red);
+  padding: var(--space-md) var(--space-xl);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
 .luxury-btn-red:hover {
-  transform:
-    translateY(-2px) scale(1.02);
-
-  box-shadow:
-    0 20px 58px rgba(163,0,0,0.38);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 58px rgba(177, 18, 38, 0.38);
 }
 
 .luxury-btn-white {
-  background: #FFFFFF !important;
-
-  color: var(--color-red-premium) !important;
-
-  border:
-    1px solid rgba(255,255,255,0.55) !important;
-
-  transition:
-    all 0.35s var(--ease-embassy) !important;
+  background: var(--color-white) !important;
+  color: var(--color-primary) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 999px; /* Pill shape allowed */
+  transition: all var(--dur-hover) var(--ease-embassy) !important;
+  padding: var(--space-md) var(--space-xl);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
 .luxury-btn-white:hover {
-  transform:
-    translateY(-2px);
-
-  box-shadow:
-    0 14px 42px rgba(255,255,255,0.24);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-white);
 }
 
-/* BRAND INTELLIGENCE BUTTON */
 .brand-intelligence-btn {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
-
   height: 46px;
-
   padding: 0 28px;
-
-  background: #B11226 !important;
-
-  color: #FFFFFF !important;
-
+  background: var(--color-primary) !important;
+  color: var(--color-white) !important;
   text-decoration: none;
-
-  border:
-    1px solid rgba(255,255,255,0.14);
-
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
-
-  font-size: 10px;
-  font-weight: 700;
-
-  letter-spacing: 0.18em;
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-
-  transition: all 0.35s ease;
-
-  box-shadow:
-    0 10px 30px rgba(0,0,0,0.16);
-
+  transition: all var(--dur-hover) var(--ease-embassy);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
   backdrop-filter: blur(10px);
-
   -webkit-backdrop-filter: blur(10px);
 }
 
 .brand-intelligence-btn:hover {
-  transform:
-    translateY(-2px);
-
-  background: #B11226 !important;
-
-  color: #FFFFFF !important;
-
-  box-shadow:
-    0 16px 42px rgba(0,0,0,0.22);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.22);
 }
 
-/* HERO MARQUEE */
+/* ==========================================================================
+   SPECIFIC COMPONENT OVERRIDES
+   ========================================================================== */
+/* Navbar Enforcement */
+nav[aria-label="Main navigation"] {
+  background: var(--color-primary) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+  color: var(--color-white) !important;
+}
+
+/* Footer Fix to prevent Nav bleed */
+#moment-07-departure nav, 
+footer nav {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Card Geometry (Max 4px radius) */
+[class*="card"], [class*="Card"], [class*="panel"] {
+  border-radius: 4px;
+}
+
+/* Hover Effects */
+.underline-draw::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-hover) var(--ease-embassy);
+}
+.underline-draw:hover::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   HERO MARQUEE
+   ========================================================================== */
 .luxury-marquee-track {
   display: flex;
-
   align-items: center;
-
   gap: 44px;
-
   width: max-content;
-
   padding-left: 44px;
-
-  animation:
-    luxuryMarquee 18s linear infinite;
+  animation: luxuryMarquee 18s linear infinite;
+  will-change: transform;
 }
 
 @keyframes luxuryMarquee {
-  0% {
-    transform: translateX(0);
-  }
-
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-/* CARDS */
-[class*="card"],
-[class*="Card"],
-[class*="panel"] {
-  border-radius: 24px;
-}
-
-.underline-draw::after {
-  background: currentColor;
-}
-
-/* FOCUS */
+/* ==========================================================================
+   ACCESSIBILITY & RESPONSIVE
+   ========================================================================== */
 :focus-visible {
-  outline:
-    2px solid var(--color-red-premium);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
 }
 
-/* RESPONSIVE */
 @media (max-width: 900px) {
   .brand-intelligence-btn {
     display: none !important;
@@ -354,7 +300,6 @@ a[class*="Button"],
     padding-left: var(--space-lg);
     padding-right: var(--space-lg);
   }
-
   .section {
     padding-top: var(--section-gap-mobile);
     padding-bottom: var(--section-gap-mobile);

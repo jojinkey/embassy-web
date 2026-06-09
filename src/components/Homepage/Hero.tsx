@@ -129,7 +129,7 @@ export default function Hero() {
         muted
         loop
         playsInline
-        src="/assets/hero-bg.mp4"
+        poster="/assets/hero-bg-poster.webp"
         style={{
           position: 'absolute',
           inset: 0,
@@ -141,7 +141,10 @@ export default function Hero() {
             'brightness(0.38) contrast(1.08) saturate(0.95)',
           transform: 'scale(1.04)',
         }}
-      />
+      >
+        <source src="/assets/hero-bg.webm" type="video/webm" />
+        <source src="/assets/hero-bg.mp4" type="video/mp4" />
+      </video>
 
       {/* DARK OVERLAY */}
       <div

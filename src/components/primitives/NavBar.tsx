@@ -1,6 +1,7 @@
+// EMBASSY CATERING — src/components/primitives/NavBar.tsx — Optimized June 8, 2026
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import BrandMark from './BrandMark';
 
@@ -17,29 +18,26 @@ export default function NavBar() {
   const [overlayOpen, setOverlayOpen] = useState(false);
   const [logoSettled, setLogoSettled] = useState(false);
 
+  // Logo entrance animation orchestrator
   useEffect(() => {
     const timer = setTimeout(() => {
       setLogoSettled(true);
     }, 1700);
-
     return () => clearTimeout(timer);
   }, []);
 
+  // Scroll detection for subtle depth
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
     };
-
-    window.addEventListener('scroll', handleScroll, {
-      passive: true,
-    });
-
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Lock body scroll when mobile overlay is open
   useEffect(() => {
     document.body.style.overflow = overlayOpen ? 'hidden' : '';
-
     return () => {
       document.body.style.overflow = '';
     };
@@ -55,113 +53,70 @@ export default function NavBar() {
           top: 0,
           left: 0,
           right: 0,
-
-          zIndex: 100,
-
-          height: 82,
-
+          zIndex: 200,
+          height: '82px',
           display: 'flex',
           alignItems: 'center',
-
-          padding: '0 34px',
-
-          background: '#B11226',
-
-          borderBottom: '1px solid rgba(255,255,255,0.10)',
-
-          boxShadow: scrolled
-            ? '0 10px 32px rgba(0,0,0,0.18)'
-            : '0 4px 18px rgba(0,0,0,0.08)',
-
-          transition: 'all 0.6s cubic-bezier(0.16,1,0.3,1)',
-        }}
+          padding: '0 var(--space-xl)',
+          background: 'var(--color-primary)', // Locked solid red, no transparency
+          borderBottom: '1px solid rgba(255, 255, 255, 0.10)',
+          boxShadow: scrolled ? 'var(--shadow-card)' : 'none',
+          transition: 'box-shadow 0.6s var(--ease-embassy)',
+        } as React.CSSProperties}
       >
-        {/* LOGO */}
+        {/* LOGO ENTRANCE */}
         <Link
           href="/"
           aria-label="Home"
           style={{
             position: 'absolute',
-
             top: '50%',
-
             left: logoSettled ? '18px' : '50%',
-
             transform: logoSettled
               ? 'translateY(-50%) scale(0.88)'
               : 'translate(-50%, -50%) scale(1.08)',
-
             transformOrigin: 'center',
-
             textDecoration: 'none',
-
             zIndex: 20,
-
-            transition:
-              'left 1.2s cubic-bezier(0.16,1,0.3,1), transform 1.2s cubic-bezier(0.16,1,0.3,1)',
-          }}
+            transition: 'left 1.2s var(--ease-embassy), transform 1.2s var(--ease-embassy)',
+          } as React.CSSProperties}
         >
-          <BrandMark variant="dark" size="sm" />
+          <BrandMark variant="light" size="sm" />
         </Link>
 
-        {/* DESKTOP NAV */}
+        {/* DESKTOP NAV LINKS */}
         <div
           role="list"
           style={{
             flex: 1,
-
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-
-            gap: 54,
-
-            paddingLeft: 180,
-
+            gap: 'var(--space-2xl)',
+            paddingLeft: '180px',
             opacity: logoSettled ? 1 : 0,
-
-            transform: logoSettled
-              ? 'translateY(0)'
-              : 'translateY(10px)',
-
-            transition:
-              'opacity 0.8s ease 0.7s, transform 0.8s ease 0.7s',
-          }}
+            transform: logoSettled ? 'translateY(0)' : 'translateY(10px)',
+            transition: 'opacity 0.8s var(--ease-heritage) 0.7s, transform 0.8s var(--ease-heritage) 0.7s',
+          } as React.CSSProperties}
         >
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="nav-desktop-link"
+              className="nav-desktop-link type-nav"
               style={{
-                fontFamily: 'var(--font-body)',
-
-                fontWeight: 500,
-
-                fontSize: 11,
-
-                letterSpacing: '0.24em',
-
-                textTransform: 'uppercase',
-
-                color: '#FFFFFF',
-
+                color: 'var(--color-white)',
                 opacity: 0.92,
-
                 textDecoration: 'none',
-
-                transition:
-                  'all 0.35s cubic-bezier(0.16,1,0.3,1)',
-              }}
+                transition: 'all var(--dur-hover) var(--ease-embassy)',
+              } as React.CSSProperties}
               onMouseEnter={(e) => {
                 e.currentTarget.style.opacity = '1';
-                e.currentTarget.style.transform =
-                  'translateY(-2px)';
+                e.currentTarget.style.transform = 'translateY(-2px)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.opacity = '0.92';
-                e.currentTarget.style.transform =
-                  'translateY(0)';
+                e.currentTarget.style.transform = 'translateY(0)';
               }}
             >
               {link.label}
@@ -172,87 +127,37 @@ export default function NavBar() {
           <Link
             href="/embassy_catering_brand_intelligence.html"
             target="_blank"
-            className="brand-intelligence-btn"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-
-              height: 46,
-
-              padding: '0 26px',
-
-              borderRadius: 999,
-
-              background: '#8B0000',
-
-              border: '1px solid rgba(255,255,255,0.12)',
-
-              color: '#FFFFFF',
-
-              textDecoration: 'none',
-
-              fontFamily: 'var(--font-body)',
-              fontWeight: 600,
-              fontSize: 10,
-
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-
-              transition:
-                'all 0.35s cubic-bezier(0.16,1,0.3,1)',
-
-              boxShadow:
-                '0 10px 24px rgba(0,0,0,0.18)',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform =
-                'translateY(-2px) scale(1.02)';
-
-              e.currentTarget.style.background =
-                '#980014';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform =
-                'translateY(0) scale(1)';
-
-              e.currentTarget.style.background =
-                '#8B0000';
-            }}
+            className="brand-intelligence-btn type-eyebrow"
           >
             Brand Intelligence
           </Link>
         </div>
 
-        {/* MOBILE MENU */}
+        {/* MOBILE MENU HAMBURGER */}
         <button
           onClick={() => setOverlayOpen(true)}
           className="nav-hamburger"
+          aria-label="Open Navigation"
           style={{
             background: 'none',
             border: 'none',
-
             display: 'flex',
             flexDirection: 'column',
-
-            gap: 5,
-
-            padding: 8,
-
+            gap: '5px',
+            padding: 'var(--space-sm)',
             marginLeft: 'auto',
-
+            cursor: 'pointer',
             opacity: logoSettled ? 1 : 0,
-          }}
+            transition: 'opacity 0.8s var(--ease-heritage) 0.7s',
+          } as React.CSSProperties}
         >
           {[0, 1, 2].map((i) => (
             <span
               key={i}
               style={{
-                width: 24,
-                height: 1,
-
-                background: '#FFFFFF',
-
+                width: '24px',
+                height: '1px',
+                background: 'var(--color-white)',
                 display: 'block',
               }}
             />
@@ -260,36 +165,41 @@ export default function NavBar() {
         </button>
       </nav>
 
+      {/* MOBILE NAV OVERLAY */}
       <NavOverlay
         open={overlayOpen}
         onClose={() => setOverlayOpen(false)}
         links={NAV_LINKS}
       />
 
-      <style jsx>{`
-        @media (max-width: 1100px) {
-          .brand-intelligence-btn {
-            display: none !important;
-          }
-        }
+      {/* REACT-SAFE STYLESHEET (Bypasses jsx style parsing errors) */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            @media (max-width: 1100px) {
+              .brand-intelligence-btn {
+                display: none !important;
+              }
+            }
 
-        @media (min-width: 900px) {
-          .nav-hamburger {
-            display: none !important;
-          }
-        }
+            @media (min-width: 900px) {
+              .nav-hamburger {
+                display: none !important;
+              }
+            }
 
-        @media (max-width: 899px) {
-          nav {
-            height: 76px !important;
-            padding: 0 18px !important;
-          }
-
-          .nav-desktop-link {
-            display: none !important;
-          }
-        }
-      `}</style>
+            @media (max-width: 899px) {
+              nav[aria-label="Main navigation"] {
+                height: 76px !important;
+                padding: 0 18px !important;
+              }
+              .nav-desktop-link {
+                display: none !important;
+              }
+            }
+          `,
+        }}
+      />
     </>
   );
 }
@@ -308,60 +218,53 @@ function NavOverlay({
       style={{
         position: 'fixed',
         inset: 0,
-
-        zIndex: 200,
-
-        background: '#B11226',
-
+        zIndex: 210,
+        background: 'var(--color-primary)',
         display: 'flex',
         flexDirection: 'column',
-
         justifyContent: 'center',
         alignItems: 'center',
-
-        gap: 40,
-
+        gap: 'var(--space-2xl)',
         opacity: open ? 1 : 0,
-
         pointerEvents: open ? 'all' : 'none',
-
-        transition: 'opacity 0.6s ease',
-      }}
+        transition: 'opacity 0.6s var(--ease-embassy)',
+      } as React.CSSProperties}
     >
       <button
         onClick={onClose}
+        aria-label="Close Navigation"
         style={{
           position: 'absolute',
-          top: 24,
-          right: 24,
-
+          top: '24px',
+          right: '24px',
           background: 'none',
           border: 'none',
-
-          color: '#FFFFFF',
-
-          fontSize: 34,
-
+          color: 'var(--color-white)',
+          fontSize: '40px',
+          fontFamily: 'var(--font-body)',
+          fontWeight: 300,
+          lineHeight: 1,
+          padding: 'var(--space-sm)',
           cursor: 'pointer',
-        }}
+        } as React.CSSProperties}
       >
         ×
       </button>
 
-      {links.map((link) => (
+      {links.map((link, i) => (
         <Link
           key={link.href}
           href={link.href}
           onClick={onClose}
           style={{
             fontFamily: 'var(--font-display)',
-
-            fontSize: '48px',
-
-            color: '#FFFFFF',
-
+            fontSize: 'clamp(36px, 10vw, 48px)',
+            color: 'var(--color-white)',
             textDecoration: 'none',
-          }}
+            opacity: open ? 1 : 0,
+            transform: open ? 'translateY(0)' : 'translateY(20px)',
+            transition: `all 0.6s var(--ease-embassy) ${open ? 0.2 + i * 0.08 : 0}s`,
+          } as React.CSSProperties}
         >
           {link.label}
         </Link>

@@ -1,3 +1,4 @@
+// EMBASSY CATERING — src/components/primitives/ButtonPrimary.tsx — Optimized June 8, 2026
 'use client';
 
 import React, { ButtonHTMLAttributes, AnchorHTMLAttributes } from 'react';
@@ -13,11 +14,6 @@ type ButtonPrimaryProps = {
   fullWidth?: boolean;
 } & (ButtonHTMLAttributes<HTMLButtonElement> | AnchorHTMLAttributes<HTMLAnchorElement>);
 
-/**
- * ButtonPrimary — Heritage Crimson #8B1A1A background.
- * Hover: transparent with gold border.
- * Phase 0 primitive — do not modify colours.
- */
 export default function ButtonPrimary({
   children,
   href,
@@ -28,54 +24,27 @@ export default function ButtonPrimary({
   fullWidth = false,
   ...rest
 }: ButtonPrimaryProps) {
-  const baseStyle: React.CSSProperties = {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '16px 40px',
-    fontFamily: 'var(--font-body)',
-    fontWeight: 500,
-    fontSize: 11,
-    letterSpacing: '0.14em',
-    textTransform: 'uppercase',
-    lineHeight: 1,
-    background: 'var(--heritage-crimson)',
-    color: 'var(--pure-white)',
-    border: '1px solid var(--heritage-crimson)',
-    cursor: disabled ? 'not-allowed' : 'pointer',
-    opacity: disabled ? 0.5 : 1,
-    transition: `
-      background var(--dur-hover) var(--ease-heritage),
-      color var(--dur-hover) var(--ease-heritage),
-      border-color var(--dur-hover) var(--ease-heritage)
-    `,
-    width: fullWidth ? '100%' : 'auto',
-    whiteSpace: 'nowrap',
-    textDecoration: 'none',
-  };
+  
+  // Combine our global styling tokens.
+  // .luxury-btn-red handles the gradient, border, cinematic hover lift, and shadow.
+  // .type-button enforces the strict Jost typography hierarchy.
+  const combinedClasses = `luxury-btn-red type-button ${className}`.trim();
 
-  const hoverHandlers = {
-    onMouseEnter: (e: React.MouseEvent<HTMLElement>) => {
-      const el = e.currentTarget as HTMLElement;
-      el.style.background = 'transparent';
-      el.style.borderColor = 'var(--estate-gold)';
-      el.style.color = 'var(--estate-gold)';
-    },
-    onMouseLeave: (e: React.MouseEvent<HTMLElement>) => {
-      const el = e.currentTarget as HTMLElement;
-      el.style.background = 'var(--heritage-crimson)';
-      el.style.borderColor = 'var(--heritage-crimson)';
-      el.style.color = 'var(--pure-white)';
-    },
+  // Minimal inline styles to handle layout constraints and state
+  const dynamicStyles: React.CSSProperties = {
+    width: fullWidth ? '100%' : 'auto',
+    opacity: disabled ? 0.5 : 1,
+    pointerEvents: disabled ? 'none' : 'auto',
+    whiteSpace: 'nowrap',
   };
 
   if (href) {
     return (
       <Link
         href={href}
-        className={`btn-primary ${className}`}
-        style={baseStyle}
-        {...hoverHandlers}
+        className={combinedClasses}
+        style={dynamicStyles}
+        {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
       >
         {children}
       </Link>
@@ -85,11 +54,10 @@ export default function ButtonPrimary({
   return (
     <button
       type={type}
-      className={`btn-primary ${className}`}
-      style={baseStyle}
+      className={combinedClasses}
+      style={dynamicStyles}
       onClick={onClick}
       disabled={disabled}
-      {...hoverHandlers}
       {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
     >
       {children}

@@ -1,9 +1,10 @@
+// EMBASSY CATERING — src/components/primitives/ButtonSecondary.tsx — Optimized June 8, 2026
 'use client';
 
-import React from 'react';
+import React, { ButtonHTMLAttributes, AnchorHTMLAttributes } from 'react';
 import Link from 'next/link';
 
-interface ButtonSecondaryProps {
+type ButtonSecondaryProps = {
   children: React.ReactNode;
   href?: string;
   className?: string;
@@ -11,15 +12,9 @@ interface ButtonSecondaryProps {
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
   fullWidth?: boolean;
-  /** 'light' uses white outline on dark bg; 'dark' uses ink outline on light bg */
-  theme?: 'light' | 'dark';
-}
+  theme?: 'light' | 'dark'; // Preserved for API compatibility
+} & (ButtonHTMLAttributes<HTMLButtonElement> | AnchorHTMLAttributes<HTMLAnchorElement>);
 
-/**
- * ButtonSecondary — Outline CTA.
- * Default: white outline on dark backgrounds.
- * theme='dark': ink outline on light backgrounds.
- */
 export default function ButtonSecondary({
   children,
   href,
@@ -29,61 +24,31 @@ export default function ButtonSecondary({
   disabled = false,
   fullWidth = false,
   theme = 'light',
+  ...rest
 }: ButtonSecondaryProps) {
-  const borderColor = theme === 'light'
-    ? 'rgba(250,247,242,0.55)'
-    : 'rgba(26,26,26,0.45)';
-  const textColor = theme === 'light'
-    ? 'var(--pure-white)'
-    : 'var(--ink-black)';
-  const hoverBorder = 'var(--estate-gold)';
-  const hoverText = 'var(--estate-gold)';
+  
+  // Combine global tokens.
+  // .luxury-btn-white enforces the brand-approved ghost/outline secondary aesthetic
+  // .type-button enforces the strict Jost typography hierarchy.
+  const combinedClasses = `luxury-btn-white type-button ${className}`.trim();
 
-  const baseStyle: React.CSSProperties = {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '16px 40px',
-    fontFamily: 'var(--font-body)',
-    fontWeight: 500,
-    fontSize: 11,
-    letterSpacing: '0.14em',
-    textTransform: 'uppercase',
-    lineHeight: 1,
-    background: 'transparent',
-    color: textColor,
-    border: `1px solid ${borderColor}`,
-    cursor: disabled ? 'not-allowed' : 'pointer',
-    opacity: disabled ? 0.5 : 1,
-    transition: `
-      border-color var(--dur-hover) var(--ease-heritage),
-      color var(--dur-hover) var(--ease-heritage)
-    `,
+  // Minimal inline styles to handle layout constraints and state
+  const dynamicStyles: React.CSSProperties = {
     width: fullWidth ? '100%' : 'auto',
+    opacity: disabled ? 0.5 : 1,
+    pointerEvents: disabled ? 'none' : 'auto',
     whiteSpace: 'nowrap',
-    textDecoration: 'none',
-  };
-
-  const hoverHandlers = {
-    onMouseEnter: (e: React.MouseEvent<HTMLElement>) => {
-      const el = e.currentTarget as HTMLElement;
-      el.style.borderColor = hoverBorder;
-      el.style.color = hoverText;
-    },
-    onMouseLeave: (e: React.MouseEvent<HTMLElement>) => {
-      const el = e.currentTarget as HTMLElement;
-      el.style.borderColor = borderColor;
-      el.style.color = textColor;
-    },
+    // Apply subtle border overrides if placed in a dark theme context to maintain contrast
+    borderColor: theme === 'dark' ? 'var(--color-border-dark)' : undefined,
   };
 
   if (href) {
     return (
       <Link
         href={href}
-        className={`btn-secondary ${className}`}
-        style={baseStyle}
-        {...hoverHandlers}
+        className={combinedClasses}
+        style={dynamicStyles}
+        {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
       >
         {children}
       </Link>
@@ -93,11 +58,11 @@ export default function ButtonSecondary({
   return (
     <button
       type={type}
-      className={`btn-secondary ${className}`}
-      style={baseStyle}
+      className={combinedClasses}
+      style={dynamicStyles}
       onClick={onClick}
       disabled={disabled}
-      {...hoverHandlers}
+      {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
     >
       {children}
     </button>

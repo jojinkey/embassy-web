@@ -1,35 +1,36 @@
+// EMBASSY CATERING — src/components/ui/CursorSpotlight.tsx — Optimized June 8, 2026
 'use client';
 
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
-/**
- * CursorSpotlight — 460px radial glow (#8B1A1A at 0.09 opacity)
- * follows cursor with 0.7s eased lag.
- * [ANIM_CURSOR-SPOTLIGHT_follows-mouse_0.7s-lag]
- *
- * "The lag is critical — instant follow feels cheap.
- *  The trail creates the impression that the brand
- *  acknowledges the visitor." — Phase 1 spec
- */
 export default function CursorSpotlight() {
   const spotRef = useRef<HTMLDivElement>(null);
   const mouseRef = useRef({ x: -460, y: -460 });
   const currentRef = useRef({ x: -460, y: -460 });
   const rafRef = useRef<number>(0);
+  const [isTouchDevice, setIsTouchDevice] = useState(true);
 
   useEffect(() => {
+    // 1. Strict Touch Device Prevention
     if (typeof window === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.matchMedia('(hover: none)').matches) return; // touch devices
+    const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+    const isNoHover = window.matchMedia('(hover: none)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    if (isCoarse || isNoHover || prefersReducedMotion) {
+      return; // Do not initialize on touch/accessibility devices
+    }
+    
+    setIsTouchDevice(false); // Safe to render and track
 
+    // 2. High-Performance Tracking
     const onMouseMove = (e: MouseEvent) => {
       mouseRef.current = { x: e.clientX, y: e.clientY };
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
 
-    // Lerp factor — 0.7s lag approximation
-    // Lower = more lag (0.04 ≈ very slow), higher = less lag
+    // Lerp factor — 0.7s lag approximation for that "ceremonial drag" feel
     const LERP = 0.05;
 
     const tick = () => {
@@ -56,27 +57,28 @@ export default function CursorSpotlight() {
     };
   }, []);
 
+  // Completely unmount on touch devices to save resources
+  if (isTouchDevice) return null;
+
   return (
     <div
       ref={spotRef}
       aria-hidden="true"
+      className="cursor-spotlight"
       style={{
         position: 'fixed',
         top: 0,
         left: 0,
-        width: 460,
-        height: 460,
+        width: '460px',
+        height: '460px',
         pointerEvents: 'none',
-        zIndex: 'var(--z-cursor)' as any,
-        background: `radial-gradient(
-          circle,
-          rgba(139,26,26,0.09) 0%,
-          transparent 65%
-        )`,
+        zIndex: 'calc(var(--z-cursor) - 1)', // Ensure it sits below the 12px primary dot
+        // Brand Red #B11226 = 177, 18, 38
+        background: 'radial-gradient(circle, rgba(177, 18, 38, 0.08) 0%, transparent 65%)',
         transform: 'translate(-460px, -460px)',
         willChange: 'transform',
         borderRadius: '50%',
-      }}
+      } as React.CSSProperties}
     />
   );
 }

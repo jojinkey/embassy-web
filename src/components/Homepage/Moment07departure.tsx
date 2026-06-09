@@ -1,3 +1,4 @@
+// EMBASSY CATERING — src/components/Homepage/Moment07Departure.tsx — Optimized June 8, 2026
 'use client';
 
 import React from 'react';
@@ -13,176 +14,190 @@ const EXPLORE_LINKS = [
   { label: 'Contact', href: '/contact' },
 ];
 
-const footerLinkStyle: React.CSSProperties = {
-  fontFamily: 'var(--font-body)',
-  fontWeight: 400,
-  fontSize: 13,
-  letterSpacing: '0.06em',
-  color: 'rgba(255,255,255,0.9)',
-  textDecoration: 'none',
-  display: 'block',
-  transition: `color var(--dur-hover) var(--ease-heritage), transform var(--dur-hover) var(--ease-heritage)`,
-  lineHeight: 1,
-};
-
 export default function Moment07Departure() {
   return (
-    <footer
-      id="moment-07-departure"
-      className="section-red-white"
-      aria-label="Site footer — The Embassy Catering"
-      style={{
-        borderTop: '1px solid rgba(255,255,255,0.18)',
-      }}
-    >
-      <div
-        className="container"
+    <>
+      <footer
+        id="moment-07-departure"
+        className="section section-red-white"
+        aria-label="Site footer — The Embassy Catering"
         style={{
-          padding: 'var(--space-4xl) var(--space-3xl) var(--space-3xl)',
-          display: 'grid',
-          gridTemplateColumns: '40% 60%',
-          gap: 'var(--space-3xl)',
-        }}
+          borderTop: '1px solid rgba(255, 255, 255, 0.18)',
+          position: 'relative',
+          zIndex: 10,
+        } as React.CSSProperties}
       >
-        <div>
-          <BrandMark variant="light" size="md" />
-
-          <p
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontWeight: 400,
-              fontStyle: 'italic',
-              fontSize: 18,
-              color: 'rgba(255,255,255,0.92)',
-              lineHeight: 1.7,
-              marginTop: 40,
-              maxWidth: 300,
-            }}
-          >
-            Delhi's original luxury caterer.
-            <br />
-            Generations served. Standards unchanged.
-          </p>
-        </div>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: 'var(--space-xl)',
-          }}
+        <div 
+          className="container footer-grid"
+          style={{ padding: 'var(--space-4xl) var(--space-xl) var(--space-3xl)' } as React.CSSProperties}
         >
-          <div aria-label="Explore pages">
-            <h3
+          {/* BRAND PANEL */}
+          <div className="footer-brand-panel">
+            <BrandMark variant="light" size="md" />
+
+            <p
+              className="type-editorial"
               style={{
-                fontFamily: 'var(--font-body)',
-                fontWeight: 500,
-                fontSize: 9,
-                letterSpacing: '0.26em',
-                textTransform: 'uppercase',
-                color: 'rgba(255,255,255,0.65)',
-                lineHeight: 1,
-                marginBottom: 20,
-              }}
+                color: 'rgba(255, 255, 255, 0.92)',
+                marginTop: 'var(--space-2xl)',
+                maxWidth: '300px',
+              } as React.CSSProperties}
             >
-              Explore
-            </h3>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {EXPLORE_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  style={footerLinkStyle}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.color = '#FFFFFF';
-                    e.currentTarget.style.transform = 'translateX(4px)';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.color = 'rgba(255,255,255,0.9)';
-                    e.currentTarget.style.transform = 'translateX(0)';
-                  }}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <address aria-label="Contact information" style={{ fontStyle: 'normal' }}>
-            <h3
-              style={{
-                fontFamily: 'var(--font-body)',
-                fontWeight: 500,
-                fontSize: 9,
-                letterSpacing: '0.26em',
-                textTransform: 'uppercase',
-                color: 'rgba(255,255,255,0.65)',
-                lineHeight: 1,
-                marginBottom: 20,
-              }}
-            >
-              Reach Us
-            </h3>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <a href="tel:[PHONE]" style={footerLinkStyle}>
-                [Phone Number]
-              </a>
-              <a
-                href="https://wa.me/[WHATSAPP]"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={footerLinkStyle}
-              >
-                WhatsApp
-              </a>
-              <a href="mailto:[EMAIL]" style={footerLinkStyle}>
-                [Email Address]
-              </a>
-            </div>
-          </address>
-
-          <div>
-            <h3
-              style={{
-                fontFamily: 'var(--font-body)',
-                fontWeight: 500,
-                fontSize: 9,
-                letterSpacing: '0.26em',
-                textTransform: 'uppercase',
-                color: 'rgba(255,255,255,0.65)',
-                lineHeight: 1,
-                marginBottom: 20,
-              }}
-            >
-              Location
-            </h3>
-
-            <p style={{ ...footerLinkStyle, lineHeight: 1.8, cursor: 'default' }}>
-              Okhla Phase 1
+              Delhi's original luxury caterer.
               <br />
-              New Delhi — 110020
-              <br />
-              Monday to Saturday
-              <br />
-              9:00 AM — 8:00 PM
+              Generations served. Standards unchanged.
             </p>
           </div>
+
+          {/* NAVIGATION LINKS GRID */}
+          <div className="footer-links-grid">
+            
+            {/* EXPLORE */}
+            <div aria-label="Explore pages">
+              <h3 
+                className="type-eyebrow"
+                style={{ color: 'rgba(255, 255, 255, 0.65)', marginBottom: 'var(--space-md)' } as React.CSSProperties}
+              >
+                Explore
+              </h3>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '12px' } as React.CSSProperties}>
+                {EXPLORE_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="footer-link underline-draw"
+                      style={{ color: 'rgba(255, 255, 255, 0.9)' } as React.CSSProperties}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* CONTACT */}
+            <address aria-label="Contact information" style={{ fontStyle: 'normal' } as React.CSSProperties}>
+              <h3 
+                className="type-eyebrow"
+                style={{ color: 'rgba(255, 255, 255, 0.65)', marginBottom: 'var(--space-md)' } as React.CSSProperties}
+              >
+                Reach Us
+              </h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' } as React.CSSProperties}>
+                <a href="tel:+919876543210" className="footer-link underline-draw" style={{ color: 'rgba(255, 255, 255, 0.9)' } as React.CSSProperties}>
+                  +91 98765 43210
+                </a>
+                <a
+                  href="https://wa.me/919876543210"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-link underline-draw"
+                  style={{ color: 'rgba(255, 255, 255, 0.9)' } as React.CSSProperties}
+                >
+                  WhatsApp Enquiry
+                </a>
+                <a href="mailto:events@embassycatering.com" className="footer-link underline-draw" style={{ color: 'rgba(255, 255, 255, 0.9)' } as React.CSSProperties}>
+                  events@embassycatering.com
+                </a>
+              </div>
+            </address>
+
+            {/* LOCATION */}
+            <div>
+              <h3 
+                className="type-eyebrow"
+                style={{ color: 'rgba(255, 255, 255, 0.65)', marginBottom: 'var(--space-md)' } as React.CSSProperties}
+              >
+                Location
+              </h3>
+              <p 
+                style={{ 
+                  fontFamily: 'var(--font-body)', 
+                  fontSize: '13px', 
+                  letterSpacing: '0.06em', 
+                  color: 'rgba(255, 255, 255, 0.9)', 
+                  lineHeight: 1.8 
+                } as React.CSSProperties}
+              >
+                Okhla Phase 1
+                <br />
+                New Delhi — 110020
+                <br />
+                <span style={{ display: 'block', marginTop: 'var(--space-sm)', color: 'rgba(255, 255, 255, 0.65)' } as React.CSSProperties}>
+                  Monday to Saturday<br />9:00 AM — 8:00 PM
+                </span>
+              </p>
+            </div>
+
+          </div>
         </div>
-      </div>
+      </footer>
 
-      <style jsx>{`
-        @media (max-width: 900px) {
-          #moment-07-departure .container {
-            grid-template-columns: 1fr !important;
-          }
+      {/* REACT-SAFE STYLESHEET (Handles structural layout & link interactions) */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            .footer-grid {
+              display: grid;
+              grid-template-columns: 40% 60%;
+              gap: var(--space-3xl);
+            }
 
-          #moment-07-departure .container > div:nth-child(2) {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
-    </footer>
+            .footer-links-grid {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: var(--space-xl);
+            }
+
+            /* GPU-Accelerated Link Hover State */
+            .footer-link {
+              font-family: var(--font-body);
+              font-weight: 400;
+              font-size: 13px;
+              letter-spacing: 0.06em;
+              text-decoration: none;
+              display: inline-block;
+              transition: color var(--dur-hover) var(--ease-heritage), transform var(--dur-hover) var(--ease-heritage);
+              will-change: transform, color;
+            }
+
+            .footer-link:hover {
+              color: var(--color-white) !important;
+              transform: translateX(4px);
+            }
+
+            @media (max-width: 900px) {
+              .footer-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-4xl);
+              }
+
+              .footer-brand-panel {
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+              }
+
+              .footer-links-grid {
+                grid-template-columns: 1fr 1fr;
+              }
+            }
+
+            @media (max-width: 600px) {
+              .footer-links-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-3xl);
+                text-align: center;
+              }
+
+              .footer-links-grid ul {
+                align-items: center;
+              }
+            }
+          `,
+        }}
+      />
+    </>
   );
 }

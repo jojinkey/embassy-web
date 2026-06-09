@@ -1,16 +1,34 @@
-/* ============================================================
-   THE EMBASSY CATERING — TYPOGRAPHY SYSTEM
-   Phase 0 — LOCKED.
-   ============================================================ */
+/* EMBASSY CATERING — src/styles/typography.css — Optimized June 8, 2026 */
 
-/* ── DISPLAY / HEADLINE CLASSES ── */
+/* ==========================================================================
+   GLOBAL SMOOTHING & RESETS
+   All typography must render with absolute clarity and antialiasing
+   ========================================================================== */
+*, *::before, *::after {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
 
-.type-hero {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   font-weight: 600;
+}
+
+p, span, a, li, label, input, textarea, select {
+  font-family: var(--font-body);
+}
+
+/* ==========================================================================
+   DISPLAY & HEADLINES (Cormorant Garamond)
+   Aristocratic restraint. Ceremonial and editorial.
+   ========================================================================== */
+.type-hero {
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: var(--text-hero);
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .type-h1 {
@@ -18,7 +36,7 @@
   font-weight: 600;
   font-size: var(--text-h1);
   line-height: 1.1;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 .type-h2 {
@@ -36,6 +54,22 @@
   line-height: 1.2;
 }
 
+/* ==========================================================================
+   STATISTICAL PROOF (Cormorant Garamond)
+   Used for Moment 04 Scale.
+   ========================================================================== */
+.type-stat {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(64px, 8vw, 128px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   SCRIPT & DECORATIVE (Great Vibes)
+   Used sparingly for moments of ceremony.
+   ========================================================================== */
 .type-script {
   font-family: var(--font-script);
   font-weight: 400;
@@ -43,6 +77,10 @@
   line-height: 1.1;
 }
 
+/* ==========================================================================
+   BODY, EDITORIAL & UI (Jost)
+   Clean, modern, highly legible at small sizes.
+   ========================================================================== */
 .type-editorial {
   font-family: var(--font-display);
   font-weight: 400;
@@ -73,6 +111,10 @@
   letter-spacing: 0.08em;
 }
 
+/* ==========================================================================
+   MICRO-TYPOGRAPHY & UI ELEMENTS
+   Razor-sharp hierarchy for utility text.
+   ========================================================================== */
 .type-nav {
   font-family: var(--font-body);
   font-weight: 500;
@@ -94,43 +136,26 @@
 .type-eyebrow {
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: var(--text-eyebrow);
-  line-height: 1;
+  font-size: 10px;
+  line-height: 1.4;
   letter-spacing: 0.26em;
   text-transform: uppercase;
 }
 
-/* ── UTILITY COLOUR CLASSES ── */
-.color-crimson      { color: var(--heritage-crimson); }
-.color-white        { color: var(--pure-white); }
-.color-gold         { color: var(--estate-gold); }
-.color-ink          { color: var(--ink-black); }
-.color-parchment    { color: var(--ivory-parchment); }
-.color-obsidian     { color: var(--obsidian); }
-.color-parchment-72 { color: rgba(250,247,242,0.72); }
-.color-parchment-55 { color: rgba(250,247,242,0.55); }
-.color-gold-45      { color: rgba(201,168,76,0.45); }
-.color-ink-60       { color: rgba(26,26,26,0.6); }
-.color-ink-78       { color: rgba(26,26,26,0.78); }
+/* ==========================================================================
+   UTILITY COLOUR CLASSES
+   Restricted strictly to the Embassy system.
+   ========================================================================== */
+.color-primary    { color: var(--color-primary); }
+.color-white      { color: var(--color-white); }
+.color-text-dark   { color: var(--color-text-dark); }
+.color-text-muted  { color: var(--color-text-muted); }
+.color-red-deep    { color: var(--color-red-deep); }
 
-/* ── GLOBAL RESET TYPOGRAPHY DEFAULTS ── */
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  font-weight: 600;
-}
-
-p, span, a, li, label, input, textarea, select {
-  font-family: var(--font-body);
-}
-
-/* ── SELECTION HIGHLIGHT ── */
+/* ==========================================================================
+   SELECTION HIGHLIGHT
+   ========================================================================== */
 ::selection {
-  background: rgba(139,26,26,0.15);
-  color: var(--ink-black);
+  background: var(--color-primary);
+  color: var(--color-white);
 }

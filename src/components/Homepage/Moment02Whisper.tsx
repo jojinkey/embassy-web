@@ -1,3 +1,4 @@
+// EMBASSY CATERING — src/components/Homepage/Moment02Whisper.tsx — Optimized June 8, 2026
 'use client';
 
 import React, { useRef, useEffect } from 'react';
@@ -10,25 +11,30 @@ export default function Moment02Whisper() {
   const triggered = useRef(false);
 
   useEffect(() => {
+    // Respect accessibility settings
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    // Initial state setup using strict architecture tokens
     if (imageWrapRef.current) {
       imageWrapRef.current.style.clipPath = 'inset(100% 0% 0% 0%)';
-      imageWrapRef.current.style.transition = `clip-path 1.8s cubic-bezier(0.16,1,0.3,1)`;
+      imageWrapRef.current.style.transition = 'clip-path 1.8s var(--ease-embassy)';
     }
 
     if (textRef.current) {
       textRef.current.style.opacity = '0';
       textRef.current.style.transform = 'translateY(24px)';
-      textRef.current.style.transition = `opacity 1.2s ease 0.3s, transform 1.2s ease 0.3s`;
+      textRef.current.style.transition = 'opacity 1.2s var(--ease-heritage) 0.3s, transform 1.2s var(--ease-heritage) 0.3s';
     }
 
     observerRef.current = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && !triggered.current) {
-            triggered.current = true;
-            if (imageWrapRef.current) imageWrapRef.current.style.clipPath = 'inset(0% 0% 0% 0%)';
+            triggered.current = true; // One-shot reveal execution
+            
+            if (imageWrapRef.current) {
+              imageWrapRef.current.style.clipPath = 'inset(0% 0% 0% 0%)';
+            }
             if (textRef.current) {
               textRef.current.style.opacity = '1';
               textRef.current.style.transform = 'translateY(0)';
@@ -36,82 +42,147 @@ export default function Moment02Whisper() {
           }
         });
       },
-      { threshold: 0.35 }
+      { threshold: 0.35 } // Trigger when 35% visible per guidelines
     );
 
     if (sectionRef.current) observerRef.current.observe(sectionRef.current);
+    
     return () => observerRef.current?.disconnect();
   }, []);
 
   return (
-    <section
-      id="moment-02-whisper"
-      ref={sectionRef}
-      className="section-white-red"
-      style={{
-        position: 'relative',
-        width: '100%',
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        overflow: 'hidden',
-      }}
-    >
-      <div className="container" style={{ display: 'grid', gridTemplateColumns: '40% 60%', gap: 'var(--space-3xl)', alignItems: 'center' }}>
-        <div ref={textRef} style={{ opacity: 0 }}>
-          <h2
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontWeight: 600,
-              fontStyle: 'italic',
-              fontSize: 'clamp(40px, 5vw, 80px)',
-              color: 'var(--color-red-premium)',
-              lineHeight: 1.05,
-              letterSpacing: '-0.02em',
-            }}
+    <>
+      <section
+        id="moment-02-whisper"
+        ref={sectionRef}
+        className="section section-white-red"
+        style={{
+          minHeight: '100svh',
+          display: 'flex',
+          alignItems: 'center',
+          overflow: 'hidden',
+        } as React.CSSProperties}
+      >
+        <div className="container whisper-grid">
+          
+          {/* TEXT PANEL */}
+          <div 
+            ref={textRef} 
+            className="whisper-text-panel"
+            style={{ opacity: 0 } as React.CSSProperties}
           >
-            Since 1948.
-          </h2>
+            <h2
+              className="type-h1"
+              style={{
+                fontStyle: 'italic',
+                color: 'var(--color-primary)',
+              } as React.CSSProperties}
+            >
+              Since 1948.
+            </h2>
 
-          <p
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontWeight: 400,
-              fontStyle: 'italic',
-              fontSize: 'clamp(18px, 1.5vw, 24px)',
-              color: 'var(--color-red-deep)',
-              lineHeight: 1.5,
-              marginTop: 40,
-            }}
-          >
-            Delhi's first luxury caterer.
-          </p>
-        </div>
+            {/* DECORATIVE DATA POINTS */}
+            <div 
+              style={{ 
+                display: 'flex', 
+                flexWrap: 'wrap',
+                gap: 'var(--space-sm)',
+                marginTop: 'var(--space-md)',
+                marginBottom: 'var(--space-2xl)',
+              } as React.CSSProperties}
+            >
+              {['75+ Years', '10M+ Guests', 'Times Food Award Winner'].map((stat, i) => (
+                <React.Fragment key={stat}>
+                  {i > 0 && (
+                    <span style={{ color: 'var(--color-primary)', opacity: 0.4 }}>•</span>
+                  )}
+                  <span 
+                    className="type-eyebrow"
+                    style={{ 
+                      color: 'var(--color-primary)',
+                      letterSpacing: '0.22em', // Explicit override per Phase 0 instructions
+                    } as React.CSSProperties}
+                  >
+                    {stat}
+                  </span>
+                </React.Fragment>
+              ))}
+            </div>
 
-        <div
-          ref={imageWrapRef}
-          style={{
-            clipPath: 'inset(100% 0% 0% 0%)',
-            maxHeight: '80vh',
-            overflow: 'hidden',
-            border: '1px solid rgba(163,0,0,0.18)',
-            boxShadow: 'var(--shadow-red)',
-          }}
-        >
-          <img
-            src="/assets/legacy-hero.webp"
-            alt="Connaught Place circa 1948"
+            <p
+              className="type-editorial"
+              style={{ color: 'var(--color-red-deep)' } as React.CSSProperties}
+            >
+              Delhi's first luxury caterer.
+            </p>
+          </div>
+
+          {/* IMAGE REVEAL PANEL */}
+          <div
+            ref={imageWrapRef}
             style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
+              position: 'relative',
+              clipPath: 'inset(100% 0% 0% 0%)',
               maxHeight: '80vh',
-              filter: 'sepia(0.15) contrast(1.08)',
-            }}
-            loading="lazy"
-          />
+              overflow: 'hidden',
+              backgroundColor: 'rgba(163,0,0,0.08)', // Failsafe for missing image per instructions
+              border: '1px solid rgba(177, 18, 38, 0.12)',
+              boxShadow: 'var(--shadow-white)', // Using white shadow token because background is white
+              borderRadius: '0px', // Sharp edges signal premium
+            } as React.CSSProperties}
+          >
+            <img
+              src="/assets/legacy-hero.webp"
+              alt="Connaught Place circa 1948"
+              loading="lazy"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                maxHeight: '80vh',
+                display: 'block',
+                // Subtle vintage processing
+                filter: 'sepia(0.15) contrast(1.08)', 
+              } as React.CSSProperties}
+            />
+          </div>
+          
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* REACT-SAFE STYLESHEET (Handles Grid Responsiveness & Spacing) */}
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            .whisper-grid {
+              display: grid;
+              grid-template-columns: 40% 60%;
+              gap: var(--space-3xl);
+              align-items: center;
+            }
+
+            .whisper-text-panel {
+              padding-right: var(--space-2xl); /* 48px breathing room */
+            }
+
+            @media (max-width: 900px) {
+              .whisper-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-4xl);
+              }
+
+              .whisper-text-panel {
+                padding-right: 0;
+                text-align: center;
+              }
+
+              .whisper-text-panel div {
+                justify-content: center;
+              }
+            }
+          `,
+        }}
+      />
+    </>
   );
 }

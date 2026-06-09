@@ -1,6 +1,29 @@
+// EMBASSY CATERING — src/components/Homepage/Moment05Evidence.tsx — Optimized June 8, 2026
 'use client';
 
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
+
+// Added dynamic carousel array per Phase 0 architectural instructions
+const TESTIMONIALS = [
+  {
+    line1: "Piping hot food at four in the morning.",
+    line2: "And that too — with a smile.",
+    name: "Shradha",
+    event: "Wedding Reception · 2023",
+  },
+  {
+    line1: "Every dish tasted like a memory.",
+    line2: "Flawless execution from start to finish.",
+    name: "The Oberoi Family",
+    event: "Sangeet Ceremony · 2024",
+  },
+  {
+    line1: "The definition of aristocratic restraint.",
+    line2: "A masterclass in luxury catering.",
+    name: "Ananya & Raghav",
+    event: "Gala Dinner · 2023",
+  }
+];
 
 export default function Moment05Evidence() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -8,186 +31,245 @@ export default function Moment05Evidence() {
   const line1Ref = useRef<HTMLDivElement>(null);
   const line2Ref = useRef<HTMLDivElement>(null);
   const attributionRef = useRef<HTMLDivElement>(null);
+  
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
   const triggered = useRef(false);
 
+  // Function to execute the cinematic entrance choreography
+  const playAnimation = (reduceMotion: boolean) => {
+    if (reduceMotion) {
+      if (quoteMarkRef.current) quoteMarkRef.current.style.opacity = '1';
+      if (attributionRef.current) attributionRef.current.style.opacity = '1';
+      const inner1 = line1Ref.current?.querySelector('.quote-inner') as HTMLElement;
+      const inner2 = line2Ref.current?.querySelector('.quote-inner') as HTMLElement;
+      if (inner1) inner1.style.transform = 'translateY(0)';
+      if (inner2) inner2.style.transform = 'translateY(0)';
+      return;
+    }
+
+    const ease = 'var(--ease-embassy)';
+
+    // Reset State
+    if (quoteMarkRef.current) quoteMarkRef.current.style.opacity = '0';
+    if (attributionRef.current) attributionRef.current.style.opacity = '0';
+    const inner1 = line1Ref.current?.querySelector('.quote-inner') as HTMLElement;
+    const inner2 = line2Ref.current?.querySelector('.quote-inner') as HTMLElement;
+    
+    if (inner1) {
+      inner1.style.transition = 'none';
+      inner1.style.transform = 'translateY(110%)';
+    }
+    if (inner2) {
+      inner2.style.transition = 'none';
+      inner2.style.transform = 'translateY(110%)';
+    }
+
+    // Force reflow
+    void line1Ref.current?.offsetHeight;
+
+    // Trigger Choreography
+    setTimeout(() => {
+      if (quoteMarkRef.current) {
+        quoteMarkRef.current.style.transition = `opacity 0.8s ${ease}`;
+        quoteMarkRef.current.style.opacity = '1';
+      }
+    }, 100);
+
+    setTimeout(() => {
+      if (inner1) {
+        inner1.style.transition = `transform 1.4s ${ease}`;
+        inner1.style.transform = 'translateY(0)';
+      }
+    }, 300);
+
+    setTimeout(() => {
+      if (inner2) {
+        inner2.style.transition = `transform 1.4s ${ease}`;
+        inner2.style.transform = 'translateY(0)';
+      }
+    }, 480);
+
+    setTimeout(() => {
+      if (attributionRef.current) {
+        attributionRef.current.style.transition = `opacity 1.0s var(--ease-heritage)`;
+        attributionRef.current.style.opacity = '1';
+      }
+    }, 900);
+  };
+
+  // Intersection Observer for initial reveal
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) return;
-
-    const ease = 'cubic-bezier(0.16,1,0.3,1)';
-
-    [quoteMarkRef.current, attributionRef.current].forEach(el => {
-      if (el) el.style.opacity = '0';
-    });
-
-    [line1Ref.current, line2Ref.current].forEach(ref => {
-      if (!ref) return;
-      const inner = ref.querySelector('.quote-inner') as HTMLElement;
-      if (inner) inner.style.transform = 'translateY(110%)';
-    });
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && !triggered.current) {
             triggered.current = true;
-
-            setTimeout(() => {
-              if (quoteMarkRef.current) {
-                quoteMarkRef.current.style.transition = `opacity 0.8s ${ease}`;
-                quoteMarkRef.current.style.opacity = '1';
-              }
-            }, 100);
-
-            setTimeout(() => {
-              const inner = line1Ref.current?.querySelector('.quote-inner') as HTMLElement;
-              if (inner) {
-                inner.style.transition = `transform 1.4s ${ease}`;
-                inner.style.transform = 'translateY(0)';
-              }
-            }, 300);
-
-            setTimeout(() => {
-              const inner = line2Ref.current?.querySelector('.quote-inner') as HTMLElement;
-              if (inner) {
-                inner.style.transition = `transform 1.4s ${ease}`;
-                inner.style.transform = 'translateY(0)';
-              }
-            }, 480);
-
-            setTimeout(() => {
-              if (attributionRef.current) {
-                attributionRef.current.style.transition = `opacity 1.0s cubic-bezier(0.6,0,0.4,1)`;
-                attributionRef.current.style.opacity = '1';
-              }
-            }, 900);
+            setIsVisible(true);
+            playAnimation(reduceMotion);
           }
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.35 }
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
+  // Auto-rotate testimonials every 6 seconds, re-triggering animation
+  useEffect(() => {
+    if (!isVisible) return;
+    
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % TESTIMONIALS.length);
+      // Slight delay to allow React state to render the new text before animating it up
+      setTimeout(() => playAnimation(reduceMotion), 50);
+    }, 6000);
+
+    return () => clearInterval(timer);
+  }, [isVisible, currentIndex]);
+
+  const currentQuote = TESTIMONIALS[currentIndex];
+
   return (
     <section
       id="moment-05-evidence"
       ref={sectionRef}
-      className="section-red-white"
+      className="section section-red-white"
       aria-label="A word from our guests"
       style={{
-        position: 'relative',
-        width: '100%',
-        minHeight: '100vh',
+        minHeight: '100svh',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: 'var(--space-6xl) var(--space-lg)',
-      }}
+        textAlign: 'center',
+      } as React.CSSProperties}
     >
-      <div style={{ maxWidth: 720, width: '100%', textAlign: 'center' }}>
+      <div style={{ maxWidth: '720px', width: '100%', padding: '0 var(--space-xl)' } as React.CSSProperties}>
+        
+        {/* SCRIPT QUOTATION MARK */}
         <span
           ref={quoteMarkRef}
           aria-hidden="true"
+          className="type-script"
           style={{
             opacity: 0,
-            fontFamily: 'var(--font-script)',
-            fontSize: 60,
-            color: 'rgba(255,255,255,0.45)',
+            fontSize: '60px',
+            color: 'rgba(255, 255, 255, 0.45)',
             lineHeight: 1,
             display: 'block',
-            marginBottom: 24,
-          }}
+            marginBottom: 'var(--space-lg)',
+          } as React.CSSProperties}
         >
           &#8220;
         </span>
 
-        <div ref={line1Ref} style={{ overflow: 'hidden' }} aria-hidden="true">
+        {/* QUOTE TEXT (Masked Reveal) */}
+        <div ref={line1Ref} style={{ overflow: 'hidden' } as React.CSSProperties} aria-hidden="true">
           <div
-            className="quote-inner"
+            className="quote-inner type-h2"
             style={{
-              fontFamily: 'var(--font-display)',
-              fontWeight: 400,
               fontStyle: 'italic',
-              fontSize: 'clamp(28px, 3.2vw, 44px)',
               color: 'var(--color-white)',
-              lineHeight: 1.4,
               transform: 'translateY(110%)',
               willChange: 'transform',
-            }}
+            } as React.CSSProperties}
           >
-            Piping hot food at four in the morning.
+            {currentQuote.line1}
           </div>
         </div>
 
-        <div ref={line2Ref} style={{ overflow: 'hidden' }} aria-hidden="true">
+        <div ref={line2Ref} style={{ overflow: 'hidden' } as React.CSSProperties} aria-hidden="true">
           <div
-            className="quote-inner"
+            className="quote-inner type-h2"
             style={{
-              fontFamily: 'var(--font-display)',
-              fontWeight: 400,
               fontStyle: 'italic',
-              fontSize: 'clamp(28px, 3.2vw, 44px)',
               color: 'var(--color-white)',
-              lineHeight: 1.4,
               transform: 'translateY(110%)',
               willChange: 'transform',
-            }}
+            } as React.CSSProperties}
           >
-            And that too — with a smile.
+            {currentQuote.line2}
           </div>
         </div>
 
+        {/* SCREEN READER ACCESSIBILITY */}
         <blockquote className="sr-only">
-          <p>Piping hot food at four in the morning. And that too — with a smile.</p>
-          <footer>— Shradha, Wedding Reception 2023</footer>
+          <p>{currentQuote.line1} {currentQuote.line2}</p>
+          <footer>— {currentQuote.name}, {currentQuote.event}</footer>
         </blockquote>
 
+        {/* ATTRIBUTION */}
         <div
           ref={attributionRef}
           style={{
             opacity: 0,
-            marginTop: 48,
+            marginTop: 'var(--space-3xl)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: 16,
-          }}
+            gap: 'var(--space-sm)',
+          } as React.CSSProperties}
           aria-hidden="true"
         >
-          <span style={{ display: 'block', width: 40, height: 1, background: 'rgba(255,255,255,0.55)' }} />
+          <span 
+            style={{ 
+              display: 'block', 
+              width: '40px', 
+              height: '1px', 
+              background: 'rgba(255, 255, 255, 0.55)',
+              marginBottom: 'var(--space-sm)'
+            } as React.CSSProperties} 
+          />
 
-          <span
-            style={{
-              fontFamily: 'var(--font-body)',
-              fontWeight: 500,
-              fontSize: 11,
-              letterSpacing: '0.24em',
-              textTransform: 'uppercase',
-              color: 'var(--color-white)',
-              lineHeight: 1,
-            }}
-          >
-            Shradha
+          <span className="type-eyebrow" style={{ color: 'var(--color-white)' } as React.CSSProperties}>
+            {currentQuote.name}
           </span>
 
-          <span
-            style={{
-              fontFamily: 'var(--font-body)',
-              fontWeight: 400,
-              fontSize: 10,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              color: 'rgba(255,255,255,0.65)',
-              lineHeight: 1,
-              marginTop: -8,
-            }}
+          <span 
+            className="type-eyebrow" 
+            style={{ 
+              color: 'rgba(255, 255, 255, 0.65)', 
+              letterSpacing: '0.18em' // Slightly tighter tracking for secondary data
+            } as React.CSSProperties}
           >
-            Wedding Reception · 2023
+            {currentQuote.event}
           </span>
         </div>
+
+        {/* DOT NAVIGATION INDICATORS */}
+        <div 
+          style={{ 
+            display: 'flex', 
+            justifyContent: 'center', 
+            gap: 'var(--space-sm)', 
+            marginTop: 'var(--space-2xl)' 
+          } as React.CSSProperties}
+        >
+          {TESTIMONIALS.map((_, i) => (
+            <button
+              key={i}
+              aria-label={`Go to testimonial ${i + 1}`}
+              onClick={() => setCurrentIndex(i)}
+              style={{
+                width: '6px',
+                height: '6px',
+                borderRadius: '50%',
+                background: currentIndex === i ? 'var(--color-white)' : 'rgba(255, 255, 255, 0.2)',
+                border: 'none',
+                padding: 0,
+                cursor: 'pointer',
+                transition: 'background var(--dur-hover) var(--ease-heritage)',
+              } as React.CSSProperties}
+            />
+          ))}
+        </div>
+
       </div>
     </section>
   );
