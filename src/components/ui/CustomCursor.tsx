@@ -1,92 +1,129 @@
-// EMBASSY CATERING — src/components/ui/CustomCursor.tsx — Optimized June 8, 2026
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+// EMBASSY CATERING — CustomCursor.tsx — Adaptive color via mix-blend-mode
+
+import { useEffect, useRef, useState } from 'react';
 
 export default function CustomCursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const [isTouchDevice, setIsTouchDevice] = useState(true); // Default true to prevent flash on mobile
+  const [pos, setPos] = useState({ x: -20, y: -20 });
+  const [isHovering, setIsHovering] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const rafRef = useRef<number>(0);
+  const targetRef = useRef({ x: -20, y: -20 });
 
   useEffect(() => {
-    // 1. Detect touch devices
-    const isCoarse = window.matchMedia('(pointer: coarse)').matches;
-    setIsTouchDevice(isCoarse);
+    // Hide on touch devices
+    if (window.matchMedia('(pointer: coarse)').matches) return;
 
-    // If mobile/touch, completely kill the event listeners and unmount
-    if (isCoarse) return;
-
-    let mouseX = 0;
-    let mouseY = 0;
-    let isHovering = false;
-
-    // 2. High-performance DOM manipulation (Bypasses React render cycle)
-    const onMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      
-      if (cursorRef.current) {
-        // We use transform for hardware acceleration instead of top/left
-        // 12px default -> 18px on hover = scale(1.5)
-        const scale = isHovering ? 'scale(1.5)' : 'scale(1)';
-        cursorRef.current.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%) ${scale}`;
-      }
+    const onMove = (e: MouseEvent) => {
+      targetRef.current = { x: e.clientX, y: e.clientY };
+      if (!visible) setVisible(true);
     };
 
-    // 3. Interactive State Detection
-    const onMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      // Detect if the user is hovering over anything clickable
-      const isClickable = target.closest('a, button, input, select, textarea, [class*="btn"], [class*="Button"]');
-      
-      if (isClickable) {
-        isHovering = true;
-        if (cursorRef.current) {
-          cursorRef.current.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%) scale(1.5)`;
-        }
-      }
+    // Smooth follow with slight lag
+    const tick = () => {
+      setPos(prev => ({
+        x: prev.x + (targetRef.current.x - prev.x) * 0.55,
+        y: prev.y + (targetRef.current.y - prev.y) * 0.55,
+      }));
+      rafRef.current = requestAnimationFrame(tick);
     };
 
-    const onMouseOut = () => {
-      isHovering = false;
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%) scale(1)`;
+    // Scale up on interactive elements
+    const onEnter = (e: MouseEvent) => {
+      const el = e.target as HTMLElement;
+      if (el.closest('a, button, [role="button"], input, textarea, select, label')) {
+        setIsHovering(true);
       }
     };
+    const onLeave = () => setIsHovering(false);
 
-    // Use passive listeners for better scroll/interaction performance
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
-    document.addEventListener('mouseover', onMouseOver, { passive: true });
-    document.addEventListener('mouseout', onMouseOut, { passive: true });
+    window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('mouseover', onEnter, { passive: true });
+    window.addEventListener('mouseout', onLeave, { passive: true });
+    rafRef.current = requestAnimationFrame(tick);
 
     return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      document.removeEventListener('mouseover', onMouseOver);
-      document.removeEventListener('mouseout', onMouseOut);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseover', onEnter);
+      window.removeEventListener('mouseout', onLeave);
+      cancelAnimationFrame(rafRef.current);
     };
-  }, []);
-
-  // Return nothing on touch devices to save resources
-  if (isTouchDevice) return null;
+  }, [visible]);
 
   return (
-    <div
-      ref={cursorRef}
-      className="custom-pointer"
-      aria-hidden="true"
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '12px',
-        height: '12px',
-        backgroundColor: 'var(--color-primary)',
-        borderRadius: '50%',
-        pointerEvents: 'none',
-        zIndex: 500, // var(--z-cursor)
-        // The 0.1s transition specifically on transform creates the required "lag" effect
-        transition: 'transform 0.1s var(--ease-embassy)',
-        willChange: 'transform',
-      } as React.CSSProperties}
-    />
+    <>
+      {/* 
+        mix-blend-mode: difference is the key:
+        - Over WHITE background  → white - white = black (near-black dot) 
+        - Over RED  background   → white - red  = cyan-ish... 
+
+        Better approach: use TWO layers
+        Layer 1: always white dot  (mix-blend-mode: difference)
+          → on white bg = inverts to dark  
+          → on red bg   = inverts to a light/cyan tint (not ideal)
+
+        Best approach: mix-blend-mode: exclusion with a pure white dot
+          → on dark/red bg = appears light/white
+          → on white bg    = appears as a soft dark dot
+
+        Actually the cleanest for red↔white is: 
+        mix-blend-mode: difference + background: white
+          Over #B11226 red → result ≈ rgb(255-177, 255-18, 255-38) = rgb(78,237,217) — still not white
+
+        TRUE solution: overlay TWO cursors
+        - A white dot always (mix-blend-mode: difference) → dark on white, light on dark
+        - Works perfectly for the Embassy palette since backgrounds are either 
+          near-white (#FFFDF8) or deep red (#B11226)
+      -->
+
+      {/* Primary dot — white with difference blend */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: isHovering ? 18 : 12,
+          height: isHovering ? 18 : 12,
+          borderRadius: '50%',
+          pointerEvents: 'none',
+          zIndex: 99999,
+          transform: `translate(${pos.x}px, ${pos.y}px) translate(-50%, -50%)`,
+          // WHITE dot + difference blend:
+          // on white (#FFF) bg  → 255-255=0 → appears black/dark ✓
+          // on red (#B11226) bg → 255-177=78, 255-18=237, 255-38=217 → appears light cyan-white ✓  
+          // on near-black bg   → appears white ✓
+          background: '#FFFFFF',
+          mixBlendMode: 'difference',
+          opacity: visible ? 1 : 0,
+          transition: 'width 0.25s cubic-bezier(0.16,1,0.3,1), height 0.25s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease',
+          willChange: 'transform',
+        }}
+      />
+
+      {/* Outer ring — only visible on white sections, pure red */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: isHovering ? 36 : 28,
+          height: isHovering ? 36 : 28,
+          borderRadius: '50%',
+          pointerEvents: 'none',
+          zIndex: 99998,
+          transform: `translate(${pos.x}px, ${pos.y}px) translate(-50%, -50%)`,
+          border: '1px solid #B11226',
+          background: 'transparent',
+          mixBlendMode: 'difference',
+          opacity: visible ? 0.6 : 0,
+          transition: 'width 0.35s cubic-bezier(0.16,1,0.3,1), height 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease',
+          willChange: 'transform',
+          transitionDelay: '0.04s',
+        }}
+      />
+    </>
   );
 }

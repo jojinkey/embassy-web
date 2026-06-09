@@ -47,14 +47,14 @@ body {
    ========================================================================== */
 .custom-pointer {
   position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  background: #ffffff;
   width: 12px;
   height: 12px;
-  background-color: var(--color-primary);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: var(--z-cursor);
-  transform: translate(-50%, -50%);
-  transition: width var(--dur-hover) var(--ease-embassy), height var(--dur-hover) var(--ease-embassy);
 }
 
 .cursor-spotlight {
