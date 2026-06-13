@@ -1,8 +1,8 @@
-// EMBASSY CATERING — src/components/primitives/NavBar.tsx — Optimized June 8, 2026
 'use client';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import BrandMark from './BrandMark';
 
 const NAV_LINKS = [
@@ -13,10 +13,17 @@ const NAV_LINKS = [
   { label: 'Journal', href: '/journal' },
 ];
 
+// Expanded links specifically for the mobile overlay
+const OVERLAY_LINKS = [
+  ...NAV_LINKS,
+  { label: 'Contact', href: '/contact' },
+];
+
 export default function NavBar() {
   const [scrolled, setScrolled] = useState(false);
   const [overlayOpen, setOverlayOpen] = useState(false);
   const [logoSettled, setLogoSettled] = useState(false);
+  const pathname = usePathname();
 
   // Logo entrance animation orchestrator
   useEffect(() => {
@@ -143,8 +150,12 @@ export default function NavBar() {
             border: 'none',
             display: 'flex',
             flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
             gap: '5px',
-            padding: 'var(--space-sm)',
+            padding: '12px', // Touch target expansion
+            minWidth: '44px', // Touch target minimum
+            minHeight: '44px', // Touch target minimum
             marginLeft: 'auto',
             cursor: 'pointer',
             opacity: logoSettled ? 1 : 0,
@@ -169,7 +180,8 @@ export default function NavBar() {
       <NavOverlay
         open={overlayOpen}
         onClose={() => setOverlayOpen(false)}
-        links={NAV_LINKS}
+        links={OVERLAY_LINKS}
+        pathname={pathname}
       />
 
       {/* REACT-SAFE STYLESHEET (Bypasses jsx style parsing errors) */}
@@ -208,10 +220,12 @@ function NavOverlay({
   open,
   onClose,
   links,
+  pathname,
 }: {
   open: boolean;
   onClose: () => void;
   links: { label: string; href: string }[];
+  pathname: string;
 }) {
   return (
     <div
@@ -244,7 +258,12 @@ function NavOverlay({
           fontFamily: 'var(--font-body)',
           fontWeight: 300,
           lineHeight: 1,
-          padding: 'var(--space-sm)',
+          padding: '12px', // Touch target expansion
+          minWidth: '44px', // Touch target minimum
+          minHeight: '44px', // Touch target minimum
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
           cursor: 'pointer',
         } as React.CSSProperties}
       >
@@ -259,16 +278,43 @@ function NavOverlay({
           style={{
             fontFamily: 'var(--font-display)',
             fontSize: 'clamp(36px, 10vw, 48px)',
-            color: 'var(--color-white)',
+            fontWeight: link.href === pathname ? 700 : 400,
+            color: link.href === pathname ? 'var(--color-white)' : 'rgba(255,255,255,0.85)',
             textDecoration: 'none',
             opacity: open ? 1 : 0,
-            transform: open ? 'translateY(0)' : 'translateY(20px)',
+            transform: open ? 'translateY(0)' : 'translateY(24px)', // Slide entrance animation
             transition: `all 0.6s var(--ease-embassy) ${open ? 0.2 + i * 0.08 : 0}s`,
           } as React.CSSProperties}
         >
           {link.label}
         </Link>
       ))}
+
+      {/* MOBILE WHATSAPP CTA */}
+      <a
+        href="https://wa.me/919876543210?text=Hello%20Embassy%20Catering%2C%20I%27d%20like%20to%20enquire."
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClose}
+        style={{
+          fontFamily: 'var(--font-body)',
+          fontSize: '11px',
+          letterSpacing: '0.18em',
+          fontWeight: 600,
+          textTransform: 'uppercase',
+          color: '#25D366',
+          textDecoration: 'none',
+          marginTop: 'var(--space-xl)',
+          padding: '16px 32px',
+          border: '1px solid rgba(37,211,102,0.4)',
+          borderRadius: '2px',
+          opacity: open ? 1 : 0,
+          transform: open ? 'translateY(0)' : 'translateY(24px)',
+          transition: `all 0.6s var(--ease-embassy) ${open ? 0.2 + links.length * 0.08 : 0}s`,
+        }}
+      >
+        WhatsApp Us ↗
+      </a>
     </div>
   );
 }

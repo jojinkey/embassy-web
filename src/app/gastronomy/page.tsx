@@ -1,4 +1,4 @@
-// EMBASSY CATERING — src/app/gastronomy/page.tsx
+// EMBASSY CATERING — src/app/gastronomy/page.tsx — Optimized 2026-06-13
 import type { Metadata } from 'next';
 import NavBar from '@/components/primitives/NavBar';
 import Moment07Departure from '@/components/Homepage/Moment07departure';
@@ -68,7 +68,7 @@ export default function GastronomyPage() {
           position: 'relative', overflow: 'hidden', padding: 'var(--space-5xl) var(--space-xl)',
         }}>
           <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 60% 40%, rgba(201,168,76,0.1), transparent 55%)', pointerEvents: 'none' }} />
-          <div style={{ maxWidth: '800px', textAlign: 'center', position: 'relative', zIndex: 2 }}>
+          <div id="gastronomy-hero-content" style={{ maxWidth: '800px', textAlign: 'center', position: 'relative', zIndex: 2 }}>
             <ScriptEyebrow text="Gastronomy" color="rgba(201,168,76,0.9)" />
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(44px, 6.5vw, 88px)', fontWeight: 600, color: '#FFFFFF', lineHeight: 1.05, margin: 'var(--space-lg) 0 var(--space-xl)' }}>
               A Kitchen<br />Without Borders.
@@ -89,7 +89,7 @@ export default function GastronomyPage() {
 
         {/* ── PHILOSOPHY ── */}
         <section style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
-          <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-5xl)', alignItems: 'center' }}>
+          <div className="philosophy-grid" style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-5xl)', alignItems: 'center' }}>
             <div>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.22em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-lg)' }}>Our Philosophy</p>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 600, color: 'var(--color-text-dark)', lineHeight: 1.2, marginBottom: 'var(--space-xl)' }}>
@@ -128,7 +128,7 @@ export default function GastronomyPage() {
                 <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(26,26,26,0.45)', marginBottom: 'var(--space-xl)', paddingBottom: 'var(--space-md)', borderBottom: '1px solid rgba(26,26,26,0.1)' }}>
                   {cat.region}
                 </h3>
-                <div className="cuisine-grid">
+                <div className="cuisine-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-md)' }}>
                   {cat.cuisines.map((cuisine) => (
                     <div key={cuisine.name} style={{ background: '#FFFFFF', padding: 'var(--space-xl)', borderRadius: '2px', border: '1px solid rgba(26,26,26,0.08)' }}>
                       <div style={{ fontSize: '24px', marginBottom: 'var(--space-sm)' }}>{cuisine.icon}</div>
@@ -154,7 +154,7 @@ export default function GastronomyPage() {
                 Live counter stations transform catering into theatre. Food made to order, in front of your guests — always hot, always fresh.
               </p>
             </div>
-            <div className="live-grid">
+            <div className="live-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-md)' }}>
               {LIVE_COUNTERS.map((counter) => (
                 <div key={counter.name} style={{ padding: 'var(--space-xl)', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '4px' }}>
                   <div style={{ fontSize: '28px', marginBottom: 'var(--space-sm)' }}>{counter.icon}</div>
@@ -205,10 +205,16 @@ export default function GastronomyPage() {
       <Moment07Departure />
 
       <style dangerouslySetInnerHTML={{ __html: `
-        .cuisine-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
-        .live-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
-        @media (max-width: 900px) { .cuisine-grid { grid-template-columns: 1fr 1fr; } .live-grid { grid-template-columns: 1fr 1fr; } }
-        @media (max-width: 560px) { .cuisine-grid { grid-template-columns: 1fr; } .live-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) { 
+          .cuisine-grid { grid-template-columns: 1fr 1fr; } 
+          .live-grid { grid-template-columns: 1fr 1fr; } 
+        }
+        @media (max-width: 600px) { 
+          #gastronomy-hero-content { padding: 0 var(--space-lg) !important; }
+          .cuisine-grid { grid-template-columns: 1fr !important; } 
+          .live-grid { grid-template-columns: 1fr !important; }
+          .philosophy-grid { grid-template-columns: 1fr !important; }
+        }
       ` }} />
     </>
   );

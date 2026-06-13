@@ -1,4 +1,4 @@
-// EMBASSY CATERING — src/app/events/page.tsx
+// EMBASSY CATERING — src/app/events/page.tsx — Optimized 2026-06-13
 import type { Metadata } from 'next';
 import NavBar from '@/components/primitives/NavBar';
 import Moment07Departure from '@/components/Homepage/Moment07departure';
@@ -54,7 +54,7 @@ export default function EventsPage() {
           position: 'relative', overflow: 'hidden', padding: 'var(--space-5xl) var(--space-xl)',
         }}>
           <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 30% 70%, rgba(177,18,38,0.2), transparent 55%)', pointerEvents: 'none' }} />
-          <div style={{ maxWidth: '900px', position: 'relative', zIndex: 2 }}>
+          <div id="events-hero-content" style={{ maxWidth: '900px', position: 'relative', zIndex: 2 }}>
             <ScriptEyebrow text="Event Catering" color="rgba(201,168,76,0.85)" />
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(44px, 6.5vw, 88px)', fontWeight: 600, color: '#FFFFFF', lineHeight: 1.05, margin: 'var(--space-lg) 0 var(--space-xl)' }}>
               Events Remembered.<br />Catering Perfected.
@@ -185,9 +185,24 @@ export default function EventsPage() {
         .event-card:hover { border-top-color: var(--color-primary) !important; }
         .client-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-sm); }
         .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2xl); }
-        @media (max-width: 1100px) { .client-grid { grid-template-columns: repeat(3, 1fr); } .process-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 768px) { .event-grid { grid-template-columns: 1fr 1fr; } .client-grid { grid-template-columns: repeat(2, 1fr); } .process-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 480px) { .event-grid { grid-template-columns: 1fr; } }
+        
+        @media (max-width: 1100px) { 
+          .client-grid { grid-template-columns: repeat(3, 1fr); } 
+          .process-grid { grid-template-columns: repeat(2, 1fr); } 
+        }
+        
+        @media (max-width: 768px) { 
+          .event-grid { grid-template-columns: 1fr 1fr; } 
+          .client-grid { grid-template-columns: repeat(2, 1fr); } 
+          .process-grid { grid-template-columns: 1fr; } 
+        }
+
+        @media (max-width: 600px) {
+          #events-hero-content {
+            padding: 0 var(--space-lg) !important;
+          }
+          .event-grid { grid-template-columns: 1fr !important; }
+        }
       ` }} />
     </>
   );

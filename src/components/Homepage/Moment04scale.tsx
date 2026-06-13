@@ -1,4 +1,4 @@
-// EMBASSY CATERING — src/components/Homepage/Moment04scale.tsx — Optimized June 8, 2026
+// EMBASSY CATERING — src/components/Homepage/Moment04scale.tsx — Optimized 2026-06-13
 'use client';
 
 import React, { useRef, useEffect } from 'react';
@@ -154,9 +154,25 @@ export default function Moment04Scale() {
             }
 
             @media (max-width: 768px) {
+              #moment-04-scale {
+                min-height: auto !important;
+                padding: var(--space-5xl) var(--space-lg) !important;
+              }
+            }
+
+            @media (max-width: 600px) {
               .scale-grid {
-                grid-template-columns: 1fr;
-                gap: var(--space-5xl); /* Generous vertical breathing room */
+                grid-template-columns: 1fr !important;
+                gap: var(--space-4xl);
+              }
+              
+              .stat-card {
+                padding: var(--space-2xl) 0;
+                border-bottom: 1px solid rgba(26,26,26,0.1);
+              }
+              
+              .stat-card:last-child {
+                border-bottom: none;
               }
             }
           `,

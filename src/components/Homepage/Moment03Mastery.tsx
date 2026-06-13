@@ -1,7 +1,6 @@
-// EMBASSY CATERING — src/components/Homepage/Moment03Mastery.tsx — Optimized June 8, 2026
 'use client';
 
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
 
 export default function Moment03Mastery() {
@@ -9,6 +8,25 @@ export default function Moment03Mastery() {
   const videoRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const triggered = useRef(false);
+
+  const [loadVideo, setLoadVideo] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
+
+  // Network & Viewport Detection for Performance Optimization
+  useEffect(() => {
+    setHasMounted(true);
+    
+    // Check Network Information API
+    const conn = (navigator as any).connection;
+    const saveData = conn?.saveData;
+    const slowConnection = conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g';
+    const isMobile = window.innerWidth < 768;
+    
+    // Load video strictly on optimal connections or desktop
+    if (!isMobile || (!saveData && !slowConnection)) {
+      setLoadVideo(true);
+    }
+  }, []);
 
   useEffect(() => {
     // Respect accessibility constraints
@@ -64,32 +82,49 @@ export default function Moment03Mastery() {
       >
         <div className="container mastery-grid">
           
-          {/* CINEMATIC VIDEO PANEL */}
+          {/* CINEMATIC VIDEO / POSTER FALLBACK PANEL */}
           <div 
             ref={videoRef} 
             className="mastery-video-panel"
             style={{ opacity: 0, willChange: 'opacity' } as React.CSSProperties}
           >
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              aria-label="Chef's hands plating a dish"
-              poster="/assets/chef-plating-poster.webp"
-              style={{
-                width: '100%',
-                aspectRatio: '4/5',
-                objectFit: 'cover',
-                display: 'block',
-                border: '1px solid var(--color-border)', // 1px solid rgba(255,255,255,0.22)
-                boxShadow: 'var(--shadow-deep)', // Deep contrast against the red
-                borderRadius: '4px', // Maximum allowed radius for structural elements
-              } as React.CSSProperties}
-            >
-              <source src="/assets/chef-plating.webm" type="video/webm" />
-              <source src="/assets/chef-plating.mp4" type="video/mp4" />
-            </video>
+            {hasMounted && loadVideo ? (
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                aria-label="Chef's hands plating a dish"
+                poster="/assets/chef-plating-poster.webp"
+                style={{
+                  width: '100%',
+                  aspectRatio: '4/5',
+                  objectFit: 'cover',
+                  display: 'block',
+                  border: '1px solid var(--color-border)', // 1px solid rgba(255,255,255,0.22)
+                  boxShadow: 'var(--shadow-deep)', // Deep contrast against the red
+                  borderRadius: '4px', // Maximum allowed radius for structural elements
+                } as React.CSSProperties}
+              >
+                <source src="/assets/chef-plating.webm" type="video/webm" />
+                <source src="/assets/chef-plating.mp4" type="video/mp4" />
+              </video>
+            ) : (
+              <img
+                src="/assets/chef-plating-poster.webp"
+                alt="Embassy chef plating a dish — craftsmanship at the kitchen"
+                loading="lazy"
+                style={{
+                  width: '100%',
+                  aspectRatio: '4/5',
+                  objectFit: 'cover',
+                  display: 'block',
+                  border: '1px solid var(--color-border)',
+                  boxShadow: 'var(--shadow-deep)',
+                  borderRadius: '4px',
+                } as React.CSSProperties}
+              />
+            )}
           </div>
 
           {/* CURATED EDITORIAL PANEL */}

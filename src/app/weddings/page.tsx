@@ -1,4 +1,3 @@
-// EMBASSY CATERING — src/app/weddings/page.tsx
 import type { Metadata } from 'next';
 import NavBar from '@/components/primitives/NavBar';
 import Moment07Departure from '@/components/Homepage/Moment07departure';
@@ -64,7 +63,7 @@ export default function WeddingsPage() {
           position: 'relative', overflow: 'hidden', padding: 'var(--space-5xl) var(--space-xl)',
         }}>
           <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 80%, rgba(177,18,38,0.25), transparent 60%)', pointerEvents: 'none' }} />
-          <div style={{ textAlign: 'center', position: 'relative', zIndex: 2, maxWidth: '800px' }}>
+          <div id="weddings-hero-content" style={{ textAlign: 'center', position: 'relative', zIndex: 2, maxWidth: '800px' }}>
             <ScriptEyebrow text="Wedding Catering" color="rgba(201,168,76,0.9)" />
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(48px, 7vw, 96px)', fontWeight: 600, color: '#FFFFFF', lineHeight: 1.05, margin: 'var(--space-lg) 0 var(--space-xl)' }}>
               Your Wedding.<br />Our Legacy.
@@ -158,7 +157,7 @@ export default function WeddingsPage() {
 
         {/* ── PRICING BAND ── */}
         <section style={{ background: 'linear-gradient(135deg, #B11226, #8B0000)', padding: 'var(--space-4xl) var(--space-xl)' }}>
-          <div style={{ maxWidth: '900px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-2xl)', alignItems: 'center' }}>
+          <div className="pricing-band-grid" style={{ maxWidth: '900px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-2xl)', alignItems: 'center' }}>
             <div style={{ display: 'flex', gap: 'var(--space-xl)', flexWrap: 'wrap' }}>
               {[{ label: 'Vegetarian', price: '₹2,600', sub: 'per plate, starting' }, { label: 'Non-Vegetarian', price: '₹2,800', sub: 'per plate, starting' }].map((p) => (
                 <div key={p.label} style={{ flex: 1, minWidth: '160px', padding: 'var(--space-xl)', background: 'rgba(255,255,255,0.1)', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.2)' }}>
@@ -239,6 +238,20 @@ export default function WeddingsPage() {
         .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); }
         @media (max-width: 900px) { .diff-grid { grid-template-columns: 1fr; } }
         @media (min-width: 600px) and (max-width: 900px) { .diff-grid { grid-template-columns: 1fr 1fr; } }
+        
+        @media (max-width: 600px) {
+          .diff-grid {
+            grid-template-columns: 1fr !important;
+          }
+          /* Hero padding */
+          #weddings-hero-content {
+            padding: 0 var(--space-lg) !important;
+          }
+          /* Pricing band stack */
+          .pricing-band-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
       ` }} />
     </>
   );

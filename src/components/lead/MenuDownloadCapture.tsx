@@ -1,3 +1,4 @@
+// EMBASSY CATERING — src/components/lead/MenuDownloadCapture.tsx — Optimized 2026-06-13
 'use client';
 
 import React, { useState } from 'react';
@@ -41,11 +42,29 @@ export default function MenuDownloadCapture() {
     border: '1px solid rgba(26,26,26,0.15)',
     borderRadius: '2px',
     padding: '12px 14px',
-    fontSize: '14px',
+    fontSize: '16px', // iOS optimization
     fontFamily: 'var(--font-body)',
     color: 'var(--color-text-dark)',
     backgroundColor: '#FFFFFF',
     outline: 'none',
+    minHeight: '48px', // Ensuring touch target minimum
+  };
+
+  const buttonStyle: React.CSSProperties = {
+    width: '100%',
+    padding: '18px 40px',
+    fontSize: '11px',
+    letterSpacing: '0.16em',
+    fontWeight: 600,
+    textTransform: 'uppercase',
+    color: '#FFFFFF',
+    background: 'linear-gradient(135deg, #8B0000, #B11226)',
+    border: 'none',
+    borderRadius: '2px',
+    cursor: 'pointer',
+    marginTop: 'var(--space-xl)',
+    fontFamily: 'var(--font-body)',
+    minHeight: '48px', // Ensuring touch target minimum
   };
 
   return (
@@ -54,7 +73,7 @@ export default function MenuDownloadCapture() {
         .menu-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
         .menu-form-full { grid-column: 1 / -1; }
         .menu-input:focus { border-color: var(--color-primary) !important; }
-        @media (max-width: 600px) { .menu-form-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 480px) { .menu-form-grid { grid-template-columns: 1fr !important; } }
       `}</style>
       
       <form onSubmit={handleSubmit} className="menu-form-grid">
@@ -81,23 +100,7 @@ export default function MenuDownloadCapture() {
         </div>
         
         <div className="menu-form-full" style={{ marginTop: 'var(--space-sm)' }}>
-          <button 
-            type="submit" 
-            style={{
-              width: '100%',
-              padding: '18px 40px',
-              fontSize: '11px',
-              letterSpacing: '0.16em',
-              fontWeight: 600,
-              textTransform: 'uppercase',
-              color: '#FFFFFF',
-              background: 'linear-gradient(135deg, #8B0000, #B11226)',
-              border: 'none',
-              borderRadius: '2px',
-              cursor: 'pointer',
-              fontFamily: 'var(--font-body)',
-            }}
-          >
+          <button type="submit" style={buttonStyle}>
             Send Me the Menu →
           </button>
         </div>

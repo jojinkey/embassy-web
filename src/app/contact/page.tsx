@@ -1,4 +1,4 @@
-// EMBASSY CATERING — src/app/contact/page.tsx
+// EMBASSY CATERING — src/app/contact/page.tsx — Optimized 2026-06-13
 import type { Metadata } from 'next';
 import NavBar from '@/components/primitives/NavBar';
 import Moment07Departure from '@/components/Homepage/Moment07departure';
@@ -32,21 +32,23 @@ export default function ContactPage() {
             background: 'radial-gradient(ellipse at center top, rgba(255,255,255,0.06), transparent 60%)',
             pointerEvents: 'none',
           }} />
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.22em', color: 'rgba(255,255,255,0.55)', marginBottom: 'var(--space-lg)', textTransform: 'uppercase' }}>
-            Since 1948
-          </p>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(40px, 6vw, 80px)', fontWeight: 600, color: '#FFFFFF', lineHeight: 1.1, marginBottom: 'var(--space-xl)' }}>
-            Begin Your Enquiry.
-          </h1>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(255,255,255,0.72)', maxWidth: '480px', margin: '0 auto', lineHeight: 1.75 }}>
-            Our team responds within 4 business hours.<br />
-            Monday – Saturday, 9 AM – 8 PM.
-          </p>
+          <div id="contact-hero-content" style={{ textAlign: 'center', position: 'relative', zIndex: 2 }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.22em', color: 'rgba(255,255,255,0.55)', marginBottom: 'var(--space-lg)', textTransform: 'uppercase' }}>
+              Since 1948
+            </p>
+            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(40px, 6vw, 80px)', fontWeight: 600, color: '#FFFFFF', lineHeight: 1.1, marginBottom: 'var(--space-xl)' }}>
+              Begin Your Enquiry.
+            </h1>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(255,255,255,0.72)', maxWidth: '480px', margin: '0 auto', lineHeight: 1.75 }}>
+              Our team responds within 4 business hours.<br />
+              Monday – Saturday, 9 AM – 8 PM.
+            </p>
+          </div>
         </section>
 
         {/* ── MAIN CONTENT ── */}
         <section style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
-          <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 380px', gap: 'var(--space-4xl)', alignItems: 'start' }}>
+          <div className="contact-layout" style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 380px', gap: 'var(--space-4xl)', alignItems: 'start' }}>
 
             {/* FORM */}
             <div style={{ background: '#FFFFFF', padding: 'var(--space-3xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
@@ -112,7 +114,7 @@ export default function ContactPage() {
                 ].map((stat) => (
                   <div key={stat.label} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'rgba(255,255,255,0.65)' }}>{stat.label}</span>
-                    <span style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: 600, color: '#C9A84C' }}>{stat.value}</span>
+                    <span className="trust-stat-value" style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: 600, color: '#C9A84C' }}>{stat.value}</span>
                   </div>
                 ))}
               </div>
@@ -141,6 +143,10 @@ export default function ContactPage() {
       <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 900px) {
           .contact-layout { grid-template-columns: 1fr !important; }
+        }
+        @media (max-width: 600px) {
+          #contact-hero-content { padding: 0 var(--space-lg) !important; }
+          .trust-stat-value { font-size: 22px !important; }
         }
       ` }} />
     </>

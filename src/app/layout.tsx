@@ -1,7 +1,8 @@
-// EMBASSY CATERING — layout.tsx — Fixed: Google Fonts + PWA meta
+// EMBASSY CATERING — src/app/layout.tsx — Optimized 2026-06-13
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
-
+import PWARegistrar from '@/components/ui/PWARegistrar'; 
+import PWAInstallPrompt from '@/components/ui/PWAInstallPrompt';
 import '@/styles/variables.css';
 import '@/styles/typography.css';
 import './globals.css';
@@ -50,20 +51,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <head>
-        {/* ── Google Fonts preconnect ── */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-        {/* ── Google Fonts ACTUAL STYLESHEET — this was missing ── */}
-        {/* Cormorant Garamond: display/headlines */}
-        {/* Great Vibes: script/decorative */}
-        {/* Jost: body/UI */}
         <link
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Great+Vibes&family=Jost:wght@200;300;400;500;600&display=swap"
           rel="stylesheet"
         />
 
-        {/* ── PWA ── */}
         <link rel="manifest" href="/manifest.json" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -72,7 +66,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="msapplication-TileColor" content="#B11226" />
         <meta name="msapplication-TileImage" content="/icons/icon-192.png" />
 
-        {/* ── Structured data ── */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -80,10 +73,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
 
       <body>
+        <PWARegistrar />
+        <PWAInstallPrompt />
         {children}
         <CustomCursor />
 
-        {/* ── External scripts — after interactive so fonts load first ── */}
         <Script
           src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
           strategy="afterInteractive"

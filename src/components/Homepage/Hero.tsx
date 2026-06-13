@@ -1,6 +1,7 @@
+// EMBASSY CATERING — src/components/Homepage/Hero.tsx — Optimized 2026-06-13
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import ScriptEyebrow from '../primitives/ScriptEyebrow';
 import EmberParticles from '../ui/EmberParticles';
 
@@ -11,6 +12,24 @@ export default function Hero() {
   const taglineRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const trustRef = useRef<HTMLDivElement>(null);
+
+  const [loadVideo, setLoadVideo] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+    
+    // Check Network Information API for Data Saver or 2G connections
+    const conn = (navigator as any).connection;
+    const saveData = conn?.saveData;
+    const slowConnection = conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g';
+    const isMobile = window.innerWidth < 768;
+    
+    // Load video on desktop always; on mobile only if connection is optimal
+    if (!isMobile || (!saveData && !slowConnection)) {
+      setLoadVideo(true);
+    }
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -30,7 +49,6 @@ export default function Hero() {
 
       setTimeout(() => {
         el.style.transition = `all ${duration} ${ease}`;
-
         Object.assign(el.style, styles);
       }, delay);
     };
@@ -74,34 +92,21 @@ export default function Hero() {
       '1s'
     );
 
-    const line1 =
-      line1Ref.current?.querySelector(
-        '.line-inner'
-      ) as HTMLElement;
-
-    const line2 =
-      line2Ref.current?.querySelector(
-        '.line-inner'
-      ) as HTMLElement;
+    const line1 = line1Ref.current?.querySelector('.line-inner') as HTMLElement;
+    const line2 = line2Ref.current?.querySelector('.line-inner') as HTMLElement;
 
     if (line1) {
       line1.style.transform = 'translateY(120%)';
-
       setTimeout(() => {
-        line1.style.transition =
-          'transform 1.4s ' + ease;
-
+        line1.style.transition = 'transform 1.4s ' + ease;
         line1.style.transform = 'translateY(0)';
       }, 800);
     }
 
     if (line2) {
       line2.style.transform = 'translateY(120%)';
-
       setTimeout(() => {
-        line2.style.transition =
-          'transform 1.4s ' + ease;
-
+        line2.style.transition = 'transform 1.4s ' + ease;
         line2.style.transform = 'translateY(0)';
       }, 1200);
     }
@@ -123,28 +128,45 @@ export default function Hero() {
         background: '#000',
       }}
     >
-      {/* VIDEO */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        poster="/assets/hero-bg-poster.webp"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          zIndex: 0,
-          filter:
-            'brightness(0.38) contrast(1.08) saturate(0.95)',
-          transform: 'scale(1.04)',
-        }}
-      >
-        <source src="/assets/hero-bg.webm" type="video/webm" />
-        <source src="/assets/hero-bg.mp4" type="video/mp4" />
-      </video>
+      {/* BACKGROUND LAYER: VIDEO OR POSTER FALLBACK */}
+      {hasMounted && loadVideo ? (
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/assets/hero-bg-poster.webp"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            zIndex: 0,
+            filter: 'brightness(0.38) contrast(1.08) saturate(0.95)',
+            transform: 'scale(1.04)',
+          }}
+        >
+          <source src="/assets/hero-bg.webm" type="video/webm" />
+          <source src="/assets/hero-bg.mp4" type="video/mp4" />
+        </video>
+      ) : (
+        <img
+          src="/assets/hero-bg-poster.webp"
+          alt="The Embassy Catering Event Atmosphere"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            zIndex: 0,
+            filter: 'brightness(0.38) contrast(1.08) saturate(0.95)',
+            transform: 'scale(1.04)',
+          }}
+          loading="eager"
+        />
+      )}
 
       {/* DARK OVERLAY */}
       <div
@@ -152,8 +174,7 @@ export default function Hero() {
         style={{
           position: 'absolute',
           inset: 0,
-          background:
-            'linear-gradient(to bottom, rgba(0,0,0,0.66), rgba(0,0,0,0.32), rgba(0,0,0,0.78))',
+          background: 'linear-gradient(to bottom, rgba(0,0,0,0.66), rgba(0,0,0,0.32), rgba(0,0,0,0.78))',
           zIndex: 1,
         }}
       />
@@ -164,8 +185,7 @@ export default function Hero() {
         style={{
           position: 'absolute',
           inset: 0,
-          background:
-            'radial-gradient(circle at center, rgba(163,0,0,0.24), transparent 72%)',
+          background: 'radial-gradient(circle at center, rgba(163,0,0,0.24), transparent 72%)',
           mixBlendMode: 'screen',
           zIndex: 2,
         }}
@@ -175,6 +195,7 @@ export default function Hero() {
 
       {/* CONTENT */}
       <div
+        id="hero-content"
         style={{
           position: 'relative',
           zIndex: 20,
@@ -195,10 +216,7 @@ export default function Hero() {
             transform: 'translateY(10px)',
           }}
         >
-          <ScriptEyebrow
-            text="Est. 1948"
-            animate
-          />
+          <ScriptEyebrow text="Est. 1948" animate />
         </div>
 
         {/* LINE 1 */}
@@ -214,13 +232,11 @@ export default function Hero() {
             style={{
               fontFamily: 'var(--font-display)',
               fontWeight: 700,
-              fontSize:
-                'clamp(58px, 8vw, 118px)',
+              fontSize: 'clamp(58px, 8vw, 118px)',
               lineHeight: 0.92,
               letterSpacing: '-0.05em',
               color: '#FFFFFF',
-              textShadow:
-                '0 12px 50px rgba(0,0,0,0.58)',
+              textShadow: '0 12px 50px rgba(0,0,0,0.58)',
             }}
           >
             When The Celebration
@@ -240,13 +256,11 @@ export default function Hero() {
               fontFamily: 'var(--font-display)',
               fontStyle: 'italic',
               fontWeight: 700,
-              fontSize:
-                'clamp(58px, 8vw, 118px)',
+              fontSize: 'clamp(58px, 8vw, 118px)',
               lineHeight: 0.92,
               letterSpacing: '-0.05em',
               color: '#FFFFFF',
-              textShadow:
-                '0 12px 50px rgba(0,0,0,0.58)',
+              textShadow: '0 12px 50px rgba(0,0,0,0.58)',
             }}
           >
             Must Be Remembered.
@@ -266,11 +280,7 @@ export default function Hero() {
             flexWrap: 'wrap',
           }}
         >
-          {[
-            'Luxury Multi-Cuisine Catering',
-            'Delhi NCR',
-            'Since 1948',
-          ].map((item, i) => (
+          {['Luxury Multi-Cuisine Catering', 'Delhi NCR', 'Since 1948'].map((item, i) => (
             <React.Fragment key={item}>
               {i > 0 && (
                 <span
@@ -278,8 +288,7 @@ export default function Hero() {
                     width: 5,
                     height: 5,
                     borderRadius: '50%',
-                    background:
-                      'rgba(255,255,255,0.72)',
+                    background: 'rgba(255,255,255,0.72)',
                   }}
                 />
               )}
@@ -331,50 +340,29 @@ export default function Hero() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-
                 width: 320,
                 height: 82,
-
                 padding: '0 42px',
-
-                background:
-                  'linear-gradient(135deg, #B11226 0%, #A30000 45%, #8B0000 100%)',
-
+                background: 'linear-gradient(135deg, #B11226 0%, #A30000 45%, #8B0000 100%)',
                 color: '#FFFFFF',
-
-                border:
-                  '1px solid rgba(255,255,255,0.16)',
-
+                border: '1px solid rgba(255,255,255,0.16)',
                 fontFamily: 'var(--font-body)',
                 fontWeight: 700,
                 fontSize: 12,
-
                 letterSpacing: '0.22em',
                 textTransform: 'uppercase',
-
                 textDecoration: 'none',
-
                 backdropFilter: 'blur(10px)',
-
-                boxShadow:
-                  '0 20px 60px rgba(163,0,0,0.42)',
-
-                transition:
-                  'all 0.45s cubic-bezier(0.16,1,0.3,1)',
+                boxShadow: '0 20px 60px rgba(163,0,0,0.42)',
+                transition: 'all 0.45s cubic-bezier(0.16,1,0.3,1)',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform =
-                  'translateY(-4px) scale(1.02)';
-
-                e.currentTarget.style.boxShadow =
-                  '0 28px 90px rgba(177,18,38,0.58)';
+                e.currentTarget.style.transform = 'translateY(-4px) scale(1.02)';
+                e.currentTarget.style.boxShadow = '0 28px 90px rgba(177,18,38,0.58)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.transform =
-                  'translateY(0px) scale(1)';
-
-                e.currentTarget.style.boxShadow =
-                  '0 20px 60px rgba(163,0,0,0.42)';
+                e.currentTarget.style.transform = 'translateY(0px) scale(1)';
+                e.currentTarget.style.boxShadow = '0 20px 60px rgba(163,0,0,0.42)';
               }}
             >
               {btn.text}
@@ -392,10 +380,8 @@ export default function Hero() {
           right: 0,
           bottom: 0,
           height: 58,
-          background:
-            'rgba(255,255,255,0.96)',
-          borderTop:
-            '1px solid rgba(163,0,0,0.12)',
+          background: 'rgba(255,255,255,0.96)',
+          borderTop: '1px solid rgba(163,0,0,0.12)',
           display: 'flex',
           alignItems: 'center',
           overflow: 'hidden',
@@ -425,8 +411,7 @@ export default function Hero() {
                   fontSize: 11,
                   letterSpacing: '0.24em',
                   textTransform: 'uppercase',
-                  color:
-                    'var(--color-red-premium)',
+                  color: 'var(--color-red-premium)',
                   whiteSpace: 'nowrap',
                 }}
               >
@@ -435,8 +420,7 @@ export default function Hero() {
 
               <span
                 style={{
-                  color:
-                    'rgba(163,0,0,0.48)',
+                  color: 'rgba(163,0,0,0.48)',
                   fontSize: 16,
                 }}
               >
@@ -461,7 +445,6 @@ export default function Hero() {
           0% {
             transform: translateX(0);
           }
-
           100% {
             transform: translateX(-50%);
           }
@@ -470,6 +453,13 @@ export default function Hero() {
         @media (max-width: 900px) {
           #moment-01-arrival a {
             width: 100% !important;
+          }
+        }
+        
+        /* Mobile Performance Spacing Override */
+        @media (max-width: 600px) {
+          #hero-content {
+            padding: 0 var(--space-lg) !important;
           }
         }
       `}</style>
