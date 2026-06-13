@@ -51,10 +51,9 @@ export default function CustomCursor() {
     };
   }, [visible]);
 
-  return (
+ return (
     <>
-      {/* 
-        mix-blend-mode: difference is the key:
+      {/* mix-blend-mode: difference is the key:
         - Over WHITE background  → white - white = black (near-black dot) 
         - Over RED  background   → white - red  = cyan-ish... 
 
@@ -75,7 +74,7 @@ export default function CustomCursor() {
         - A white dot always (mix-blend-mode: difference) → dark on white, light on dark
         - Works perfectly for the Embassy palette since backgrounds are either 
           near-white (#FFFDF8) or deep red (#B11226)
-      -->
+      */}
 
       {/* Primary dot — white with difference blend */}
       <div
@@ -125,5 +124,6 @@ export default function CustomCursor() {
         }}
       />
     </>
+
   );
 }

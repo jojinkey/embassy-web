@@ -1,0 +1,148 @@
+// EMBASSY CATERING — src/app/contact/page.tsx
+import type { Metadata } from 'next';
+import NavBar from '@/components/primitives/NavBar';
+import Moment07Departure from '@/components/Homepage/Moment07departure';
+import EnquiryForm from '@/components/lead/EnquiryForm';
+import WhatsappButton from '@/components/ui/WhatsappButton';
+
+export const metadata: Metadata = {
+  title: 'Enquire — Begin Your Event',
+  description:
+    'Reach out to The Embassy Catering for weddings, corporate events, diplomatic functions, or tasting sessions. We respond within 4 business hours.',
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <NavBar />
+      <WhatsappButton />
+
+      <main style={{ paddingTop: '82px' }}>
+
+        {/* ── HERO ── */}
+        <section style={{
+          background: 'linear-gradient(135deg, #B11226 0%, #8B0000 100%)',
+          padding: 'var(--space-5xl) var(--space-xl) var(--space-4xl)',
+          textAlign: 'center',
+          position: 'relative',
+          overflow: 'hidden',
+        }}>
+          <div style={{
+            position: 'absolute', inset: 0,
+            background: 'radial-gradient(ellipse at center top, rgba(255,255,255,0.06), transparent 60%)',
+            pointerEvents: 'none',
+          }} />
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.22em', color: 'rgba(255,255,255,0.55)', marginBottom: 'var(--space-lg)', textTransform: 'uppercase' }}>
+            Since 1948
+          </p>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(40px, 6vw, 80px)', fontWeight: 600, color: '#FFFFFF', lineHeight: 1.1, marginBottom: 'var(--space-xl)' }}>
+            Begin Your Enquiry.
+          </h1>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(255,255,255,0.72)', maxWidth: '480px', margin: '0 auto', lineHeight: 1.75 }}>
+            Our team responds within 4 business hours.<br />
+            Monday – Saturday, 9 AM – 8 PM.
+          </p>
+        </section>
+
+        {/* ── MAIN CONTENT ── */}
+        <section style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 380px', gap: 'var(--space-4xl)', alignItems: 'start' }}>
+
+            {/* FORM */}
+            <div style={{ background: '#FFFFFF', padding: 'var(--space-3xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 2.5vw, 36px)', fontWeight: 600, color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>
+                Tell us about your event.
+              </h2>
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(26,26,26,0.55)', marginBottom: 'var(--space-2xl)', lineHeight: 1.7 }}>
+                Select your event type and we'll match you with the right enquiry path.
+              </p>
+              <EnquiryForm />
+            </div>
+
+            {/* SIDEBAR */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-xl)' }}>
+
+              {/* Direct contact */}
+              <div style={{ background: '#FFFFFF', padding: 'var(--space-2xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
+                <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.18em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-lg)' }}>
+                  Reach Us Directly
+                </h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-lg)' }}>
+                  <a href="tel:+911141234567" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none' }}>
+                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.12em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: '3px' }}>Phone</span>
+                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'var(--color-primary)', fontWeight: 500 }}>+91 11 4123 4567</span>
+                  </a>
+                  <a href="https://wa.me/919876543210?text=Hello%20Embassy%20Catering%2C%20I%27d%20like%20to%20enquire%20about%20catering%20for%20my%20event."
+                    target="_blank" rel="noopener noreferrer"
+                    style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none' }}>
+                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.12em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: '3px' }}>WhatsApp</span>
+                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: '#25D366', fontWeight: 500 }}>Chat with us ↗</span>
+                  </a>
+                  <a href="mailto:events@embassycatering.com" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none' }}>
+                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.12em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: '3px' }}>Email</span>
+                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--color-primary)', fontWeight: 400 }}>events@embassycatering.com</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Location */}
+              <div style={{ background: '#FFFFFF', padding: 'var(--space-2xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
+                <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.18em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-lg)' }}>
+                  Our Kitchen
+                </h3>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(26,26,26,0.7)', lineHeight: 1.8 }}>
+                  C-27, Okhla Industrial Area<br />
+                  Phase 1, New Delhi — 110020
+                </p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'rgba(26,26,26,0.45)', marginTop: 'var(--space-md)', lineHeight: 1.7 }}>
+                  Monday – Saturday<br />9:00 AM – 8:00 PM
+                </p>
+              </div>
+
+              {/* Trust signals */}
+              <div style={{ background: 'linear-gradient(135deg, #B11226, #8B0000)', padding: 'var(--space-2xl)', borderRadius: '4px' }}>
+                <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.18em', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', marginBottom: 'var(--space-lg)' }}>
+                  Trusted Since 1948
+                </h3>
+                {[
+                  { value: '5.0 ★', label: 'WedMeGood Rating' },
+                  { value: '4.1 ★', label: 'JustDial · 6,459 ratings' },
+                  { value: '10M+', label: 'Guests served' },
+                  { value: '75+', label: 'Years of excellence' },
+                ].map((stat) => (
+                  <div key={stat.label} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 0', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'rgba(255,255,255,0.65)' }}>{stat.label}</span>
+                    <span style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: 600, color: '#C9A84C' }}>{stat.value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── MAP SECTION ── */}
+        <section style={{ background: '#F5F5F0' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 var(--space-xl) var(--space-4xl)' }}>
+            <div style={{ borderRadius: '4px', overflow: 'hidden', height: '320px', border: '1px solid rgba(26,26,26,0.1)' }}>
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.4!2d77.2673!3d28.5355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDMyJzA3LjgiTiA3N8KwMTYnMDIuMyJF!5e0!3m2!1sen!2sin!4v1234567890"
+                width="100%" height="100%"
+                style={{ border: 0 }} allowFullScreen loading="lazy"
+                title="Embassy Catering Location — Okhla Phase 1, New Delhi"
+              />
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <Moment07Departure />
+
+      <style dangerouslySetInnerHTML={{ __html: `
+        @media (max-width: 900px) {
+          .contact-layout { grid-template-columns: 1fr !important; }
+        }
+      ` }} />
+    </>
+  );
+}
