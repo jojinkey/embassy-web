@@ -1,4 +1,4 @@
-// EMBASSY CATERING — src/components/lead/EnquiryForm.tsx — Optimized 2026-06-13
+// EMBASSY CATERING — src/components/lead/EnquiryForm.tsx — Optimized June 15, 2026
 'use client';
 
 import React, { useState } from 'react';
@@ -20,8 +20,8 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
 
   if (submitted) {
     return (
-      <div style={{ padding: 'var(--space-4xl) var(--space-xl)', textAlign: 'center', background: 'var(--color-bg-cream)', borderRadius: '2px' }}>
-        <div style={{ fontSize: '48px', color: 'var(--color-gold)', marginBottom: 'var(--space-md)' }}>✓</div>
+      <div style={{ padding: 'var(--space-4xl) var(--space-xl)', textAlign: 'center', background: '#FAF7F2', borderRadius: '2px' }}>
+        <div style={{ fontSize: '48px', color: '#C9A84C', marginBottom: 'var(--space-md)' }}>✓</div>
         <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', color: 'var(--color-text-dark)', marginBottom: 'var(--space-sm)' }}>
           Your enquiry has been received.
         </h3>
@@ -80,18 +80,18 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
 
   return (
     <div style={{ background: '#FFFFFF', padding: 'var(--space-2xl)', borderRadius: '2px', border: '1px solid rgba(26,26,26,0.08)' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .enquiry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-lg); }
         .enquiry-full { grid-column: 1 / -1; }
-        .enquiry-input:focus { border-color: var(--color-primary) !important; }
+        .enquiry-input:focus { border-color: #B11226 !important; }
         
         @media (max-width: 480px) { 
           .enquiry-grid { grid-template-columns: 1fr !important; } 
           .form-tabs { font-size: 10px !important; gap: var(--space-sm) !important; }
         }
-      `}</style>
+      `}} />
 
-      {/* Tabs */}
+      {/* Tabs Switcher Grid Axis */}
       <div className="form-tabs" style={{ display: 'flex', gap: 'var(--space-lg)', borderBottom: '1px solid rgba(26,26,26,0.08)', marginBottom: 'var(--space-2xl)', overflowX: 'auto' }}>
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -99,12 +99,12 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
             <button
               key={tab.id}
               type="button"
-              onClick={() => setActiveTab(tab.id as any)}
+              onClick={() => setActiveTab(tab.id)}
               style={{
                 background: 'none',
                 border: 'none',
-                borderBottom: isActive ? '2px solid var(--color-primary)' : '2px solid transparent',
-                color: isActive ? 'var(--color-primary)' : 'rgba(26,26,26,0.45)',
+                borderBottom: isActive ? '2px solid #B11226' : '2px solid transparent',
+                color: isActive ? '#B11226' : 'rgba(26,26,26,0.45)',
                 padding: '0 0 var(--space-sm) 0',
                 fontSize: '13px',
                 fontWeight: isActive ? 600 : 400,
@@ -122,6 +122,9 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
       </div>
 
       <form onSubmit={handleSubmit}>
+        <input type="hidden" name="enquiry_type" value={activeTab} />
+
+        {/* ── WEDDING TAB ENTRY FIELDS ── */}
         {activeTab === 'wedding' && (
           <div className="enquiry-grid">
             <div>
@@ -172,8 +175,94 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
           </div>
         )}
 
-        {/* Similar updates for corporate and tasting tabs... */}
-        {/* ... */}
+        {/* ── FIXED: CORPORATE TAB ENTRY FIELDS ── */}
+        {activeTab === 'corporate' && (
+          <div className="enquiry-grid">
+            <div>
+              <label htmlFor="c-company" style={labelStyle}>Company / Institution Name</label>
+              <input type="text" id="c-company" name="company_name" required style={inputStyle} className="enquiry-input" />
+            </div>
+            <div>
+              <label htmlFor="c-contact" style={labelStyle}>Contact Person Name</label>
+              <input type="text" id="c-contact" name="name" required style={inputStyle} className="enquiry-input" />
+            </div>
+            <div>
+              <label htmlFor="c-mobile" style={labelStyle}>Mobile Number</label>
+              <input type="tel" id="c-mobile" name="mobile" required style={inputStyle} className="enquiry-input" />
+            </div>
+            <div>
+              <label htmlFor="c-email" style={labelStyle}>Official Email Address</label>
+              <input type="email" id="c-email" name="email" required style={inputStyle} className="enquiry-input" />
+            </div>
+            <div>
+              <label htmlFor="c-date" style={labelStyle}>Event Date</label>
+              <input type="date" id="c-date" name="date" required style={inputStyle} className="enquiry-input" />
+            </div>
+            <div>
+              <label htmlFor="c-format" style={labelStyle}>Type of Event</label>
+              <select id="c-format" name="event_format" style={inputStyle} className="enquiry-input">
+                <option value="Corporate Lunch/Dinner">Corporate Lunch / Dinner</option>
+                <option value="Conference/Seminar">Conference / Seminar</option>
+                <option value="Diplomatic Reception">Diplomatic Reception</option>
+                <option value="Gala/Award Ceremony">Award Ceremony / Gala</option>
+                <option value="Cocktail Networking">Cocktail Networking Service</option>
+                <option value="Social Milestone">Private Social Celebration</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="c-guests" style={labelStyle}>Estimated Attendance</label>
+              <select id="c-guests" name="guests" style={inputStyle} className="enquiry-input">
+                <option value="50–100">50 – 100 guests</option>
+                <option value="100–300">100 – 300 guests</option>
+                <option value="300–500">300 – 500 guests</option>
+                <option value="500–1000">500 – 1,000 guests</option>
+                <option value="1000+">1,000+ guests (Large Scale Banquet)</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="c-venue" style={labelStyle}>Event Venue/Location</label>
+              <input type="text" id="c-venue" name="venue" placeholder="E.g. Embassy complex, corporate office, hotel" style={inputStyle} className="enquiry-input" />
+            </div>
+            <div className="enquiry-full">
+              <label htmlFor="c-spec" style={labelStyle}>Special Instructions / Protocol Constraints</label>
+              <textarea id="c-spec" name="special_notes" rows={3} placeholder="E.g. Expats menu requirements, specific dietary mandates, VIP security protocols..." style={{...inputStyle, resize: 'vertical'}} className="enquiry-input" />
+            </div>
+          </div>
+        )}
+
+        {/* ── FIXED: TASTING CONSULTATION ENTRY FIELDS ── */}
+        {activeTab === 'tasting' && (
+          <div className="enquiry-grid">
+            <div>
+              <label htmlFor="t-name" style={labelStyle}>Full Name</label>
+              <input type="text" id="t-name" name="name" required style={inputStyle} className="enquiry-input" />
+            </div>
+            <div>
+              <label htmlFor="t-mobile" style={labelStyle}>Mobile Number</label>
+              <input type="tel" id="t-mobile" name="mobile" required style={inputStyle} className="enquiry-input" />
+            </div>
+            <div className="enquiry-full">
+              <label htmlFor="t-email" style={labelStyle}>Email Address</label>
+              <input type="email" id="t-email" name="email" required style={inputStyle} className="enquiry-input" />
+            </div>
+            <div>
+              <label htmlFor="t-proposed-date" style={labelStyle}>Target Wedding/Event Date</label>
+              <input type="date" id="t-proposed-date" name="event_date" required style={inputStyle} className="enquiry-input" />
+            </div>
+            <div>
+              <label htmlFor="t-guests" style={labelStyle}>Anticipated Event Guest Scale</label>
+              <input type="number" id="t-guests" name="expected_guests" placeholder="E.g. 500" style={inputStyle} className="enquiry-input" />
+            </div>
+            <div className="enquiry-full">
+              <label htmlFor="t-tasting-date" style={labelStyle}>Requested Tasting Date (Tue - Sat, 10 AM - 4 PM)</label>
+              <input type="date" id="t-tasting-date" name="requested_tasting_date" required style={inputStyle} className="enquiry-input" />
+            </div>
+            <div className="enquiry-full">
+              <label htmlFor="t-dishes" style={labelStyle}>Target Dishes or Cuisines to Sample</label>
+              <textarea id="t-dishes" name="target_sampling_profile" rows={3} placeholder="List 4-5 signature items you are most eager to evaluate for your menu blueprint..." style={{...inputStyle, resize: 'vertical'}} className="enquiry-input" />
+            </div>
+          </div>
+        )}
         
         <button type="submit" style={buttonStyle}>
           Submit Enquiry →
