@@ -26,6 +26,7 @@
      ========================================================================== */
   --section-red-bg: linear-gradient(135deg, #B11226 0%, #A30000 45%, #8B0000 100%);
   --section-white-bg: linear-gradient(180deg, #FFFFFF 0%, #FFF7F7 40%, #FFFFFF 100%);
+  --gradient-primary: linear-gradient(135deg, #B11226 0%, #A30000 45%, #8B0000 100%);
 
   /* ==========================================================================
      SHADOWS & DEPTH

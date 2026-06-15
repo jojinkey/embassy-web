@@ -1,10 +1,11 @@
-// EMBASSY CATERING — src/app/events/page.tsx — Optimized 2026-06-13
+// EMBASSY CATERING — src/app/events/page.tsx — Optimized June 15, 2026
 import type { Metadata } from 'next';
 import NavBar from '@/components/primitives/NavBar';
 import Moment07Departure from '@/components/Homepage/Moment07departure';
 import EnquiryForm from '@/components/lead/EnquiryForm';
-import TestimonialGrid  from '@/components/shared/Testimonials';
+import TestimonialGrid from '@/components/shared/Testimonials';
 import FAQAccordion, { CORE_FAQS } from '@/components/shared/FAQAccordion';
+import GoogleReviews from '@/components/shared/GoogleReviews';
 import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 
@@ -134,14 +135,12 @@ export default function EventsPage() {
           </div>
         </section>
 
-        {/* ── TESTIMONIALS ── */}
-        <section style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        {/* ── LIVE GOOGLE REVIEWS PIPELINE INTEGRATION ── */}
+        <GoogleReviews placeId="ChIJ89u9_pDeDDkR_0y0p2Xm-9I" maxReviews={3} />
+
+        {/* ── LEGACY REVIEWS ARCHIVE FALLBACK ── */}
+        <section style={{ background: '#FFFFFF', padding: '0 var(--space-xl) var(--space-5xl)' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-            <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 48px)', fontWeight: 600, color: 'var(--color-text-dark)' }}>
-                What our clients say.
-              </h2>
-            </div>
             <TestimonialGrid theme="light" count={3} />
           </div>
         </section>

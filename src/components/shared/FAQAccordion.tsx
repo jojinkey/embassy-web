@@ -1,3 +1,4 @@
+// EMBASSY CATERING — src/components/shared/FAQAccordion.tsx — Optimized June 15, 2026
 import React from 'react';
 import FAQAccordionClient from './FAQAccordionClient';
 

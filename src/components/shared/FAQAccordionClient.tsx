@@ -1,3 +1,4 @@
+// EMBASSY CATERING — src/components/shared/FAQAccordionClient.tsx — Optimized June 15, 2026
 'use client';
 
 import React, { useState } from 'react';

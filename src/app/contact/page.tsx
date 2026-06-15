@@ -1,8 +1,9 @@
-// EMBASSY CATERING — src/app/contact/page.tsx — Optimized 2026-06-13
+// EMBASSY CATERING — src/app/contact/page.tsx — Optimized June 15, 2026
 import type { Metadata } from 'next';
 import NavBar from '@/components/primitives/NavBar';
 import Moment07Departure from '@/components/Homepage/Moment07departure';
 import EnquiryForm from '@/components/lead/EnquiryForm';
+import FAQAccordion, { WEDDING_FAQS, CORE_FAQS } from '@/components/shared/FAQAccordion';
 import WhatsappButton from '@/components/ui/WhatsappButton';
 
 export const metadata: Metadata = {
@@ -12,6 +13,9 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  // Combine FAQs cleanly for complete site coverage on the main contact point
+  const combinedFAQs = [...WEDDING_FAQS.slice(0, 4), ...CORE_FAQS.slice(0, 4)];
+
   return (
     <>
       <NavBar />
@@ -50,7 +54,7 @@ export default function ContactPage() {
         <section style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div className="contact-layout" style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 380px', gap: 'var(--space-4xl)', alignItems: 'start' }}>
 
-            {/* FORM */}
+            {/* FORM CONTAINER */}
             <div style={{ background: '#FFFFFF', padding: 'var(--space-3xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 2.5vw, 36px)', fontWeight: 600, color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>
                 Tell us about your event.
@@ -61,10 +65,10 @@ export default function ContactPage() {
               <EnquiryForm />
             </div>
 
-            {/* SIDEBAR */}
+            {/* SIDEBAR BLOCK LAYOUT */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-xl)' }}>
 
-              {/* Direct contact */}
+              {/* Direct contact info card */}
               <div style={{ background: '#FFFFFF', padding: 'var(--space-2xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
                 <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.18em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-lg)' }}>
                   Reach Us Directly
@@ -87,7 +91,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Location */}
+              {/* Kitchen Location coordinates info card */}
               <div style={{ background: '#FFFFFF', padding: 'var(--space-2xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
                 <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.18em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-lg)' }}>
                   Our Kitchen
@@ -101,7 +105,7 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              {/* Trust signals */}
+              {/* Trust signals metrics block layout */}
               <div style={{ background: 'linear-gradient(135deg, #B11226, #8B0000)', padding: 'var(--space-2xl)', borderRadius: '4px' }}>
                 <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.18em', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', marginBottom: 'var(--space-lg)' }}>
                   Trusted Since 1948
@@ -122,15 +126,27 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* ── MAP SECTION ── */}
+        {/* ── CENTRAL FAQS SYNCHRONIZATION MATRIX SECTION ── */}
+        <section style={{ background: '#FFFFFF', padding: '0 var(--space-xl) var(--space-5xl)' }}>
+          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+            <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 600, color: 'var(--color-text-dark)' }}>
+                Frequently Asked Questions
+              </h2>
+            </div>
+            <FAQAccordion faqs={combinedFAQs} theme="light" includeSchema={true} />
+          </div>
+        </section>
+
+        {/* ── MAP EMBED AXIS SECTION ── */}
         <section style={{ background: '#F5F5F0' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 var(--space-xl) var(--space-4xl)' }}>
             <div style={{ borderRadius: '4px', overflow: 'hidden', height: '320px', border: '1px solid rgba(26,26,26,0.1)' }}>
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.4!2d77.2673!3d28.5355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDMyJzA3LjgiTiA3N8KwMTYnMDIuMyJF!5e0!3m2!1sen!2sin!4v1234567890"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.4746624996414!2d77.2687588761158!3d28.52543417572421!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce197febebb33%3A0xd9fbe665a7b44cff!2sThe%20Embassy%20Catering!5e0!3m2!1sen!2sin!4v1718460000000!5m2!1sen!2sin"
                 width="100%" height="100%"
                 style={{ border: 0 }} allowFullScreen loading="lazy"
-                title="Embassy Catering Location — Okhla Phase 1, New Delhi"
+                title="The Embassy Catering Kitchen Location — Okhla Phase 1, New Delhi"
               />
             </div>
           </div>

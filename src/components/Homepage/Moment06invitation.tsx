@@ -1,4 +1,4 @@
-// EMBASSY CATERING — src/components/Homepage/Moment06invitation.tsx — Optimized June 8, 2026
+// EMBASSY CATERING — src/components/Homepage/Moment06invitation.tsx — Optimized June 15, 2026
 'use client';
 
 import React, { useRef, useEffect } from 'react';
@@ -78,7 +78,7 @@ export default function Moment06Invitation() {
           inset: 0,
           background: 'radial-gradient(circle at center, rgba(177, 18, 38, 0.08), transparent 60%)',
           pointerEvents: 'none',
-        } as React.CSSProperties}
+         } as React.CSSProperties}
       />
 
       <div
@@ -136,10 +136,8 @@ export default function Moment06Invitation() {
           <ButtonPrimary 
             href="/contact"
             style={{
-              // Explicitly enforcing the exact reversed gradient string as requested
-              backgroundImage: 'linear-gradient(135deg, #8B0000, #A30000, #B11226)',
               padding: '20px 52px',
-            } as React.CSSProperties}
+            }}
           >
             Begin Your Enquiry
           </ButtonPrimary>

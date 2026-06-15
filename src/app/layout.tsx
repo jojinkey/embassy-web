@@ -1,4 +1,4 @@
-// EMBASSY CATERING — src/app/layout.tsx — Optimized 2026-06-13
+// EMBASSY CATERING — src/app/layout.tsx — Optimized June 15, 2026
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import PWARegistrar from '@/components/ui/PWARegistrar'; 
@@ -10,6 +10,9 @@ import './globals.css';
 import CustomCursor from '@/components/ui/CustomCursor';
 
 export const metadata: Metadata = {
+  // FIXED: Added metadataBase configuration to cleanly resolve production asset paths
+  metadataBase: new URL('https://embassy-catering.netlify.app'),
+
   title: {
     template: '%s | The Embassy Catering — Since 1948',
     default: 'The Embassy Catering — Luxury Multi-Cuisine Catering Delhi NCR Since 1948',
@@ -30,6 +33,56 @@ export const metadata: Metadata = {
     apple: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
     shortcut: '/favicon.ico',
   },
+  
+  keywords: [
+    'luxury catering Delhi', 'wedding caterer Delhi NCR', 'embassy catering since 1948',
+    'multi-cuisine catering Delhi', 'corporate event catering Delhi', 'diplomatic catering India',
+    'best caterer Delhi', 'catering for 2000 guests Delhi', 'royal cuisine catering'
+  ],
+  
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: 'https://embassy-catering.netlify.app',
+    siteName: 'The Embassy Catering',
+    title: 'The Embassy Catering — Luxury Catering Delhi NCR Since 1948',
+    description: "Delhi's original luxury caterer since 1948. Award-winning multi-cuisine catering for weddings, corporate, and diplomatic events across Delhi NCR.",
+    images: [
+      {
+        url: '/assets/hero-bg-poster.webp',
+        width: 1200,
+        height: 630,
+        alt: 'The Embassy Catering — Heritage luxury catering since 1948',
+      },
+    ],
+  },
+  
+  twitter: {
+    card: 'summary_large_image',
+    title: 'The Embassy Catering — Luxury Catering Delhi NCR Since 1948',
+    description: "Delhi's original luxury caterer since 1948.",
+    images: ['/assets/hero-bg-poster.webp'],
+  },
+  
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  
+  alternates: {
+    canonical: 'https://embassy-catering.netlify.app',
+  },
+  
+  verification: {
+    google: 'REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_TOKEN',
+  },
 };
 
 export const viewport: Viewport = {
@@ -41,11 +94,51 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'FoodEstablishment',
-    name: 'The Embassy Catering',
-    foundingDate: '1948',
-    areaServed: 'Delhi NCR',
-    servesCuisine: 'Multi-Cuisine',
+    '@graph': [
+      {
+        '@type': 'FoodEstablishment',
+        '@id': 'https://embassy-catering.netlify.app/#organization',
+        name: 'The Embassy Catering',
+        foundingDate: '1948',
+        description: "Delhi NCR's original luxury caterer since 1948. Multi-cuisine catering for weddings, corporate events, and diplomatic banquets.",
+        areaServed: {
+          '@type': 'GeoCircle',
+          geoMidpoint: { '@type': 'GeoCoordinates', latitude: 28.6139, longitude: 77.2090 },
+          geoRadius: '100000'
+        },
+        servesCuisine: ['North Indian', 'Mughlai', 'Continental', 'Chinese', 'Mediterranean', 'Multi-Cuisine'],
+        priceRange: '₹₹₹₹',
+        address: {
+          '@type': 'PostalAddress',
+          addressRegion: 'Delhi NCR',
+          addressCountry: 'IN',
+        },
+        url: 'https://embassy-catering.netlify.app',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://embassy-catering.netlify.app/assets/embassy-logo.png',
+        },
+        sameAs: [
+          'https://www.instagram.com/embassycatering',
+          'https://www.facebook.com/embassycatering',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://embassy-catering.netlify.app/#website',
+        url: 'https://embassy-catering.netlify.app',
+        name: 'The Embassy Catering',
+        description: 'Luxury multi-cuisine catering Delhi NCR since 1948',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: 'https://embassy-catering.netlify.app/journal?q={search_term_string}',
+          },
+          'query-input': 'required name=search_term_string',
+        },
+      },
+    ],
   };
 
   return (

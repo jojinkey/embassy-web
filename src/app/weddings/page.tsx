@@ -1,9 +1,11 @@
+// EMBASSY CATERING — src/app/weddings/page.tsx — Optimized June 15, 2026
 import type { Metadata } from 'next';
 import NavBar from '@/components/primitives/NavBar';
 import Moment07Departure from '@/components/Homepage/Moment07departure';
 import EnquiryForm from '@/components/lead/EnquiryForm';
-import TestimonialGrid  from '@/components/shared/Testimonials';
+import TestimonialGrid from '@/components/shared/Testimonials';
 import FAQAccordion, { WEDDING_FAQS } from '@/components/shared/FAQAccordion';
+import GoogleReviews from '@/components/shared/GoogleReviews';
 import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 
@@ -182,21 +184,13 @@ export default function WeddingsPage() {
           </div>
         </section>
 
-        {/* ── TESTIMONIALS ── */}
-        <section style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        {/* ── LIVE GOOGLE REVIEWS PIPELINE INTEGRATION ── */}
+        <GoogleReviews placeId="ChIJ89u9_pDeDDkR_0y0p2Xm-9I" maxReviews={3} />
+
+        {/* ── LEGACY REVIEWS ARCHIVE FALLBACK ── */}
+        <section style={{ background: '#FFFFFF', padding: '0 var(--space-xl) var(--space-5xl)' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-            <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
-              <ScriptEyebrow text="From Our Guests" color="var(--color-primary)" />
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 48px)', fontWeight: 600, color: 'var(--color-text-dark)' }}>
-                Join 10 million guests who've trusted Embassy.
-              </h2>
-            </div>
             <TestimonialGrid theme="light" count={3} />
-            <div style={{ textAlign: 'center', marginTop: 'var(--space-3xl)' }}>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'rgba(26,26,26,0.45)', letterSpacing: '0.08em' }}>
-                5.0 ★ on WedMeGood · 4.1 ★ on JustDial (6,459 ratings) · 5 ★ on VenueLook
-              </p>
-            </div>
           </div>
         </section>
 

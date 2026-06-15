@@ -1,4 +1,4 @@
-// EMBASSY CATERING — src/components/primitives/ButtonPrimary.tsx — Optimized June 8, 2026
+// EMBASSY CATERING — src/components/primitives/ButtonPrimary.tsx — Optimized June 15, 2026
 'use client';
 
 import React, { ButtonHTMLAttributes, AnchorHTMLAttributes } from 'react';
@@ -12,6 +12,7 @@ type ButtonPrimaryProps = {
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
   fullWidth?: boolean;
+  style?: React.CSSProperties;
 } & (ButtonHTMLAttributes<HTMLButtonElement> | AnchorHTMLAttributes<HTMLAnchorElement>);
 
 export default function ButtonPrimary({
@@ -22,6 +23,7 @@ export default function ButtonPrimary({
   type = 'button',
   disabled = false,
   fullWidth = false,
+  style,
   ...rest
 }: ButtonPrimaryProps) {
   
@@ -30,7 +32,7 @@ export default function ButtonPrimary({
   // .type-button enforces the strict Jost typography hierarchy.
   const combinedClasses = `luxury-btn-red type-button ${className}`.trim();
 
-  // Minimal inline styles to handle layout constraints and state
+  // Foundational inline styles for structural constraints and state
   const dynamicStyles: React.CSSProperties = {
     width: fullWidth ? '100%' : 'auto',
     opacity: disabled ? 0.5 : 1,
@@ -38,12 +40,15 @@ export default function ButtonPrimary({
     whiteSpace: 'nowrap',
   };
 
+  // Explicitly merge incoming styles AFTER base dynamic styles so parameters win cleanly
+  const mergedStyles = { ...dynamicStyles, ...style };
+
   if (href) {
     return (
       <Link
         href={href}
         className={combinedClasses}
-        style={dynamicStyles}
+        style={mergedStyles}
         {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
       >
         {children}
@@ -55,7 +60,7 @@ export default function ButtonPrimary({
     <button
       type={type}
       className={combinedClasses}
-      style={dynamicStyles}
+      style={mergedStyles}
       onClick={onClick}
       disabled={disabled}
       {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
