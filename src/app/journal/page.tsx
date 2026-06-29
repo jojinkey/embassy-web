@@ -8,10 +8,10 @@ import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import { getAllPosts } from '@/lib/blog';
 
 export const metadata: Metadata = {
-  title: 'Journal & Insights | The Embassy Catering',
+  title: 'Blogs & Insights | The Embassy Catering',
   description: "Insights, trends, and stories from Delhi NCR's premier luxury catering house since 1948.",
   openGraph: {
-    title: 'The Embassy Journal | The Embassy Catering',
+    title: 'The Embassy Blog | The Embassy Catering',
     description: 'Behind-the-scenes insights on luxury catering, weddings, and culinary heritage from The Embassy since 1948.',
     type: 'website',
   },
@@ -41,7 +41,7 @@ export default function JournalPage() {
           <div style={{ maxWidth: '800px', margin: '0 auto' }}>
             <ScriptEyebrow text="Insights & Stories" color="var(--color-primary)" />
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(40px, 6vw, 72px)', fontWeight: 600, color: 'var(--color-text-dark)', lineHeight: 1.1, marginTop: 'var(--space-md)' }}>
-              The Embassy Journal.
+              The Embassy Blog.
             </h1>
           </div>
         </section>

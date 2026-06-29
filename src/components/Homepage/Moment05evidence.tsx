@@ -172,7 +172,7 @@ export default function Moment05Evidence() {
         {/* QUOTE TEXT (Masked Reveal) */}
         <div ref={line1Ref} style={{ overflow: 'hidden' } as React.CSSProperties} aria-hidden="true">
           <div
-            className="quote-inner type-h2"
+            className="quote-inner type-h1"
             style={{
               fontStyle: 'italic',
               color: 'var(--color-white)',
@@ -186,7 +186,7 @@ export default function Moment05Evidence() {
 
         <div ref={line2Ref} style={{ overflow: 'hidden' } as React.CSSProperties} aria-hidden="true">
           <div
-            className="quote-inner type-h2"
+            className="quote-inner type-h1"
             style={{
               fontStyle: 'italic',
               color: 'var(--color-white)',
@@ -256,21 +256,33 @@ export default function Moment05Evidence() {
               key={i}
               aria-label={`Go to testimonial ${i + 1}`}
               onClick={() => setCurrentIndex(i)}
-              style={{
-                width: '6px',
-                height: '6px',
-                borderRadius: '50%',
-                background: currentIndex === i ? 'var(--color-white)' : 'rgba(255, 255, 255, 0.2)',
-                border: 'none',
-                padding: 0,
-                cursor: 'pointer',
-                transition: 'background var(--dur-hover) var(--ease-heritage)',
-              } as React.CSSProperties}
+              className={`quote-dot ${currentIndex === i ? 'active' : ''}`}
             />
           ))}
         </div>
 
       </div>
+
+      <style jsx>{`
+        .quote-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          border: none;
+          padding: 0;
+          cursor: pointer;
+          background: rgba(255, 255, 255, 0.25);
+          transition: transform var(--dur-hover) var(--ease-heritage), background var(--dur-hover) var(--ease-heritage);
+        }
+        .quote-dot:hover {
+          transform: scale(1.3);
+          background: rgba(255, 255, 255, 0.6);
+        }
+        .quote-dot.active {
+          background: var(--color-white);
+          transform: scale(1.15);
+        }
+      `}</style>
     </section>
   );
 }

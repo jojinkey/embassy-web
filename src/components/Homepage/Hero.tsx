@@ -4,6 +4,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import ScriptEyebrow from '../primitives/ScriptEyebrow';
 import EmberParticles from '../ui/EmberParticles';
+import ButtonPrimary from '../primitives/ButtonPrimary';
+import ButtonSecondary from '../primitives/ButtonSecondary';
 
 export default function Hero() {
   const eyebrowRef = useRef<HTMLDivElement>(null);
@@ -237,9 +239,10 @@ export default function Hero() {
               letterSpacing: '-0.05em',
               color: '#FFFFFF',
               textShadow: '0 12px 50px rgba(0,0,0,0.58)',
+              textWrap: 'balance',
             }}
           >
-            When The Celebration
+            Every Celebration
           </div>
         </div>
 
@@ -261,9 +264,10 @@ export default function Hero() {
               letterSpacing: '-0.05em',
               color: '#FFFFFF',
               textShadow: '0 12px 50px rgba(0,0,0,0.58)',
+              textWrap: 'balance',
             }}
           >
-            Must Be Remembered.
+            Carries a Legacy!
           </div>
         </div>
 
@@ -280,7 +284,7 @@ export default function Hero() {
             flexWrap: 'wrap',
           }}
         >
-          {['Luxury Multi-Cuisine Catering', 'Delhi NCR', 'Since 1948'].map((item, i) => (
+          {['Luxury Multi-Cuisine Catering', 'Since 1948'].map((item, i) => (
             <React.Fragment key={item}>
               {i > 0 && (
                 <span
@@ -323,51 +327,12 @@ export default function Hero() {
             flexWrap: 'wrap',
           }}
         >
-          {[
-            {
-              href: '/contact',
-              text: 'Plan Your Celebration',
-            },
-            {
-              href: '/legacy',
-              text: 'View Our Legacy →',
-            },
-          ].map((btn) => (
-            <a
-              key={btn.text}
-              href={btn.href}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: 320,
-                height: 82,
-                padding: '0 42px',
-                background: 'linear-gradient(135deg, #B11226 0%, #A30000 45%, #8B0000 100%)',
-                color: '#FFFFFF',
-                border: '1px solid rgba(255,255,255,0.16)',
-                fontFamily: 'var(--font-body)',
-                fontWeight: 700,
-                fontSize: 12,
-                letterSpacing: '0.22em',
-                textTransform: 'uppercase',
-                textDecoration: 'none',
-                backdropFilter: 'blur(10px)',
-                boxShadow: '0 20px 60px rgba(163,0,0,0.42)',
-                transition: 'all 0.45s cubic-bezier(0.16,1,0.3,1)',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-4px) scale(1.02)';
-                e.currentTarget.style.boxShadow = '0 28px 90px rgba(177,18,38,0.58)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0px) scale(1)';
-                e.currentTarget.style.boxShadow = '0 20px 60px rgba(163,0,0,0.42)';
-              }}
-            >
-              {btn.text}
-            </a>
-          ))}
+          <ButtonPrimary href="/contact">
+            Plan Your Celebration
+          </ButtonPrimary>
+          <ButtonSecondary href="/legacy" theme="dark">
+            View Our Legacy →
+          </ButtonSecondary>
         </div>
       </div>
 

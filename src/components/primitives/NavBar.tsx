@@ -6,11 +6,11 @@ import { usePathname } from 'next/navigation';
 import BrandMark from './BrandMark';
 
 const NAV_LINKS = [
-  { label: 'Legacy', href: '/legacy' },
+  { label: 'About Us', href: '/legacy' },
   { label: 'Weddings', href: '/weddings' },
   { label: 'Events', href: '/events' },
-  { label: 'Gastronomy', href: '/gastronomy' },
-  { label: 'Journal', href: '/journal' },
+  { label: 'Menu', href: '/gastronomy' },
+  { label: 'Blog', href: '/journal' },
 ];
 
 // Expanded links specifically for the mobile overlay
@@ -130,13 +130,35 @@ export default function NavBar() {
             </Link>
           ))}
 
-          {/* BRAND INTELLIGENCE BUTTON */}
+          {/* CONTACT US CTA BUTTON */}
           <Link
-            href="/embassy_catering_brand_intelligence.html"
-            target="_blank"
-            className="brand-intelligence-btn type-eyebrow"
+            href="/contact"
+            className="nav-contact-cta type-eyebrow"
+            style={{
+              display: 'inline-block',
+              fontFamily: 'var(--font-body)',
+              fontSize: '11px',
+              letterSpacing: '0.14em',
+              fontWeight: 600,
+              textTransform: 'uppercase',
+              color: '#FFFFFF',
+              textDecoration: 'none',
+              padding: '10px 24px',
+              background: 'rgba(255,255,255,0.15)',
+              border: '1px solid rgba(255,255,255,0.35)',
+              borderRadius: '2px',
+              transition: 'all 0.3s var(--ease-embassy)',
+            } as React.CSSProperties}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = 'rgba(255,255,255,0.25)';
+              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.6)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'rgba(255,255,255,0.15)';
+              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.35)';
+            }}
           >
-            Brand Intelligence
+            Contact Us
           </Link>
         </div>
 
@@ -189,7 +211,7 @@ export default function NavBar() {
         dangerouslySetInnerHTML={{
           __html: `
             @media (max-width: 1100px) {
-              .brand-intelligence-btn {
+              .nav-contact-cta {
                 display: none !important;
               }
             }

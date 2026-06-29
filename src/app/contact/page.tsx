@@ -7,10 +7,36 @@ import FAQAccordion, { WEDDING_FAQS, CORE_FAQS } from '@/components/shared/FAQAc
 import WhatsappButton from '@/components/ui/WhatsappButton';
 
 export const metadata: Metadata = {
-  title: 'Enquire — Begin Your Event',
+  title: 'Contact The Embassy Catering Delhi | Enquire for Weddings & Events',
   description:
-    'Reach out to The Embassy Catering for weddings, corporate events, diplomatic functions, or tasting sessions. We respond within 4 business hours.',
+    'Contact The Embassy Catering for luxury wedding catering, corporate events, and diplomatic functions in Delhi NCR. Response within 4 business hours. Monday to Saturday, 9 AM to 8 PM.',
+  alternates: {
+    canonical: 'https://embassy-catering.netlify.app/contact',
+  },
 };
+
+// Contact page schema for SEO & AEO
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ContactPage',
+      '@id': 'https://embassy-catering.netlify.app/contact#contactpage',
+      name: 'Contact The Embassy Catering Delhi',
+      description: 'Enquire about luxury catering for your wedding, corporate event, or diplomatic function in Delhi NCR. The Embassy Catering responds within 4 business hours.',
+      about: { '@id': 'https://embassy-catering.netlify.app/#organization' },
+      url: 'https://embassy-catering.netlify.app/contact',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://embassy-catering.netlify.app' },
+        { '@type': 'ListItem', position: 2, name: 'Contact', item: 'https://embassy-catering.netlify.app/contact' },
+      ],
+    },
+  ],
+};
+
 
 export default function ContactPage() {
   // Combine FAQs cleanly for complete site coverage on the main contact point
@@ -18,8 +44,13 @@ export default function ContactPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
+      />
       <NavBar />
       <WhatsappButton />
+
 
       <main style={{ paddingTop: '82px' }}>
 

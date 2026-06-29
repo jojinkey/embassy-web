@@ -1,13 +1,28 @@
-// EMBASSY CATERING — src/components/Homepage/Moment04scale.tsx — Optimized 2026-06-13
+// EMBASSY CATERING — src/components/Homepage/Moment04scale.tsx — Redesigned Premium Editorial Layout
 'use client';
 
 import React, { useRef, useEffect } from 'react';
 
-// Strict adherence to the Phase 0 approved metrics
+// Premium storytelling data structures replacing generic stats
 const STATS = [
-  { number: 75, suffix: '+', label: 'Years' },
-  { number: 10, suffix: 'M+', label: 'Guests Served' },
-  { number: 50000, suffix: '+', label: 'Events' },
+  { 
+    number: 75, 
+    suffix: '+', 
+    label: 'Years of Heritage',
+    description: 'Established in 1948 in the heart of Connaught Place, defining the benchmark of luxury hospitality for generations.'
+  },
+  { 
+    number: 10, 
+    suffix: 'M+', 
+    label: 'Guests Served',
+    description: 'Hosting dignitaries, royalty, and families of distinction, each event executed with absolute culinary and service precision.'
+  },
+  { 
+    number: 50000, 
+    suffix: '+', 
+    label: 'Grand Celebrations',
+    description: 'From intimate diplomatic dinners to majestic weddings, transforming spaces and moments into legacy memories.'
+  },
 ];
 
 export default function Moment04Scale() {
@@ -23,8 +38,7 @@ export default function Moment04Scale() {
       if (!el) return;
       if (!reduceMotion) {
         el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)'; // Explicit 30px offset per brief
-        // Enforce 0ms, 200ms, 400ms stagger using tokenized easing
+        el.style.transform = 'translateY(30px)';
         el.style.transition = `
           opacity 1.5s var(--ease-embassy) ${i * 0.2}s,
           transform 1.5s var(--ease-embassy) ${i * 0.2}s
@@ -63,7 +77,7 @@ export default function Moment04Scale() {
           }
         });
       },
-      { threshold: 0.35 } // Fire when 35% visible
+      { threshold: 0.25 } // Fire when 25% visible
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
@@ -83,19 +97,21 @@ export default function Moment04Scale() {
           alignItems: 'center',
           justifyContent: 'center',
           overflow: 'hidden',
+          backgroundColor: 'var(--color-white)',
         } as React.CSSProperties}
       >
-        <div className="scale-grid">
+        <div className="scale-staggered-container">
           {STATS.map((stat, i) => (
             <div 
               key={stat.label} 
               ref={el => { statsRef.current[i] = el; }} 
-              className="stat-card"
+              className="stat-card-staggered"
               style={{ 
                 opacity: 0, 
                 display: 'flex', 
                 flexDirection: 'column', 
-                alignItems: 'center' 
+                alignItems: 'flex-start',
+                textAlign: 'left',
               } as React.CSSProperties}
             >
               {/* THE GIANT NUMBER */}
@@ -104,75 +120,83 @@ export default function Moment04Scale() {
                 aria-label={`${stat.number}${stat.suffix}`}
                 style={{
                   color: 'var(--color-primary)',
-                  marginBottom: 'var(--space-md)',
+                  marginBottom: 'var(--space-sm)',
                 } as React.CSSProperties}
               >
-                {/* Pre-fill with 0 for the animation baseline */}
                 0{stat.suffix}
               </div>
-
-              {/* DECORATIVE RULE */}
-              <div 
-                aria-hidden="true"
-                style={{
-                  width: '40px',
-                  height: '1px',
-                  background: 'var(--color-primary)',
-                  opacity: 0.22,
-                  marginBottom: 'var(--space-md)',
-                } as React.CSSProperties}
-              />
 
               {/* EYEBROW LABEL */}
               <div
                 className="type-eyebrow"
                 style={{
                   color: 'var(--color-primary)',
-                  opacity: 0.85,
+                  fontWeight: 700,
+                  marginBottom: 'var(--space-md)',
                 } as React.CSSProperties}
               >
                 {stat.label}
               </div>
+
+              {/* STAT DESCRIPTION */}
+              <p
+                className="type-body"
+                style={{
+                  color: 'var(--color-text-muted)',
+                  fontSize: '14px',
+                  lineHeight: 1.6,
+                  maxWidth: '30ch',
+                } as React.CSSProperties}
+              >
+                {stat.description}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* REACT-SAFE STYLESHEET (Handles 3-column / 1-column layout) */}
+      {/* REACT-SAFE STYLESHEET (Handles staggered asymmetrical visual rhythm) */}
       <style
         dangerouslySetInnerHTML={{
           __html: `
-            .scale-grid {
+            .scale-staggered-container {
               display: grid;
               grid-template-columns: repeat(3, 1fr);
               gap: var(--space-4xl);
               width: 100%;
               max-width: var(--container-max);
-              padding: 0 var(--space-3xl);
+              padding: var(--space-6xl) var(--space-3xl);
               margin: 0 auto;
-              text-align: center;
+              align-items: start;
             }
 
-            @media (max-width: 768px) {
-              #moment-04-scale {
-                min-height: auto !important;
-                padding: var(--space-5xl) var(--space-lg) !important;
-              }
+            /* Descending staggered visual rhythm */
+            .stat-card-staggered:nth-child(2) {
+              margin-top: 80px;
+            }
+            
+            .stat-card-staggered:nth-child(3) {
+              margin-top: 160px;
             }
 
-            @media (max-width: 600px) {
-              .scale-grid {
+            @media (max-width: 900px) {
+              .scale-staggered-container {
                 grid-template-columns: 1fr !important;
                 gap: var(--space-4xl);
+                padding: var(--space-4xl) var(--space-lg);
               }
               
-              .stat-card {
-                padding: var(--space-2xl) 0;
-                border-bottom: 1px solid rgba(26,26,26,0.1);
+              .stat-card-staggered {
+                margin-top: 0 !important;
+                align-items: center !important;
+                text-align: center !important;
+                padding-bottom: var(--space-3xl);
+                border-bottom: 1px solid rgba(177, 18, 38, 0.08);
               }
               
-              .stat-card:last-child {
+              .stat-card-staggered:last-child {
                 border-bottom: none;
+                padding-bottom: 0;
               }
             }
           `,

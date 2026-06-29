@@ -192,7 +192,7 @@ export default async function BlogPostPage({ params }: Props) {
                 padding: '14px 32px',
               }}
             >
-              &larr; Back to Journal
+              &larr; Back to Blogs
             </Link>
           </div>
         </article>

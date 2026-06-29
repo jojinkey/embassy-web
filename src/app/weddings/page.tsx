@@ -10,13 +10,46 @@ import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 
 export const metadata: Metadata = {
-  title: 'Wedding Catering Delhi NCR — Since 1948',
+  title: 'Wedding Catering Delhi NCR | Premium Banquet & Live Counter Since 1948',
   description:
-    "Award-winning luxury wedding catering in Delhi NCR. 75+ years of heritage. 10M guests served. Custom multi-cuisine menus. Serving 100–5,000 guests. Book a tasting today.",
+    "Award-winning luxury wedding catering in Delhi NCR since 1948. 10M+ guests served. Custom multi-cuisine menus, live counters, piping hot food. 100–5,000 guests. Starting ₹2,600/plate.",
   openGraph: {
     title: 'Wedding Catering Delhi NCR | The Embassy Catering Since 1948',
-    description: "Delhi's most storied wedding caterer. Piping hot food at any hour. Named senior contact for every event.",
+    description: "Delhi's most storied wedding caterer since 1948. 10M+ guests. Custom menus, live counters, one named contact for every event.",
   },
+  alternates: {
+    canonical: 'https://embassy-catering.netlify.app/weddings',
+  },
+};
+
+// Wedding page structured data for SEO & AEO
+const weddingSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': 'https://embassy-catering.netlify.app/weddings#service',
+      name: 'Wedding Catering Delhi NCR',
+      serviceType: 'Wedding Catering',
+      description: 'Luxury wedding catering for 100–5,000 guests in Delhi NCR. Multi-cuisine menus including North Indian, Continental, Chinese, and regional specialties. Live counter stations, piping hot service guaranteed.',
+      provider: { '@id': 'https://embassy-catering.netlify.app/#organization' },
+      areaServed: { '@type': 'AdministrativeArea', name: 'Delhi NCR' },
+      offers: {
+        '@type': 'Offer',
+        priceSpecification: [
+          { '@type': 'PriceSpecification', price: '2600', priceCurrency: 'INR', name: 'Vegetarian per plate (starting)' },
+          { '@type': 'PriceSpecification', price: '2800', priceCurrency: 'INR', name: 'Non-Vegetarian per plate (starting)' },
+        ],
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://embassy-catering.netlify.app' },
+        { '@type': 'ListItem', position: 2, name: 'Wedding Catering', item: 'https://embassy-catering.netlify.app/weddings' },
+      ],
+    },
+  ],
 };
 
 const MENU_SECTIONS = [

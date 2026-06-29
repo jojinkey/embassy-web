@@ -14,13 +14,13 @@ import CursorSpotlight from '@/components/ui/CursorSpotlight';
 import WhatsappButton from '@/components/ui/WhatsappButton';
 
 export const metadata: Metadata = {
-  title: 'The Embassy Catering — Luxury Multi-Cuisine Catering Delhi NCR Since 1948',
+  title: 'The Embassy Catering — Every Celebration Carries a Legacy | Since 1948',
   description:
-    "Delhi's original luxury caterer since 1948. Award-winning multi-cuisine catering for weddings, corporate, and diplomatic events. Ten million guests served.",
+    "The Embassy Catering — luxury multi-cuisine caterer since 1948. 25,000+ weddings, 50+ cuisines, 6,000+ dishes. Award-winning catering for weddings, corporate, and diplomatic events.",
   openGraph: {
-    title: 'The Embassy Catering — Since 1948',
+    title: 'The Embassy Catering — Every Celebration Carries a Legacy',
     description:
-      "Delhi's original luxury caterer. Ten million guests. One standard.",
+      "Luxury caterer since 1948. 25,000+ weddings. 50+ cuisines. One uncompromising standard.",
   },
 };
 

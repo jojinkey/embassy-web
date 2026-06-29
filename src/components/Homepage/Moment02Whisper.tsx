@@ -76,6 +76,7 @@ export default function Moment02Whisper() {
               style={{
                 fontStyle: 'italic',
                 color: 'var(--color-primary)',
+                textWrap: 'balance',
               } as React.CSSProperties}
             >
               Since 1948.
@@ -88,10 +89,10 @@ export default function Moment02Whisper() {
                 flexWrap: 'wrap',
                 gap: 'var(--space-sm)',
                 marginTop: 'var(--space-md)',
-                marginBottom: 'var(--space-2xl)',
+                marginBottom: 'var(--space-lg)',
               } as React.CSSProperties}
             >
-              {['75+ Years', '10M+ Guests', 'Times Food Award Winner'].map((stat, i) => (
+              {['75+ Years', '10M+ Guests', 'Times Food Award'].map((stat, i) => (
                 <React.Fragment key={stat}>
                   {i > 0 && (
                     <span style={{ color: 'var(--color-primary)', opacity: 0.4 }}>•</span>
@@ -100,7 +101,7 @@ export default function Moment02Whisper() {
                     className="type-eyebrow"
                     style={{ 
                       color: 'var(--color-primary)',
-                      letterSpacing: '0.22em', // Explicit override per Phase 0 instructions
+                      letterSpacing: '0.22em',
                     } as React.CSSProperties}
                   >
                     {stat}
@@ -110,10 +111,15 @@ export default function Moment02Whisper() {
             </div>
 
             <p
-              className="type-editorial"
-              style={{ color: 'var(--color-red-deep)' } as React.CSSProperties}
+              className="type-body-large"
+              style={{ 
+                color: 'var(--color-text-muted)',
+                maxWidth: '55ch',
+                marginTop: 'var(--space-md)',
+                lineHeight: 1.7,
+              } as React.CSSProperties}
             >
-              Delhi's first luxury caterer.
+              Delhi's first luxury caterer, orchestrating grand culinary narratives for weddings, diplomatic galas, and generational landmarks across Connaught Place and Delhi NCR.
             </p>
           </div>
 

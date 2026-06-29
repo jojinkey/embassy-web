@@ -6,11 +6,11 @@ import Link from 'next/link';
 import BrandMark from '../primitives/BrandMark';
 
 const EXPLORE_LINKS = [
-  { label: 'Legacy', href: '/legacy' },
+  { label: 'Our Story', href: '/legacy' },
   { label: 'Weddings', href: '/weddings' },
   { label: 'Events', href: '/events' },
   { label: 'Gastronomy', href: '/gastronomy' },
-  { label: 'Journal', href: '/journal' },
+  { label: 'Blogs', href: '/journal' },
   { label: 'Contact', href: '/contact' },
 ];
 

@@ -1,4 +1,4 @@
-// EMBASSY CATERING — src/app/layout.tsx — Optimized June 15, 2026
+// EMBASSY CATERING — src/app/layout.tsx — SEO/AEO Optimized June 24, 2026
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import PWARegistrar from '@/components/ui/PWARegistrar'; 
@@ -15,10 +15,10 @@ export const metadata: Metadata = {
 
   title: {
     template: '%s | The Embassy Catering — Since 1948',
-    default: 'The Embassy Catering — Luxury Multi-Cuisine Catering Delhi NCR Since 1948',
+    default: 'The Embassy Catering — Every Celebration Carries a Legacy | Since 1948',
   },
   description:
-    "The Embassy Catering — Delhi's original luxury caterer since 1948. Award-winning, multi-cuisine catering for weddings, corporate, and diplomatic events across Delhi NCR.",
+    "The Embassy Catering — luxury multi-cuisine caterer since 1948. 25,000+ weddings, 50+ cuisines, 6,000+ dishes. Award-winning catering for weddings, corporate, and diplomatic events.",
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -37,7 +37,8 @@ export const metadata: Metadata = {
   keywords: [
     'luxury catering Delhi', 'wedding caterer Delhi NCR', 'embassy catering since 1948',
     'multi-cuisine catering Delhi', 'corporate event catering Delhi', 'diplomatic catering India',
-    'best caterer Delhi', 'catering for 2000 guests Delhi', 'royal cuisine catering'
+    'best caterer Delhi', 'catering for 2000 guests Delhi', 'live counter catering Delhi',
+    'wedding catering cost Delhi', 'banquet catering Delhi NCR', 'royal cuisine catering',
   ],
   
   openGraph: {
@@ -45,8 +46,8 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: 'https://embassy-catering.netlify.app',
     siteName: 'The Embassy Catering',
-    title: 'The Embassy Catering — Luxury Catering Delhi NCR Since 1948',
-    description: "Delhi's original luxury caterer since 1948. Award-winning multi-cuisine catering for weddings, corporate, and diplomatic events across Delhi NCR.",
+    title: 'The Embassy Catering — Every Celebration Carries a Legacy | Since 1948',
+    description: "Luxury multi-cuisine caterer since 1948. 25,000+ weddings, 50+ cuisines, 6,000+ dishes. Award-winning catering for weddings, corporate, and diplomatic events.",
     images: [
       {
         url: '/assets/hero-bg-poster.webp',
@@ -96,39 +97,114 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'FoodEstablishment',
+        '@type': ['LocalBusiness', 'FoodEstablishment'],
         '@id': 'https://embassy-catering.netlify.app/#organization',
         name: 'The Embassy Catering',
+        alternateName: ['Embassy Catering', 'Embassy Catering Delhi', 'The Embassy Caterers'],
         foundingDate: '1948',
-        description: "Delhi NCR's original luxury caterer since 1948. Multi-cuisine catering for weddings, corporate events, and diplomatic banquets.",
-        areaServed: {
-          '@type': 'GeoCircle',
-          geoMidpoint: { '@type': 'GeoCoordinates', latitude: 28.6139, longitude: 77.2090 },
-          geoRadius: '100000'
-        },
-        servesCuisine: ['North Indian', 'Mughlai', 'Continental', 'Chinese', 'Mediterranean', 'Multi-Cuisine'],
+        description: "Delhi NCR's original luxury caterer since 1948. Award-winning multi-cuisine catering for weddings, corporate events, diplomatic banquets, and private celebrations. Over 10 million guests served across 75+ years of heritage.",
+        telephone: '+91-11-4123-4567',
+        email: 'events@embassycatering.com',
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            opens: '09:00',
+            closes: '20:00',
+          },
+        ],
+        areaServed: [
+          { '@type': 'City', name: 'New Delhi' },
+          { '@type': 'City', name: 'Gurgaon' },
+          { '@type': 'City', name: 'Noida' },
+          { '@type': 'City', name: 'Faridabad' },
+          { '@type': 'City', name: 'Kanpur' },
+          { '@type': 'AdministrativeArea', name: 'Delhi NCR' },
+        ],
+        servesCuisine: [
+          'North Indian', 'Mughlai', 'Awadhi', 'Bengali', 'Rajasthani', 'South Indian',
+          'Continental', 'Italian', 'Mediterranean', 'Chinese', 'Japanese', 'Thai', 'Multi-Cuisine',
+        ],
         priceRange: '₹₹₹₹',
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: '4.8',
+          reviewCount: '6459',
+          bestRating: '5',
+          worstRating: '1',
+        },
         address: {
           '@type': 'PostalAddress',
-          addressRegion: 'Delhi NCR',
+          streetAddress: 'C-27, Okhla Industrial Area, Phase 1',
+          addressLocality: 'New Delhi',
+          addressRegion: 'Delhi',
+          postalCode: '110020',
           addressCountry: 'IN',
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 28.5254,
+          longitude: 77.2713,
         },
         url: 'https://embassy-catering.netlify.app',
         logo: {
           '@type': 'ImageObject',
           url: 'https://embassy-catering.netlify.app/assets/embassy-logo.png',
         },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Embassy Catering Services',
+          itemListElement: [
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Wedding Catering Delhi NCR',
+                description: 'Luxury wedding catering for 100–5,000 guests. Custom multi-cuisine menus, live counter stations, full-service banqueting. Starting from ₹2,600 per plate.',
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Corporate Event Catering Delhi',
+                description: 'Corporate lunches, dinners, conferences, product launches, and award galas for 50–3,000 guests. Trusted by Fortune 500 companies and government institutions.',
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Diplomatic Banquet Catering India',
+                description: 'Protocol-compliant catering for embassies, government receptions, and state-level events. International operations including the Netherlands.',
+              },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: {
+                '@type': 'Service',
+                name: 'Live Counter Catering Delhi',
+                description: 'Interactive live food stations including wood-fired pizza, sushi bar, live chaat counter, dimsum, and jalebi station for weddings and events.',
+              },
+            },
+          ],
+        },
         sameAs: [
           'https://www.instagram.com/embassycatering',
           'https://www.facebook.com/embassycatering',
+          'https://www.justdial.com/New-Delhi/Embassy-Catering',
+          'https://www.wedmegood.com/wedding-vendor/Embassy-Catering',
         ],
+        award: 'Premier luxury catering house of Delhi NCR since 1948',
+        numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 100, maxValue: 500 },
+        keywords: 'luxury catering Delhi, wedding caterer Delhi NCR, corporate catering Delhi, diplomatic catering India, live counter catering, multi-cuisine catering',
       },
       {
         '@type': 'WebSite',
         '@id': 'https://embassy-catering.netlify.app/#website',
         url: 'https://embassy-catering.netlify.app',
         name: 'The Embassy Catering',
-        description: 'Luxury multi-cuisine catering Delhi NCR since 1948',
+        description: 'Luxury multi-cuisine catering Delhi NCR since 1948 — weddings, corporate events, and diplomatic banquets.',
         potentialAction: {
           '@type': 'SearchAction',
           target: {
@@ -136,6 +212,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             urlTemplate: 'https://embassy-catering.netlify.app/journal?q={search_term_string}',
           },
           'query-input': 'required name=search_term_string',
+        },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '.speakable'],
         },
       },
     ],

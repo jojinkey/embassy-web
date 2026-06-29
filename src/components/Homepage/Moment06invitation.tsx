@@ -86,12 +86,17 @@ export default function Moment06Invitation() {
         style={{
           position: 'relative',
           zIndex: 2,
-          maxWidth: '800px',
+          maxWidth: '720px',
+          width: '90%',
           textAlign: 'center',
-          padding: '0 var(--space-xl)',
+          padding: 'var(--space-4xl) var(--space-3xl)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
+          background: 'var(--color-white)',
+          border: '1px solid rgba(177, 18, 38, 0.12)',
+          borderRadius: '4px',
+          boxShadow: 'var(--shadow-card)',
         } as React.CSSProperties}
       >
         {/* ADDED MANDATORY SCRIPT EYEBROW */}
@@ -105,11 +110,11 @@ export default function Moment06Invitation() {
 
         {/* HEADLINE */}
         <h2
-          className="invitation-el type-hero"
+          className="invitation-el type-h1"
           style={{
             color: 'var(--color-primary)',
             marginTop: 'var(--space-md)',
-            textShadow: '0 10px 40px rgba(177, 18, 38, 0.10)',
+            textWrap: 'balance',
           } as React.CSSProperties}
         >
           Reserve Your Date.
@@ -119,9 +124,10 @@ export default function Moment06Invitation() {
         <p
           className="invitation-el type-body-large"
           style={{
-            color: 'var(--color-red-deep)',
-            maxWidth: '620px',
+            color: 'var(--color-text-muted)',
+            maxWidth: '48ch',
             margin: 'var(--space-lg) auto 0',
+            lineHeight: 1.7,
           } as React.CSSProperties}
         >
           Embassy books fourteen to eighteen months ahead for premium dates.
@@ -135,9 +141,6 @@ export default function Moment06Invitation() {
         >
           <ButtonPrimary 
             href="/contact"
-            style={{
-              padding: '20px 52px',
-            }}
           >
             Begin Your Enquiry
           </ButtonPrimary>

@@ -1,4 +1,4 @@
-// EMBASSY CATERING — src/app/events/page.tsx — Optimized June 15, 2026
+// EMBASSY CATERING — src/app/events/page.tsx — SEO Optimized June 24, 2026
 import type { Metadata } from 'next';
 import NavBar from '@/components/primitives/NavBar';
 import Moment07Departure from '@/components/Homepage/Moment07departure';
@@ -10,9 +10,39 @@ import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 
 export const metadata: Metadata = {
-  title: 'Corporate & Event Catering Delhi NCR',
+  title: 'Corporate & Diplomatic Event Catering Delhi | Embassy Since 1948',
   description:
-    'Premium corporate, diplomatic, and social event catering in Delhi NCR. Embassies, government, and Fortune 500 clients. 100–5,000 guests. Request a quote in 24 hours.',
+    'Corporate event catering Delhi NCR — diplomatic receptions, conferences, product launches, and galas for 50–5,000 guests. Trusted by Fortune 500 and government since 1948. Quote in 24 hours.',
+  openGraph: {
+    title: 'Corporate & Event Catering Delhi NCR | The Embassy Catering Since 1948',
+    description: 'Trusted by embassies, government, and Fortune 500 for corporate and diplomatic catering in Delhi NCR since 1948.',
+  },
+  alternates: {
+    canonical: 'https://embassy-catering.netlify.app/events',
+  },
+};
+
+// Events page structured data for SEO & AEO
+const eventSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': 'https://embassy-catering.netlify.app/events#service',
+      name: 'Corporate & Event Catering Delhi NCR',
+      serviceType: 'Corporate Event Catering',
+      description: 'Premium corporate lunches, dinners, conferences, diplomatic receptions, and galas for 50–5,000 guests in Delhi NCR. Trusted by Fortune 500, government institutions, and foreign embassies since 1948.',
+      provider: { '@id': 'https://embassy-catering.netlify.app/#organization' },
+      areaServed: { '@type': 'AdministrativeArea', name: 'Delhi NCR' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://embassy-catering.netlify.app' },
+        { '@type': 'ListItem', position: 2, name: 'Corporate & Event Catering', item: 'https://embassy-catering.netlify.app/events' },
+      ],
+    },
+  ],
 };
 
 const EVENT_TYPES = [
@@ -33,6 +63,12 @@ const CLIENT_TYPES = [
   { icon: '🏗️', title: 'Hospitality Groups' },
 ];
 
+const COMPANY_LOGOS = [
+  'Nestlé', 'World Bank', 'FICCI', 'Liberty', 'RedTape', 'LG',
+  'Fortis', 'Embassy of Spain', 'DLF', 'Philips', 'Micromax',
+  'Jindal Steel', 'Ranbaxy', 'Singapore Tourism Board', 'Porsche', 'Oleev',
+];
+
 const PROCESS_STEPS = [
   { num: '01', title: 'Initial Consultation', body: 'We understand your event requirements, guest profile, cuisine preferences, and operational constraints.' },
   { num: '02', title: 'Menu Curation', body: 'Our culinary team builds a bespoke menu. You receive a detailed proposal with itemised pricing within 48 hours.' },
@@ -43,6 +79,10 @@ const PROCESS_STEPS = [
 export default function EventsPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
+      />
       <NavBar />
       <WhatsappButton />
 
@@ -60,8 +100,8 @@ export default function EventsPage() {
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(44px, 6.5vw, 88px)', fontWeight: 600, color: '#FFFFFF', lineHeight: 1.05, margin: 'var(--space-lg) 0 var(--space-xl)' }}>
               Events Remembered.<br />Catering Perfected.
             </h1>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'rgba(255,255,255,0.65)', lineHeight: 1.8, maxWidth: '540px', marginBottom: 'var(--space-3xl)' }}>
-              From diplomatic receptions to corporate galas. Trusted by embassies, government departments, and India's leading institutions since 1948.
+            <p className="speakable" style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'rgba(255,255,255,0.65)', lineHeight: 1.8, maxWidth: '540px', marginBottom: 'var(--space-3xl)' }}>
+              From diplomatic receptions to corporate galas. Trusted by embassies, government departments, and India&apos;s leading institutions since 1948.
             </p>
             <a href="#corporate-form"
               style={{ display: 'inline-block', fontFamily: 'var(--font-body)', fontSize: '11px', letterSpacing: '0.16em', fontWeight: 600, background: 'linear-gradient(135deg, #8B0000, #B11226)', color: '#FFFFFF', textDecoration: 'none', padding: '18px 44px', borderRadius: '2px' }}>
@@ -106,6 +146,51 @@ export default function EventsPage() {
                 <div key={c.title} style={{ padding: 'var(--space-xl)', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '4px' }}>
                   <div style={{ fontSize: '28px', marginBottom: 'var(--space-sm)' }}>{c.icon}</div>
                   <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 500, color: 'rgba(255,255,255,0.9)', letterSpacing: '0.04em' }}>{c.title}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── COMPANY LOGOS ── */}
+        <section style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
+          <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'center' }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.22em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-md)' }}>Events Delivered For</p>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 600, color: 'var(--color-text-dark)', marginBottom: 'var(--space-lg)' }}>
+              Brands That Trust Us.
+            </h2>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(26,26,26,0.55)', lineHeight: 1.75, maxWidth: '520px', margin: '0 auto var(--space-4xl)' }}>
+              From global corporations and government bodies to international embassies — our event catering has been chosen by the most discerning organisations.
+            </p>
+            <div className="company-logos-grid" style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(8, 1fr)',
+              gap: 'var(--space-sm)',
+            }}>
+              {COMPANY_LOGOS.map((logo) => (
+                <div key={logo} style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: 'var(--space-lg) var(--space-sm)',
+                  background: '#FAF7F2',
+                  border: '1px solid rgba(26,26,26,0.06)',
+                  borderRadius: '4px',
+                  minHeight: '76px',
+                  transition: 'border-color 0.3s ease, transform 0.3s ease',
+                }}>
+                  <span style={{
+                    fontFamily: 'var(--font-body)',
+                    fontSize: logo.length > 14 ? '10px' : '12px',
+                    fontWeight: 600,
+                    color: 'rgba(26,26,26,0.55)',
+                    textAlign: 'center',
+                    letterSpacing: '0.05em',
+                    textTransform: 'uppercase',
+                    lineHeight: 1.3,
+                  }}>
+                    {logo}
+                  </span>
                 </div>
               ))}
             </div>
@@ -184,16 +269,19 @@ export default function EventsPage() {
         .event-card:hover { border-top-color: var(--color-primary) !important; }
         .client-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-sm); }
         .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2xl); }
+        .company-logos-grid > div:hover { border-color: rgba(177,18,38,0.25) !important; transform: translateY(-2px); }
         
         @media (max-width: 1100px) { 
           .client-grid { grid-template-columns: repeat(3, 1fr); } 
           .process-grid { grid-template-columns: repeat(2, 1fr); } 
+          .company-logos-grid { grid-template-columns: repeat(4, 1fr) !important; }
         }
         
         @media (max-width: 768px) { 
           .event-grid { grid-template-columns: 1fr 1fr; } 
           .client-grid { grid-template-columns: repeat(2, 1fr); } 
           .process-grid { grid-template-columns: 1fr; } 
+          .company-logos-grid { grid-template-columns: repeat(4, 1fr) !important; }
         }
 
         @media (max-width: 600px) {
@@ -201,6 +289,7 @@ export default function EventsPage() {
             padding: 0 var(--space-lg) !important;
           }
           .event-grid { grid-template-columns: 1fr !important; }
+          .company-logos-grid { grid-template-columns: repeat(3, 1fr) !important; }
         }
       ` }} />
     </>

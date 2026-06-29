@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';
-import Link from 'next/link';
+import ButtonSecondary from '../primitives/ButtonSecondary';
 
 export default function Moment03Mastery() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -139,7 +139,7 @@ export default function Moment03Mastery() {
                 className="type-eyebrow" 
                 style={{ color: 'rgba(255, 255, 255, 0.86)' } as React.CSSProperties}
               >
-                Gastronomy
+                Menu
               </span>
 
               <h2 
@@ -164,24 +164,15 @@ export default function Moment03Mastery() {
                 passed from generation to generation, plated as it has always been plated.
               </p>
 
-              <Link
+              <ButtonSecondary
                 href="/gastronomy"
-                className="underline-draw"
+                theme="dark"
                 style={{
-                  position: 'relative', // Critical for the ::after underline to attach correctly
-                  fontFamily: 'var(--font-body)',
-                  fontWeight: 500,
-                  fontSize: '13px',
-                  letterSpacing: '0.06em',
-                  color: 'var(--color-white)',
-                  textDecoration: 'none',
                   marginTop: 'var(--space-2xl)',
-                  display: 'inline-block',
-                  width: 'max-content',
-                } as React.CSSProperties}
+                }}
               >
-                Visit our gastronomy →
-              </Link>
+                Explore our Menu →
+              </ButtonSecondary>
 
             </div>
           </div>
