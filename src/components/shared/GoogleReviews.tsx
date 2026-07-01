@@ -86,6 +86,14 @@ export default function GoogleReviews({ placeId, maxReviews = 6 }: GoogleReviews
           background-size: 200% 100%;
           animation: shimmer 1.5s infinite;
         }
+        .google-review-card {
+          transition: all 0.38s var(--ease-embassy) !important;
+        }
+        .google-review-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 32px rgba(201, 168, 76, 0.12) !important;
+          border-color: var(--color-gold) !important;
+        }
       `}} />
 
       <ScriptEyebrow text="What Our Guests Say" color="var(--color-primary)" />
@@ -134,11 +142,10 @@ export default function GoogleReviews({ placeId, maxReviews = 6 }: GoogleReviews
             <div 
               key={idx} 
               style={{
-                background: '#FFFFFF',
-                border: '1px solid rgba(26,26,26,0.08)',
-                borderRadius: '2px',
+                background: '#FFFDF9',
+                border: 'var(--border-luxury-gold)',
+                borderRadius: '0px',
                 padding: 'var(--space-2xl)',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '16px',
@@ -163,14 +170,14 @@ export default function GoogleReviews({ placeId, maxReviews = 6 }: GoogleReviews
             return (
               <div
                 key={idx}
+                className="google-review-card"
                 style={{
-                  background: '#FFFFFF',
-                  border: '1px solid rgba(26,26,26,0.08)',
-                  borderRadius: '2px',
+                  background: '#FFFDF9',
+                  border: 'var(--border-luxury-gold)',
+                  borderRadius: '0px',
                   padding: 'var(--space-2xl)',
                   display: 'flex',
                   flexDirection: 'column',
-                  boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
                   textAlign: 'left',
                   position: 'relative'
                 }}

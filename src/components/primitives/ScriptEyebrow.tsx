@@ -50,6 +50,7 @@ export default function ScriptEyebrow({
           position: 'relative', 
           zIndex: 1,
           padding: '0 var(--space-md)',
+          textShadow: '0 0 28px rgba(201,168,76,0.55), 0 2px 10px rgba(0,0,0,0.7)',
           // Inherits clamp() sizing from type-script in typography.css
         } as React.CSSProperties}
       >
@@ -86,7 +87,7 @@ export default function ScriptEyebrow({
                   }
                   100% {
                     transform: scaleX(1);
-                    opacity: 0.35;
+                    opacity: 0.65;
                   }
                 }
               `,

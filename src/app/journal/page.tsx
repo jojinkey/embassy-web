@@ -36,11 +36,18 @@ export default function JournalPage() {
 
       <main style={{ paddingTop: '82px', background: '#FAF7F2', minHeight: '100vh' }}>
 
-        {/* ── HEADER ── */}
-        <section style={{ padding: 'var(--space-5xl) var(--space-xl) var(--space-3xl)', textAlign: 'center' }}>
-          <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-            <ScriptEyebrow text="Insights & Stories" color="var(--color-primary)" />
-            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(40px, 6vw, 72px)', fontWeight: 600, color: 'var(--color-text-dark)', lineHeight: 1.1, marginTop: 'var(--space-md)' }}>
+        {/* ── HERO ── */}
+        <section className="journal-hero-section" style={{
+          minHeight: '40svh', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          position: 'relative', overflow: 'hidden', padding: 'var(--space-5xl) var(--space-xl)',
+          textAlign: 'center'
+        }}>
+          <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 80%, rgba(177,18,38,0.2), transparent 60%)', pointerEvents: 'none' }} />
+          <div style={{ maxWidth: '800px', margin: '0 auto', position: 'relative', zIndex: 2 }}>
+            <ScriptEyebrow text="Insights & Stories" color="rgba(201,168,76,0.9)" />
+            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(40px, 6vw, 72px)', fontWeight: 600, color: '#FFFFFF', lineHeight: 1.1, marginTop: 'var(--space-md)' }}>
               The Embassy Blog.
             </h1>
           </div>
@@ -58,10 +65,27 @@ export default function JournalPage() {
                 <div style={{ display: 'flex', flexWrap: 'wrap' }}>
                   <div
                     className="featured-image-placeholder"
-                    style={{ flex: '1 1 50%', minHeight: '400px', background: 'linear-gradient(135deg, #2A0808, #1A1A1A)', position: 'relative', overflow: 'hidden' }}
+                    style={{
+                      flex: '1 1 50%',
+                      minHeight: '400px',
+                      background: 'radial-gradient(circle at center, #2C0B0E 0%, #110304 100%)',
+                      position: 'relative',
+                      overflow: 'hidden',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
                   >
-                    <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: 0.2 }}>
-                      <span style={{ fontFamily: 'var(--font-display)', color: '#FFFFFF', fontSize: '120px' }}>E</span>
+                    {/* Decorative Frame Line */}
+                    <div style={{
+                      position: 'absolute',
+                      inset: '24px',
+                      border: '1px solid rgba(201, 168, 76, 0.18)',
+                      pointerEvents: 'none'
+                    }} />
+                    
+                    <div style={{ position: 'relative', zIndex: 1, opacity: 0.35 }}>
+                      <span style={{ fontFamily: 'var(--font-display)', color: 'var(--color-gold)', fontSize: '120px', fontWeight: 300 }}>E</span>
                     </div>
                   </div>
                   <div style={{ flex: '1 1 50%', padding: 'var(--space-4xl)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -122,6 +146,14 @@ export default function JournalPage() {
       <Moment07Departure />
 
       <style dangerouslySetInnerHTML={{ __html: `
+        .journal-hero-section {
+          background-image: linear-gradient(rgba(26, 8, 9, 0.76) 0%, rgba(26, 8, 9, 0.7) 100%), url('https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?q=70&w=800');
+        }
+        @media (min-width: 768px) {
+          .journal-hero-section {
+            background-image: linear-gradient(rgba(26, 8, 9, 0.76) 0%, rgba(26, 8, 9, 0.7) 100%), url('https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?q=80&w=1920');
+          }
+        }
         .journal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl); }
         .article-card { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease; }
         .article-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,26,26,0.06); }

@@ -180,7 +180,7 @@ nav a, header a, button, a[class*="Button"], [class*="button"], [class*="btn"] {
 .luxury-btn-white {
   background: var(--color-white) !important;
   color: var(--color-primary) !important;
-  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(201, 168, 76, 0.45) !important;
   border-radius: 999px; /* Pill shape allowed */
   transition: all var(--dur-hover) var(--ease-embassy) !important;
   padding: var(--space-md) var(--space-xl);
@@ -192,7 +192,8 @@ nav a, header a, button, a[class*="Button"], [class*="button"], [class*="btn"] {
 
 .luxury-btn-white:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow-white);
+  border-color: var(--color-gold) !important;
+  box-shadow: 0 8px 24px rgba(201, 168, 76, 0.22);
 }
 
 .brand-intelligence-btn {
@@ -241,9 +242,36 @@ footer nav {
   -webkit-backdrop-filter: none !important;
 }
 
-/* Card Geometry (Max 4px radius) */
+/* Card Geometry (Sharp 0px edges signal architectural heritage luxury) */
 [class*="card"], [class*="Card"], [class*="panel"] {
-  border-radius: 4px;
+  border-radius: 0px !important;
+}
+
+/* Luxury Framing Utility (Simulates physical double-embossed frame matting) */
+.luxury-frame {
+  position: relative;
+  border: var(--border-luxury-gold);
+  padding: var(--space-xl);
+  background: #FFFFFF;
+  border-radius: 0px;
+  transition: all var(--dur-hover) var(--ease-embassy);
+}
+
+.luxury-frame::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(201, 168, 76, 0.18);
+  pointer-events: none;
+}
+
+.luxury-frame:hover {
+  box-shadow: 0 12px 32px rgba(201, 168, 76, 0.08);
+}
+
+/* Gold Text Utility */
+.color-gold {
+  color: var(--color-gold) !important;
 }
 
 /* Hover Effects */

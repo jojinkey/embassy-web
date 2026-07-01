@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { label: 'About Us', href: '/legacy' },
   { label: 'Weddings', href: '/weddings' },
   { label: 'Events', href: '/events' },
-  { label: 'Menu', href: '/gastronomy' },
+  { label: 'Menu', href: '/menu' },
   { label: 'Blog', href: '/journal' },
 ];
 

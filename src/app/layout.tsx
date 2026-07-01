@@ -3,11 +3,33 @@ import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import PWARegistrar from '@/components/ui/PWARegistrar'; 
 import PWAInstallPrompt from '@/components/ui/PWAInstallPrompt';
+import { Cormorant_Garamond, Great_Vibes, Jost } from 'next/font/google';
 import '@/styles/variables.css';
 import '@/styles/typography.css';
 import './globals.css';
 
 import CustomCursor from '@/components/ui/CustomCursor';
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-display-next',
+  display: 'swap',
+});
+
+const greatVibes = Great_Vibes({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-script-next',
+  display: 'swap',
+});
+
+const jost = Jost({
+  subsets: ['latin'],
+  weight: ['200', '300', '400', '500', '600'],
+  variable: '--font-body-next',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   // FIXED: Added metadataBase configuration to cleanly resolve production asset paths
@@ -222,15 +244,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en-IN" suppressHydrationWarning>
+    <html lang="en-IN" className={`${cormorant.variable} ${greatVibes.variable} ${jost.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Great+Vibes&family=Jost:wght@200;300;400;500;600&display=swap"
-          rel="stylesheet"
-        />
-
         <link rel="manifest" href="/manifest.json" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

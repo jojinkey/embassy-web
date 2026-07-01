@@ -29,7 +29,11 @@ export default function Hero() {
     
     // Load video on desktop always; on mobile only if connection is optimal
     if (!isMobile || (!saveData && !slowConnection)) {
-      setLoadVideo(true);
+      // Delay video load by 2.5 seconds to prevent thread blocking on initial render
+      const timer = setTimeout(() => {
+        setLoadVideo(true);
+      }, 2500);
+      return () => clearTimeout(timer);
     }
   }, []);
 
@@ -218,7 +222,7 @@ export default function Hero() {
             transform: 'translateY(10px)',
           }}
         >
-          <ScriptEyebrow text="Est. 1948" animate />
+          <ScriptEyebrow text="Est. 1948" animate color="var(--color-gold, #C9A84C)" />
         </div>
 
         {/* LINE 1 */}

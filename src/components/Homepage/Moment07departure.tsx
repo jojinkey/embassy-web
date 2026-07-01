@@ -9,7 +9,7 @@ const EXPLORE_LINKS = [
   { label: 'Our Story', href: '/legacy' },
   { label: 'Weddings', href: '/weddings' },
   { label: 'Events', href: '/events' },
-  { label: 'Gastronomy', href: '/gastronomy' },
+  { label: 'Menu', href: '/menu' },
   { label: 'Blogs', href: '/journal' },
   { label: 'Contact', href: '/contact' },
 ];

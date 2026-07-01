@@ -8,6 +8,7 @@ import FAQAccordion, { CORE_FAQS } from '@/components/shared/FAQAccordion';
 import GoogleReviews from '@/components/shared/GoogleReviews';
 import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
+import ButtonPrimary from '@/components/primitives/ButtonPrimary';
 
 export const metadata: Metadata = {
   title: 'Corporate & Diplomatic Event Catering Delhi | Embassy Since 1948',
@@ -46,21 +47,21 @@ const eventSchema = {
 };
 
 const EVENT_TYPES = [
-  { icon: '🏢', title: 'Corporate Lunches & Dinners', desc: '100 – 2,000 guests' },
-  { icon: '🎙️', title: 'Conferences & Product Launches', desc: '50 – 3,000 guests' },
-  { icon: '🏛️', title: 'Diplomatic Receptions', desc: 'Protocol-compliant catering' },
-  { icon: '🏆', title: 'Award Ceremonies & Galas', desc: '200 – 5,000 guests' },
-  { icon: '🍸', title: 'Cocktail & Networking Events', desc: 'High-presentation canape service' },
-  { icon: '🎂', title: 'Social Celebrations', desc: 'Birthdays, anniversaries, milestones' },
+  { image: '/assets/event-corporate.png', title: 'Corporate Lunches & Dinners', desc: '100 – 2,000 guests' },
+  { image: '/assets/event-conference.png', title: 'Conferences & Product Launches', desc: '50 – 3,000 guests' },
+  { image: '/assets/event-diplomatic.png', title: 'Diplomatic Receptions', desc: 'Protocol-compliant catering' },
+  { image: '/assets/event-gala.png', title: 'Award Ceremonies & Galas', desc: '200 – 5,000 guests' },
+  { image: '/assets/event-cocktail.png', title: 'Cocktail & Networking Events', desc: 'High-presentation canape service' },
+  { image: '/assets/event-social.png', title: 'Social Celebrations', desc: 'Birthdays, anniversaries, milestones' },
 ];
 
 const CLIENT_TYPES = [
-  { icon: '🏛️', title: 'Foreign Embassies' },
-  { icon: '🏢', title: 'Corporate Houses' },
-  { icon: '🎓', title: 'Educational Institutions' },
-  { icon: '🏛️', title: 'Government Departments' },
-  { icon: '🌍', title: 'International Operations' },
-  { icon: '🏗️', title: 'Hospitality Groups' },
+  { title: 'Foreign Embassies' },
+  { title: 'Corporate Houses' },
+  { title: 'Educational Institutions' },
+  { title: 'Government Departments' },
+  { title: 'International Operations' },
+  { title: 'Hospitality Groups' },
 ];
 
 const COMPANY_LOGOS = [
@@ -89,9 +90,10 @@ export default function EventsPage() {
       <main style={{ paddingTop: '82px' }}>
 
         {/* ── HERO ── */}
-        <section style={{
+        <section className="events-hero-section" style={{
           minHeight: '85svh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: 'linear-gradient(160deg, #1A1A1A 0%, #1A0A0A 50%, #8B0000 100%)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
           position: 'relative', overflow: 'hidden', padding: 'var(--space-5xl) var(--space-xl)',
         }}>
           <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 30% 70%, rgba(177,18,38,0.2), transparent 55%)', pointerEvents: 'none' }} />
@@ -103,10 +105,11 @@ export default function EventsPage() {
             <p className="speakable" style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'rgba(255,255,255,0.65)', lineHeight: 1.8, maxWidth: '540px', marginBottom: 'var(--space-3xl)' }}>
               From diplomatic receptions to corporate galas. Trusted by embassies, government departments, and India&apos;s leading institutions since 1948.
             </p>
-            <a href="#corporate-form"
-              style={{ display: 'inline-block', fontFamily: 'var(--font-body)', fontSize: '11px', letterSpacing: '0.16em', fontWeight: 600, background: 'linear-gradient(135deg, #8B0000, #B11226)', color: '#FFFFFF', textDecoration: 'none', padding: '18px 44px', borderRadius: '2px' }}>
-              Request a Quote
-            </a>
+            <div style={{ display: 'inline-flex' }}>
+              <ButtonPrimary href="#corporate-form">
+                Request a Quote
+              </ButtonPrimary>
+            </div>
           </div>
         </section>
 
@@ -121,10 +124,36 @@ export default function EventsPage() {
             </div>
             <div className="event-grid">
               {EVENT_TYPES.map((e) => (
-                <div key={e.title} className="event-card" style={{ padding: 'var(--space-2xl)', background: '#FAF7F2', borderRadius: '2px', borderTop: '2px solid rgba(177,18,38,0.2)', transition: 'border-color 0.3s ease' }}>
-                  <div style={{ fontSize: '28px', marginBottom: 'var(--space-md)' }}>{e.icon}</div>
-                  <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '15px', fontWeight: 600, color: 'var(--color-text-dark)', marginBottom: '6px' }}>{e.title}</h3>
-                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'rgba(26,26,26,0.5)', letterSpacing: '0.04em' }}>{e.desc}</p>
+                <div key={e.title} className="event-card" style={{ padding: 'var(--space-xl)', background: '#FFFDF9', borderRadius: '0px', border: 'var(--border-luxury-gold)', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+                  {/* Decorative Inset Frame */}
+                  <div style={{
+                    position: 'absolute',
+                    inset: '4px',
+                    border: '1px solid rgba(201, 168, 76, 0.12)',
+                    pointerEvents: 'none'
+                  }} />
+
+                  {/* Widescreen Image Header */}
+                  <div style={{
+                    width: '100%',
+                    aspectRatio: '16/10',
+                    overflow: 'hidden',
+                    border: '1px solid rgba(201, 168, 76, 0.18)',
+                    marginBottom: 'var(--space-lg)',
+                    position: 'relative',
+                    zIndex: 1
+                  }}>
+                    <img src={e.image} alt={e.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  </div>
+
+                  <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(16px, 1.4vw, 20px)', fontWeight: 600, color: 'var(--color-text-dark)', marginBottom: '8px', lineHeight: 1.3 }}>
+                      {e.title}
+                    </h3>
+                    <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'rgba(26,26,26,0.6)', letterSpacing: '0.02em', lineHeight: 1.5 }}>
+                      {e.desc}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -143,8 +172,8 @@ export default function EventsPage() {
             </p>
             <div className="client-grid">
               {CLIENT_TYPES.map((c) => (
-                <div key={c.title} style={{ padding: 'var(--space-xl)', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '4px' }}>
-                  <div style={{ fontSize: '28px', marginBottom: 'var(--space-sm)' }}>{c.icon}</div>
+                <div key={c.title} style={{ padding: 'var(--space-xl)', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(201,168,76,0.22)', borderRadius: '0px', textAlign: 'center' }}>
+                  <div style={{ color: '#C9A84C', fontSize: '18px', marginBottom: 'var(--space-sm)', fontFamily: 'var(--font-display)' }}>❖</div>
                   <p style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 500, color: 'rgba(255,255,255,0.9)', letterSpacing: '0.04em' }}>{c.title}</p>
                 </div>
               ))}
@@ -174,8 +203,8 @@ export default function EventsPage() {
                   justifyContent: 'center',
                   padding: 'var(--space-lg) var(--space-sm)',
                   background: '#FAF7F2',
-                  border: '1px solid rgba(26,26,26,0.06)',
-                  borderRadius: '4px',
+                  border: '1px solid rgba(201,168,76,0.18)',
+                  borderRadius: '0px',
                   minHeight: '76px',
                   transition: 'border-color 0.3s ease, transform 0.3s ease',
                 }}>
@@ -242,9 +271,7 @@ export default function EventsPage() {
                 Quotes provided within 24 business hours. Monday – Saturday, 9 AM – 8 PM.
               </p>
             </div>
-            <div style={{ background: '#FFFFFF', padding: 'var(--space-3xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
-              <EnquiryForm defaultTab="corporate" />
-            </div>
+            <EnquiryForm defaultTab="corporate" />
           </div>
         </section>
 
@@ -265,9 +292,18 @@ export default function EventsPage() {
       <Moment07Departure />
 
       <style dangerouslySetInnerHTML={{ __html: `
-        .event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); }
-        .event-card:hover { border-top-color: var(--color-primary) !important; }
-        .client-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-sm); }
+        .events-hero-section {
+          background-image: linear-gradient(rgba(26, 8, 9, 0.76) 0%, rgba(26, 8, 9, 0.7) 100%), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=70&w=800');
+        }
+        @media (min-width: 768px) {
+          .events-hero-section {
+            background-image: linear-gradient(rgba(26, 8, 9, 0.76) 0%, rgba(26, 8, 9, 0.7) 100%), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1920');
+          }
+        }
+        .event-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl); }
+        .event-card { transition: all 0.38s var(--ease-embassy); }
+        .event-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(201, 168, 76, 0.1); border-color: var(--color-gold) !important; }
+        .client-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-md); }
         .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2xl); }
         .company-logos-grid > div:hover { border-color: rgba(177,18,38,0.25) !important; transform: translateY(-2px); }
         

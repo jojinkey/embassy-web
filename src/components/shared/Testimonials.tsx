@@ -56,8 +56,8 @@ export default function TestimonialGrid({ theme, count }: TestimonialGridProps) 
   const displayTestimonials = ALL_TESTIMONIALS.slice(0, count);
 
   const isLight = theme === 'light';
-  const cardBg = isLight ? '#FAF7F2' : 'rgba(255,255,255,0.08)';
-  const cardBorder = isLight ? '1px solid rgba(26,26,26,0.08)' : '1px solid rgba(255,255,255,0.15)';
+  const cardBg = isLight ? '#FFFDF9' : '#1F0B0C';
+  const cardBorder = isLight ? 'var(--border-luxury-gold)' : '1px solid rgba(201, 168, 76, 0.25)';
   const textColor = isLight ? 'var(--color-text-dark)' : 'rgba(255,255,255,0.9)';
   const attrColor = isLight ? 'rgba(26,26,26,0.5)' : 'rgba(255,255,255,0.5)';
 
@@ -69,6 +69,14 @@ export default function TestimonialGrid({ theme, count }: TestimonialGridProps) 
           grid-template-columns: repeat(3, 1fr);
           gap: var(--space-xl);
         }
+        .testimonial-card {
+          transition: all 0.38s var(--ease-embassy) !important;
+        }
+        .testimonial-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 32px rgba(201, 168, 76, 0.12) !important;
+          border-color: var(--color-gold) !important;
+        }
         @media (max-width: 900px) { .testimonial-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 600px) { .testimonial-grid { grid-template-columns: 1fr; } }
       `}</style>
@@ -77,10 +85,11 @@ export default function TestimonialGrid({ theme, count }: TestimonialGridProps) 
         {displayTestimonials.map((t, idx) => (
           <div 
             key={idx} 
+            className="testimonial-card"
             style={{
               background: cardBg,
               border: cardBorder,
-              borderRadius: '2px',
+              borderRadius: '0px',
               padding: 'var(--space-2xl)',
               position: 'relative',
               display: 'flex',

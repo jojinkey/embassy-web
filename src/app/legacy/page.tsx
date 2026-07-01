@@ -4,6 +4,7 @@ import NavBar from '@/components/primitives/NavBar';
 import Moment07Departure from '@/components/Homepage/Moment07departure';
 import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
+import ButtonPrimary from '@/components/primitives/ButtonPrimary';
 
 export const metadata: Metadata = {
   title: 'About Us | The Embassy Catering — Since 1948 — 75+ Years of Heritage',
@@ -55,9 +56,10 @@ export default function LegacyPage() {
       <main style={{ paddingTop: '82px' }}>
 
         {/* ── HERO ── */}
-        <section style={{
+        <section className="legacy-hero-section" style={{
           minHeight: '80svh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: 'linear-gradient(160deg, #1A1A1A 0%, #2A0808 60%, #8B0000 100%)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
           position: 'relative', overflow: 'hidden', padding: 'var(--space-5xl) var(--space-xl)',
         }}>
           <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 80%, rgba(177,18,38,0.25), transparent 60%)', pointerEvents: 'none' }} />
@@ -79,25 +81,25 @@ export default function LegacyPage() {
             {/* TEXT COLUMN */}
             <div>
               <ScriptEyebrow text="Our Story" color="var(--color-primary)" />
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 600, color: 'var(--color-text-dark)', lineHeight: 1.2, margin: 'var(--space-lg) 0 var(--space-xl)' }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 4.2vw, 52px)', fontWeight: 300, color: 'var(--color-text-dark)', lineHeight: 1.15, margin: 'var(--space-md) 0 var(--space-xl)', textWrap: 'balance' }}>
                 From Connaught Place to the World.
               </h2>
               
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-lg)' }}>
-                <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(26,26,26,0.7)', lineHeight: 1.85 }}>
-                  The story of The Embassy began in <strong style={{ color: 'var(--color-primary)', fontWeight: 600 }}>1948</strong>, when the iconic <strong style={{ color: 'var(--color-text-dark)', fontWeight: 600 }}>Embassy Restaurant</strong> first opened its doors in the heart of Connaught Place, New Delhi. Founded on a vision of timeless hospitality and exceptional food, it quickly became a landmark for generations, serving everyone from families and food lovers to diplomats, dignitaries and leaders.
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-xl)' }}>
+                <p style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 'var(--text-editorial)', color: 'var(--color-primary)', lineHeight: 1.6, marginBottom: 'var(--space-xs)' }}>
+                  The story of The Embassy began in 1948, when the iconic Embassy Restaurant first opened its doors in the heart of Connaught Place, New Delhi. Founded on a vision of timeless hospitality and exceptional food, it quickly became a landmark for generations.
                 </p>
                 
-                <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(26,26,26,0.7)', lineHeight: 1.85 }}>
-                  Over the decades, under the stewardship of <strong style={{ color: 'var(--color-text-dark)', fontWeight: 600 }}>Mr. Pranay Bahl</strong>, Embassy evolved beyond a celebrated restaurant into one of India&apos;s most respected and enduring catering legacies. Built on over <strong style={{ color: 'var(--color-primary)', fontWeight: 600 }}>75 years of culinary excellence</strong>, Embassy Catering today stands as a symbol of trust, scale and sophistication in the hospitality industry.
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'rgba(26, 26, 26, 0.85)', lineHeight: 1.8 }}>
+                  Over the decades, under the stewardship of <strong>Mr. Pranay Bahl</strong>, Embassy evolved beyond a celebrated restaurant into one of India&apos;s most respected and enduring catering legacies. Built on over <strong style={{ color: 'var(--color-gold)', fontWeight: 600 }}>75 years of culinary excellence</strong>, Embassy Catering today stands as a symbol of trust, scale and sophistication in the hospitality industry.
                 </p>
                 
-                <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(26,26,26,0.7)', lineHeight: 1.85 }}>
-                  Having successfully catered <strong style={{ color: 'var(--color-text-dark)', fontWeight: 600 }}>25,000+ weddings, private celebrations like birthdays, anniversaries and large-scale corporate events</strong>, Embassy has had the privilege of serving an esteemed clientele including <strong style={{ color: 'var(--color-text-dark)', fontWeight: 600 }}>Chief Ministers, judiciary members, foreign embassies, political leaders, global organisations and leading corporates</strong> such as Nestlé, World Bank, FICCI, Liberty, RedTape, LG, Fortis and more.
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'rgba(26, 26, 26, 0.85)', lineHeight: 1.8 }}>
+                  Having successfully catered <strong style={{ color: 'var(--color-text-dark)', fontWeight: 600 }}>25,000+ weddings</strong>, private milestones, and large-scale corporate events, Embassy has had the privilege of serving an esteemed clientele including Chief Ministers, judiciary members, foreign embassies, and leading global organisations.
                 </p>
                 
-                <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(26,26,26,0.7)', lineHeight: 1.85 }}>
-                  With expertise spanning <strong style={{ color: 'var(--color-primary)', fontWeight: 600 }}>50+ cuisines</strong> and a repertoire of over <strong style={{ color: 'var(--color-primary)', fontWeight: 600 }}>6,000 dishes</strong>, we curate experiences that are as diverse as they are memorable — from intimate gatherings to grand celebrations of over <strong style={{ color: 'var(--color-primary)', fontWeight: 600 }}>5,000 guests</strong>, across India and internationally.
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'rgba(26, 26, 26, 0.85)', lineHeight: 1.8 }}>
+                  With expertise spanning <strong style={{ color: 'var(--color-gold)', fontWeight: 600 }}>50+ cuisines</strong> and a repertoire of over <strong style={{ color: 'var(--color-gold)', fontWeight: 600 }}>6,000 dishes</strong>, we curate experiences that are as diverse as they are memorable — from intimate gatherings to grand celebrations of over <strong style={{ color: 'var(--color-primary)', fontWeight: 600 }}>5,000 guests</strong>, across India and internationally.
                 </p>
               </div>
             </div>
@@ -110,23 +112,47 @@ export default function LegacyPage() {
                 borderRadius: '4px',
                 overflow: 'hidden',
               }}>
-                {/* Founder Image Placeholder */}
+                {/* Founder Image Monogram Frame */}
                 <div style={{
                   width: '100%',
                   aspectRatio: '4/5',
-                  background: 'linear-gradient(145deg, #2A0808, #5A1A1A)',
+                  background: 'radial-gradient(circle at center, #3A0A0E 0%, #1A0507 100%)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   position: 'relative',
+                  borderBottom: '1px solid rgba(201, 168, 76, 0.35)',
                 }}>
+                  {/* Decorative Frame Line */}
+                  <div style={{
+                    position: 'absolute',
+                    inset: '16px',
+                    border: '1px solid rgba(201, 168, 76, 0.22)',
+                    pointerEvents: 'none'
+                  }} />
                   <div style={{
                     textAlign: 'center',
-                    color: 'rgba(255,255,255,0.5)',
                   }}>
-                    <div style={{ fontSize: '64px', marginBottom: 'var(--space-md)' }}>👤</div>
-                    <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
-                      Founder&apos;s Portrait
+                    <div style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: 'clamp(56px, 6.5vw, 84px)',
+                      fontWeight: 300,
+                      color: 'var(--color-gold)',
+                      lineHeight: 1,
+                      letterSpacing: '0.05em',
+                      marginBottom: 'var(--space-sm)',
+                      textShadow: '0 4px 12px rgba(0,0,0,0.5)'
+                    }}>
+                      PB
+                    </div>
+                    <p style={{
+                      fontFamily: 'var(--font-body)',
+                      fontSize: '10px',
+                      letterSpacing: '0.22em',
+                      textTransform: 'uppercase',
+                      color: 'rgba(255, 255, 255, 0.65)'
+                    }}>
+                      The Heritage Monogram
                     </p>
                   </div>
                 </div>
@@ -265,10 +291,11 @@ export default function LegacyPage() {
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(26,26,26,0.6)', lineHeight: 1.75, marginBottom: 'var(--space-3xl)' }}>
               Whether it&apos;s an intimate gathering or a grand wedding celebration, let Embassy Catering craft an experience rooted in over seven decades of culinary excellence.
             </p>
-            <a href="/contact"
-              style={{ display: 'inline-block', fontFamily: 'var(--font-body)', fontSize: '11px', letterSpacing: '0.16em', fontWeight: 600, background: 'linear-gradient(135deg, #8B0000, #B11226)', color: '#FFFFFF', textDecoration: 'none', padding: '18px 40px', borderRadius: '2px' }}>
-              Plan Your Event With Us
-            </a>
+            <div style={{ display: 'inline-flex', justifyContent: 'center' }}>
+              <ButtonPrimary href="/contact">
+                Plan Your Event With Us
+              </ButtonPrimary>
+            </div>
           </div>
         </section>
 
@@ -277,6 +304,14 @@ export default function LegacyPage() {
       <Moment07Departure />
 
       <style dangerouslySetInnerHTML={{ __html: `
+        .legacy-hero-section {
+          background-image: linear-gradient(rgba(26, 8, 9, 0.76) 0%, rgba(26, 8, 9, 0.7) 100%), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=70&w=800');
+        }
+        @media (min-width: 768px) {
+          .legacy-hero-section {
+            background-image: linear-gradient(rgba(26, 8, 9, 0.76) 0%, rgba(26, 8, 9, 0.7) 100%), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1920');
+          }
+        }
         .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-xl); }
         
         .logos-grid > div:hover { border-color: rgba(177,18,38,0.25) !important; transform: translateY(-2px); }

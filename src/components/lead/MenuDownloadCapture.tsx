@@ -39,8 +39,8 @@ export default function MenuDownloadCapture() {
 
   const inputStyle: React.CSSProperties = {
     width: '100%',
-    border: '1px solid rgba(26,26,26,0.15)',
-    borderRadius: '2px',
+    border: '1px solid rgba(201, 168, 76, 0.35)',
+    borderRadius: '0px',
     padding: '12px 14px',
     fontSize: '16px', // iOS optimization
     fontFamily: 'var(--font-body)',
@@ -48,6 +48,7 @@ export default function MenuDownloadCapture() {
     backgroundColor: '#FFFFFF',
     outline: 'none',
     minHeight: '48px', // Ensuring touch target minimum
+    transition: 'all 0.3s ease',
   };
 
   const buttonStyle: React.CSSProperties = {
@@ -59,20 +60,21 @@ export default function MenuDownloadCapture() {
     textTransform: 'uppercase',
     color: '#FFFFFF',
     background: 'linear-gradient(135deg, #8B0000, #B11226)',
-    border: 'none',
-    borderRadius: '2px',
+    border: '1px solid rgba(255, 255, 255, 0.12)',
+    borderRadius: '0px',
     cursor: 'pointer',
     marginTop: 'var(--space-xl)',
     fontFamily: 'var(--font-body)',
     minHeight: '48px', // Ensuring touch target minimum
+    transition: 'all 0.3s ease',
   };
 
   return (
-    <div style={{ background: '#FFFFFF', padding: 'var(--space-2xl)', borderRadius: '2px', border: '1px solid rgba(26,26,26,0.08)' }}>
+    <div style={{ background: '#FFFDF9', padding: 'var(--space-2xl)', borderRadius: '0px', border: 'var(--border-double-gold)' }}>
       <style>{`
         .menu-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
         .menu-form-full { grid-column: 1 / -1; }
-        .menu-input:focus { border-color: var(--color-primary) !important; }
+        .menu-input:focus { border-color: var(--color-gold) !important; box-shadow: 0 0 8px rgba(201, 168, 76, 0.25); }
         @media (max-width: 480px) { .menu-form-grid { grid-template-columns: 1fr !important; } }
       `}</style>
       

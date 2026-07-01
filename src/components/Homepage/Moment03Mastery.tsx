@@ -72,7 +72,7 @@ export default function Moment03Mastery() {
         id="moment-03-mastery"
         ref={sectionRef}
         className="section section-red-white"
-        aria-label="Gastronomy — The Mastery of Craft"
+        aria-label="Menu — The Mastery of Craft"
         style={{
           minHeight: '100svh',
           display: 'flex',
@@ -165,7 +165,7 @@ export default function Moment03Mastery() {
               </p>
 
               <ButtonSecondary
-                href="/gastronomy"
+                href="/menu"
                 theme="dark"
                 style={{
                   marginTop: 'var(--space-2xl)',

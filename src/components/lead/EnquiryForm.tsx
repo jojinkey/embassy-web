@@ -50,8 +50,8 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
 
   const inputStyle: React.CSSProperties = {
     width: '100%',
-    border: '1px solid rgba(26,26,26,0.15)',
-    borderRadius: '2px',
+    border: '1px solid rgba(201, 168, 76, 0.35)',
+    borderRadius: '0px',
     padding: '12px 14px',
     fontSize: '16px', // Min 16px to prevent iOS auto-zoom
     fontFamily: 'var(--font-body)',
@@ -59,6 +59,7 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
     backgroundColor: '#FFFFFF',
     outline: 'none',
     minHeight: '48px', // Ensuring touch target minimum
+    transition: 'all 0.3s ease',
   };
 
   const buttonStyle: React.CSSProperties = {
@@ -70,20 +71,21 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
     textTransform: 'uppercase',
     color: '#FFFFFF',
     background: 'linear-gradient(135deg, #8B0000, #B11226)',
-    border: 'none',
-    borderRadius: '2px',
+    border: '1px solid rgba(255, 255, 255, 0.12)',
+    borderRadius: '0px',
     cursor: 'pointer',
     marginTop: 'var(--space-xl)',
     fontFamily: 'var(--font-body)',
     minHeight: '48px', // Ensuring touch target minimum
+    transition: 'all 0.3s ease',
   };
 
   return (
-    <div style={{ background: '#FFFFFF', padding: 'var(--space-2xl)', borderRadius: '2px', border: '1px solid rgba(26,26,26,0.08)' }}>
+    <div style={{ background: '#FFFDF9', padding: 'var(--space-2xl)', borderRadius: '0px', border: 'var(--border-double-gold)' }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .enquiry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-lg); }
         .enquiry-full { grid-column: 1 / -1; }
-        .enquiry-input:focus { border-color: #B11226 !important; }
+        .enquiry-input:focus { border-color: var(--color-gold) !important; box-shadow: 0 0 8px rgba(201, 168, 76, 0.25); }
         
         @media (max-width: 480px) { 
           .enquiry-grid { grid-template-columns: 1fr !important; } 
@@ -92,7 +94,7 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
       `}} />
 
       {/* Tabs Switcher Grid Axis */}
-      <div className="form-tabs" style={{ display: 'flex', gap: 'var(--space-lg)', borderBottom: '1px solid rgba(26,26,26,0.08)', marginBottom: 'var(--space-2xl)', overflowX: 'auto' }}>
+      <div className="form-tabs" style={{ display: 'flex', gap: 'var(--space-lg)', borderBottom: '1px solid rgba(201, 168, 76, 0.22)', marginBottom: 'var(--space-2xl)', overflowX: 'auto' }}>
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -103,8 +105,8 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
               style={{
                 background: 'none',
                 border: 'none',
-                borderBottom: isActive ? '2px solid #B11226' : '2px solid transparent',
-                color: isActive ? '#B11226' : 'rgba(26,26,26,0.45)',
+                borderBottom: isActive ? '2px solid var(--color-gold)' : '2px solid transparent',
+                color: isActive ? 'var(--color-gold)' : 'rgba(26,26,26,0.45)',
                 padding: '0 0 var(--space-sm) 0',
                 fontSize: '13px',
                 fontWeight: isActive ? 600 : 400,
@@ -113,6 +115,7 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
                 cursor: 'pointer',
                 fontFamily: 'var(--font-body)',
                 whiteSpace: 'nowrap',
+                borderRadius: '0px',
               }}
             >
               {tab.label}
