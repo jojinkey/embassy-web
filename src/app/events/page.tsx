@@ -90,7 +90,7 @@ export default function EventsPage() {
       <main style={{ paddingTop: '82px' }}>
 
         {/* ── HERO ── */}
-        <section className="events-hero-section" style={{
+        <section className="events-hero-section responsive-section" style={{
           minHeight: '85svh', display: 'flex', alignItems: 'center', justifyContent: 'center',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
@@ -114,7 +114,7 @@ export default function EventsPage() {
         </section>
 
         {/* ── EVENT TYPES ── */}
-        <section style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section className="responsive-section" style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.2em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-md)' }}>What We Cater</p>
@@ -161,7 +161,7 @@ export default function EventsPage() {
         </section>
 
         {/* ── CLIENT PORTFOLIO ── */}
-        <section style={{ background: 'linear-gradient(135deg, #B11226, #8B0000)', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section className="responsive-section" style={{ background: 'linear-gradient(135deg, #B11226, #8B0000)', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '1100px', margin: '0 auto', textAlign: 'center' }}>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.22em', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', marginBottom: 'var(--space-md)' }}>Our Clientele</p>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 48px)', fontWeight: 600, color: '#FFFFFF', marginBottom: 'var(--space-lg)' }}>
@@ -182,7 +182,7 @@ export default function EventsPage() {
         </section>
 
         {/* ── COMPANY LOGOS ── */}
-        <section style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section className="responsive-section" style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'center' }}>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.22em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-md)' }}>Events Delivered For</p>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 600, color: 'var(--color-text-dark)', marginBottom: 'var(--space-lg)' }}>
@@ -227,7 +227,7 @@ export default function EventsPage() {
         </section>
 
         {/* ── PROCESS ── */}
-        <section style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section className="responsive-section" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
               <ScriptEyebrow text="How We Work" color="var(--color-primary)" />
@@ -253,14 +253,14 @@ export default function EventsPage() {
         <GoogleReviews placeId="ChIJ89u9_pDeDDkR_0y0p2Xm-9I" maxReviews={3} />
 
         {/* ── LEGACY REVIEWS ARCHIVE FALLBACK ── */}
-        <section style={{ background: '#FFFFFF', padding: '0 var(--space-xl) var(--space-5xl)' }}>
+        <section className="responsive-section" style={{ background: '#FFFFFF', padding: '0 var(--space-xl) var(--space-5xl)' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
             <TestimonialGrid theme="light" count={3} />
           </div>
         </section>
 
         {/* ── CORPORATE ENQUIRY FORM ── */}
-        <section id="corporate-form" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section id="corporate-form" className="responsive-section" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '820px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
               <ScriptEyebrow text="Get in Touch" color="var(--color-primary)" />
@@ -276,7 +276,7 @@ export default function EventsPage() {
         </section>
 
         {/* ── FAQ ── */}
-        <section style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section className="responsive-section" style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '800px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3vw, 44px)', fontWeight: 600, color: 'var(--color-text-dark)' }}>

@@ -83,6 +83,9 @@
   --space-5xl: 128px;
   --space-6xl: 192px;
 
+  --section-gap-desktop: var(--space-5xl); /* 128px */
+  --section-gap-mobile: var(--space-2xl);  /* 48px */
+
   --container-max: 1440px;
   --reading-max: 640px;
 

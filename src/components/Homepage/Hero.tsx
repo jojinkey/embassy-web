@@ -238,7 +238,7 @@ export default function Hero() {
             style={{
               fontFamily: 'var(--font-display)',
               fontWeight: 700,
-              fontSize: 'clamp(58px, 8vw, 118px)',
+              fontSize: 'clamp(36px, 8vw, 118px)',
               lineHeight: 0.92,
               letterSpacing: '-0.05em',
               color: '#FFFFFF',
@@ -263,7 +263,7 @@ export default function Hero() {
               fontFamily: 'var(--font-display)',
               fontStyle: 'italic',
               fontWeight: 700,
-              fontSize: 'clamp(58px, 8vw, 118px)',
+              fontSize: 'clamp(36px, 8vw, 118px)',
               lineHeight: 0.92,
               letterSpacing: '-0.05em',
               color: '#FFFFFF',

@@ -70,12 +70,23 @@ export default function MenuDownloadCapture() {
   };
 
   return (
-    <div style={{ background: '#FFFDF9', padding: 'var(--space-2xl)', borderRadius: '0px', border: 'var(--border-double-gold)' }}>
+    <div className="menu-download-container" style={{ background: '#FFFDF9', borderRadius: '0px', border: 'var(--border-double-gold)' }}>
       <style>{`
+        .menu-download-container { 
+          padding: var(--space-2xl);
+          width: 100%;
+          max-width: 100%;
+        }
         .menu-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
         .menu-form-full { grid-column: 1 / -1; }
         .menu-input:focus { border-color: var(--color-gold) !important; box-shadow: 0 0 8px rgba(201, 168, 76, 0.25); }
-        @media (max-width: 480px) { .menu-form-grid { grid-template-columns: 1fr !important; } }
+        
+        @media (max-width: 768px) {
+          .menu-form-grid { grid-template-columns: 1fr !important; }
+        }
+        @media (max-width: 600px) {
+          .menu-download-container { padding: var(--space-md) !important; }
+        }
       `}</style>
       
       <form onSubmit={handleSubmit} className="menu-form-grid">

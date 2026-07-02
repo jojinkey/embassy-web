@@ -94,7 +94,7 @@ export default function WeddingsPage() {
       <main style={{ paddingTop: '82px' }}>
 
         {/* ── HERO ── */}
-        <section className="weddings-hero-section" style={{
+        <section className="weddings-hero-section responsive-section" style={{
           minHeight: '90svh', display: 'flex', alignItems: 'center', justifyContent: 'center',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
@@ -123,7 +123,7 @@ export default function WeddingsPage() {
         </section>
 
         {/* ── DIFFERENTIATORS ── */}
-        <section style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section className="responsive-section" style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.2em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-md)' }}>The Embassy Promise</p>
@@ -178,7 +178,7 @@ export default function WeddingsPage() {
         </section>
 
         {/* ── SAMPLE MENU ── */}
-        <section id="menu-section" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section id="menu-section" className="responsive-section" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '900px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
               <ScriptEyebrow text="The Menu" color="var(--color-primary)" />
@@ -190,7 +190,7 @@ export default function WeddingsPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
               {MENU_SECTIONS.map((section) => (
                 <details key={section.title} style={{ background: '#FFFFFF', borderRadius: '0px', border: '1px solid rgba(26, 26, 26, 0.08)', marginBottom: 'var(--space-sm)' }}>
-                  <summary style={{
+                  <summary className="menu-summary" style={{
                     padding: 'var(--space-xl) var(--space-2xl)',
                     fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600,
                     letterSpacing: '0.1em', textTransform: 'uppercase',
@@ -201,7 +201,7 @@ export default function WeddingsPage() {
                     {section.title}
                     <span style={{ color: 'var(--color-primary)', fontSize: '20px', fontWeight: 300, lineHeight: 1 }}>+</span>
                   </summary>
-                  <div style={{ padding: 'var(--space-lg) var(--space-2xl) var(--space-xl)', borderTop: '1px solid rgba(26,26,26,0.06)' }}>
+                  <div className="menu-details-content" style={{ padding: 'var(--space-lg) var(--space-2xl) var(--space-xl)', borderTop: '1px solid rgba(26,26,26,0.06)' }}>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                       {section.items.map((item) => (
                         <span key={item} style={{
@@ -265,7 +265,7 @@ export default function WeddingsPage() {
         </section>
 
         {/* ── LEAD CAPTURE FORM ── */}
-        <section id="enquiry-form" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section id="enquiry-form" className="responsive-section" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '820px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
               <ScriptEyebrow text="Reserve Your Date" color="var(--color-primary)" />
@@ -281,7 +281,7 @@ export default function WeddingsPage() {
         </section>
 
         {/* ── FAQ ── */}
-        <section style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section className="responsive-section" style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '800px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3vw, 44px)', fontWeight: 600, color: 'var(--color-text-dark)' }}>
@@ -323,6 +323,8 @@ export default function WeddingsPage() {
           .pricing-band-grid {
             grid-template-columns: 1fr !important;
           }
+          .menu-summary { padding: var(--space-lg) var(--space-md) !important; }
+          .menu-details-content { padding: var(--space-md) var(--space-md) var(--space-lg) !important; }
         }
       ` }} />
     </>

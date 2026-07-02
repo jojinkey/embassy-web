@@ -332,4 +332,14 @@ footer nav {
     padding-top: var(--section-gap-mobile);
     padding-bottom: var(--section-gap-mobile);
   }
+  .responsive-section {
+    padding-top: var(--space-2xl) !important;
+    padding-bottom: var(--space-2xl) !important;
+    padding-left: var(--space-md) !important;
+    padding-right: var(--space-md) !important;
+  }
+  .form-container-card {
+    padding: var(--space-lg) !important;
+    min-width: 0 !important;
+  }
 }

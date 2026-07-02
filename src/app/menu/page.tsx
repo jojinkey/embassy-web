@@ -209,7 +209,7 @@ export default function MenuPage() {
       <main style={{ paddingTop: '82px' }}>
 
         {/* ── HERO ── */}
-        <section className="menu-hero-section" style={{
+        <section className="menu-hero-section responsive-section" style={{
           minHeight: '80svh', display: 'flex', alignItems: 'center', justifyContent: 'center',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
@@ -236,7 +236,7 @@ export default function MenuPage() {
         </section>
 
         {/* ── CULINARY PHILOSOPHY ── */}
-        <section style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section className="responsive-section" style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div className="philosophy-grid" style={{ maxWidth: '1100px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-5xl)', alignItems: 'center' }}>
             <div>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.22em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-lg)' }}>Our Culinary Philosophy</p>
@@ -250,7 +250,7 @@ export default function MenuPage() {
                 Whether it&apos;s an intimate gathering or a grand wedding celebration, our chefs craft menus that are personalised, memorable and rooted in over seven decades of culinary excellence.
               </p>
             </div>
-            <div style={{
+            <div className="form-container-card" style={{
               background: '#FFFDF9',
               padding: 'var(--space-3xl)',
               borderRadius: '0px',
@@ -278,7 +278,7 @@ export default function MenuPage() {
         </section>
 
         {/* ── LIVE CULINARY COUNTERS ── */}
-        <section style={{ background: 'linear-gradient(135deg, #B11226, #8B0000)', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section className="responsive-section" style={{ background: 'linear-gradient(135deg, #B11226, #8B0000)', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.2em', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', marginBottom: 'var(--space-md)' }}>Live Culinary Counters</p>
@@ -327,7 +327,7 @@ export default function MenuPage() {
         </section>
 
         {/* ── CUISINE CATALOGUE ── */}
-        <section id="cuisines" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section id="cuisines" className="responsive-section" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
             {/* Section Header */}
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-5xl)' }}>
@@ -434,7 +434,7 @@ export default function MenuPage() {
         </section>
 
         {/* ── MENU DOWNLOAD LEAD MAGNET ── */}
-        <section id="menu-download" style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section id="menu-download" className="responsive-section" style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '680px', margin: '0 auto', textAlign: 'center' }}>
             <ScriptEyebrow text="The Menu Compendium" color="var(--color-primary)" />
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 4vw, 56px)', fontWeight: 600, color: 'var(--color-primary)', lineHeight: 1.1, margin: 'var(--space-lg) 0 var(--space-md)' }}>
@@ -448,7 +448,7 @@ export default function MenuPage() {
         </section>
 
         {/* ── TASTING CTA ── */}
-        <section style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)', textAlign: 'center' }}>
+        <section className="responsive-section" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)', textAlign: 'center' }}>
           <div style={{ maxWidth: '640px', margin: '0 auto' }}>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.22em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-lg)' }}>Before You Commit</p>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 600, color: 'var(--color-text-dark)', marginBottom: 'var(--space-lg)' }}>
@@ -499,6 +499,13 @@ export default function MenuPage() {
           #menu-hero-content { padding: 0 var(--space-lg) !important; }
           .cuisine-grid { grid-template-columns: repeat(2, 1fr) !important; } 
           .live-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+        @media (max-width: 480px) {
+          .live-card { padding: var(--space-md) !important; min-height: 100px !important; }
+          .live-card h3 { font-size: 11px !important; }
+          .cuisine-card { min-height: 70px !important; }
+          .cuisine-card img { width: 60px !important; height: 60px !important; }
+          .cuisine-card div[style*="width"] { width: 60px !important; min-width: 60px !important; height: 60px !important; }
         }
       ` }} />
     </>

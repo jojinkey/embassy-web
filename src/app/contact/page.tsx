@@ -55,7 +55,7 @@ export default function ContactPage() {
       <main style={{ paddingTop: '82px' }}>
 
         {/* ── HERO ── */}
-        <section style={{
+        <section className="responsive-section" style={{
           background: 'linear-gradient(135deg, #B11226 0%, #8B0000 100%)',
           padding: 'var(--space-5xl) var(--space-xl) var(--space-4xl)',
           textAlign: 'center',
@@ -82,11 +82,11 @@ export default function ContactPage() {
         </section>
 
         {/* ── MAIN CONTENT ── */}
-        <section style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
+        <section className="responsive-section" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div className="contact-layout" style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 380px', gap: 'var(--space-4xl)', alignItems: 'start' }}>
 
             {/* FORM CONTAINER */}
-            <div style={{ background: '#FFFFFF', padding: 'var(--space-3xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
+            <div className="form-container-card" style={{ background: '#FFFFFF', padding: 'var(--space-3xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 2.5vw, 36px)', fontWeight: 600, color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>
                 Tell us about your event.
               </h2>
@@ -100,7 +100,7 @@ export default function ContactPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-xl)' }}>
 
               {/* Direct contact info card */}
-              <div style={{ background: '#FFFFFF', padding: 'var(--space-2xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
+              <div className="form-container-card" style={{ background: '#FFFFFF', padding: 'var(--space-2xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
                 <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.18em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-lg)' }}>
                   Reach Us Directly
                 </h3>
@@ -123,7 +123,7 @@ export default function ContactPage() {
               </div>
 
               {/* Kitchen Location coordinates info card */}
-              <div style={{ background: '#FFFFFF', padding: 'var(--space-2xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
+              <div className="form-container-card" style={{ background: '#FFFFFF', padding: 'var(--space-2xl)', borderRadius: '4px', border: '1px solid rgba(26,26,26,0.08)' }}>
                 <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.18em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-lg)' }}>
                   Our Kitchen
                 </h3>
@@ -137,7 +137,7 @@ export default function ContactPage() {
               </div>
 
               {/* Trust signals metrics block layout */}
-              <div style={{ background: 'linear-gradient(135deg, #B11226, #8B0000)', padding: 'var(--space-2xl)', borderRadius: '4px' }}>
+              <div className="form-container-card" style={{ background: 'linear-gradient(135deg, #B11226, #8B0000)', padding: 'var(--space-2xl)', borderRadius: '4px' }}>
                 <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.18em', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', marginBottom: 'var(--space-lg)' }}>
                   Trusted Since 1948
                 </h3>
@@ -158,7 +158,7 @@ export default function ContactPage() {
         </section>
 
         {/* ── CENTRAL FAQS SYNCHRONIZATION MATRIX SECTION ── */}
-        <section style={{ background: '#FFFFFF', padding: '0 var(--space-xl) var(--space-5xl)' }}>
+        <section className="responsive-section" style={{ background: '#FFFFFF', padding: '0 var(--space-xl) var(--space-5xl)' }}>
           <div style={{ maxWidth: '800px', margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 600, color: 'var(--color-text-dark)' }}>
@@ -171,7 +171,7 @@ export default function ContactPage() {
 
         {/* ── MAP EMBED AXIS SECTION ── */}
         <section style={{ background: '#F5F5F0' }}>
-          <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 var(--space-xl) var(--space-4xl)' }}>
+          <div className="map-container-div" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 var(--space-xl) var(--space-4xl)' }}>
             <div style={{ borderRadius: '4px', overflow: 'hidden', height: '320px', border: '1px solid rgba(26,26,26,0.1)' }}>
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.4746624996414!2d77.2687588761158!3d28.52543417572421!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce197febebb33%3A0xd9fbe665a7b44cff!2sThe%20Embassy%20Catering!5e0!3m2!1sen!2sin!4v1718460000000!5m2!1sen!2sin"
@@ -189,11 +189,17 @@ export default function ContactPage() {
 
       <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 900px) {
-          .contact-layout { grid-template-columns: 1fr !important; }
+          .contact-layout { 
+            grid-template-columns: 1fr !important; 
+            gap: var(--space-2xl) !important;
+          }
         }
         @media (max-width: 600px) {
           #contact-hero-content { padding: 0 var(--space-lg) !important; }
           .trust-stat-value { font-size: 22px !important; }
+          .map-container-div {
+            padding: 0 var(--space-md) var(--space-2xl) !important;
+          }
         }
       ` }} />
     </>

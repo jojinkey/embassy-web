@@ -83,13 +83,13 @@ export default function Moment06Invitation() {
 
       <div
         ref={contentRef}
+        className="invitation-card"
         style={{
           position: 'relative',
           zIndex: 2,
           maxWidth: '720px',
           width: '90%',
           textAlign: 'center',
-          padding: 'var(--space-4xl) var(--space-3xl)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -99,6 +99,17 @@ export default function Moment06Invitation() {
           boxShadow: 'var(--shadow-card)',
         } as React.CSSProperties}
       >
+        <style dangerouslySetInnerHTML={{ __html: `
+          .invitation-card {
+            padding: var(--space-4xl) var(--space-3xl);
+          }
+          @media (max-width: 600px) {
+            .invitation-card {
+              padding: var(--space-2xl) var(--space-md) !important;
+              width: 95% !important;
+            }
+          }
+        `}} />
         {/* ADDED MANDATORY SCRIPT EYEBROW */}
         <div className="invitation-el">
           <ScriptEyebrow 

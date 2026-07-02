@@ -1,4 +1,4 @@
-// EMBASSY CATERING — src/components/lead/EnquiryForm.tsx — Optimized June 15, 2026
+// EMBASSY CATERING — src/components/lead/EnquiryForm.tsx — Redesigned with Stitch June 2026
 'use client';
 
 import React, { useState } from 'react';
@@ -8,268 +8,590 @@ export interface EnquiryFormProps {
 }
 
 export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps) {
-  const [activeTab, setActiveTab] = useState(defaultTab);
+  const [step, setStep] = useState(1);
+  const [eventType, setEventType] = useState(defaultTab);
+  const [preferredDate, setPreferredDate] = useState('');
+  const [guestCount, setGuestCount] = useState('200–500');
+  const [budget, setBudget] = useState('₹5L–₹10L');
+  const [cuisines, setCuisines] = useState<string[]>(['Imperial Asian']);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleCuisineToggle = (cuisine: string) => {
+    if (cuisines.includes(cuisine)) {
+      setCuisines(cuisines.filter((c) => c !== cuisine));
+    } else {
+      setCuisines([...cuisines, cuisine]);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const formData = new FormData(e.target as HTMLFormElement);
-    console.log('Form Submitted:', Object.fromEntries(formData));
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      const res = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          mobile,
+          eventType,
+          preferredDate,
+          guestCount,
+          budget,
+          cuisines,
+          notes,
+        }),
+      });
+      if (!res.ok) {
+        const errData = await res.json();
+        throw new Error(errData.error || 'Failed to submit enquiry.');
+      }
+      setSubmitted(true);
+    } catch (err: any) {
+      setSubmitError(err.message || 'Something went wrong. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
     return (
-      <div style={{ padding: 'var(--space-4xl) var(--space-xl)', textAlign: 'center', background: '#FAF7F2', borderRadius: '2px' }}>
-        <div style={{ fontSize: '48px', color: '#C9A84C', marginBottom: 'var(--space-md)' }}>✓</div>
-        <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', color: 'var(--color-text-dark)', marginBottom: 'var(--space-sm)' }}>
-          Your enquiry has been received.
+      <div className="submit-success-card">
+        <style dangerouslySetInnerHTML={{ __html: `
+          .submit-success-card {
+            padding: var(--space-4xl) var(--space-xl);
+            text-align: center;
+            background: #FFFDF9;
+            border: var(--border-double-gold);
+            animation: fadeIn 0.4s ease-out;
+          }
+          .success-icon {
+            font-size: 48px;
+            color: var(--color-primary);
+            margin-bottom: var(--space-md);
+            font-family: var(--font-display);
+          }
+          @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+        `}} />
+        <div className="success-icon">❖</div>
+        <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 2.5vw, 32px)', fontWeight: 600, color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>
+          Your elegant journey has begun.
         </h3>
-        <p style={{ color: 'rgba(26,26,26,0.62)', fontSize: '14px', fontFamily: 'var(--font-body)' }}>
-          Our team will be in touch within 4 business hours.<br />Monday – Saturday, 9 AM – 8 PM.
+        <p style={{ color: 'rgba(26,26,26,0.65)', fontSize: '14px', fontFamily: 'var(--font-body)', lineHeight: 1.6, maxWidth: '480px', margin: '0 auto' }}>
+          A legacy catering concierge will contact you within 4 business hours to curate your bespoke dining blueprint.
         </p>
       </div>
     );
   }
 
-  const tabs = [
-    { id: 'wedding', label: 'Wedding' },
-    { id: 'corporate', label: 'Corporate / Event' },
-    { id: 'tasting', label: 'Tasting Session' },
+  const steps = [
+    { num: 1, label: 'EVENT DETAILS' },
+    { num: 2, label: 'CUISINE CHOICE' },
+    { num: 3, label: 'CONTACT INFO' },
   ] as const;
 
-  const labelStyle: React.CSSProperties = {
-    display: 'block',
-    fontSize: '11px',
-    letterSpacing: '0.1em',
-    textTransform: 'uppercase',
-    color: 'rgba(26,26,26,0.55)',
-    marginBottom: '6px',
-    fontFamily: 'var(--font-body)',
-  };
-
-  const inputStyle: React.CSSProperties = {
-    width: '100%',
-    border: '1px solid rgba(201, 168, 76, 0.35)',
-    borderRadius: '0px',
-    padding: '12px 14px',
-    fontSize: '16px', // Min 16px to prevent iOS auto-zoom
-    fontFamily: 'var(--font-body)',
-    color: 'var(--color-text-dark)',
-    backgroundColor: '#FFFFFF',
-    outline: 'none',
-    minHeight: '48px', // Ensuring touch target minimum
-    transition: 'all 0.3s ease',
-  };
-
-  const buttonStyle: React.CSSProperties = {
-    width: '100%',
-    padding: '18px 40px',
-    fontSize: '11px',
-    letterSpacing: '0.16em',
-    fontWeight: 600,
-    textTransform: 'uppercase',
-    color: '#FFFFFF',
-    background: 'linear-gradient(135deg, #8B0000, #B11226)',
-    border: '1px solid rgba(255, 255, 255, 0.12)',
-    borderRadius: '0px',
-    cursor: 'pointer',
-    marginTop: 'var(--space-xl)',
-    fontFamily: 'var(--font-body)',
-    minHeight: '48px', // Ensuring touch target minimum
-    transition: 'all 0.3s ease',
-  };
-
   return (
-    <div style={{ background: '#FFFDF9', padding: 'var(--space-2xl)', borderRadius: '0px', border: 'var(--border-double-gold)' }}>
+    <div className="enquiry-container" style={{ background: '#FFFDF9', borderRadius: '0px', border: 'var(--border-double-gold)', width: '100%', maxWidth: '100%', boxSizing: 'border-box', overflow: 'hidden' }}>
       <style dangerouslySetInnerHTML={{ __html: `
-        .enquiry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); margin-bottom: var(--space-lg); }
-        .enquiry-full { grid-column: 1 / -1; }
-        .enquiry-input:focus { border-color: var(--color-gold) !important; box-shadow: 0 0 8px rgba(201, 168, 76, 0.25); }
+        .enquiry-container { 
+          padding: var(--space-2xl);
+          width: 100%;
+          max-width: 100%;
+          box-sizing: border-box;
+          position: relative;
+          overflow: hidden;
+        }
+        .form-tabs {
+          display: flex;
+          gap: var(--space-lg);
+          border-bottom: 1px solid rgba(201, 168, 76, 0.22);
+          margin-bottom: var(--space-2xl);
+          overflow-x: auto;
+          width: 100%;
+          max-width: 100%;
+        }
+        /* Hide scrollbar for tab navigation */
+        .form-tabs::-webkit-scrollbar { display: none; }
+        .form-tabs { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .form-tab-btn {
+          background: none;
+          border: none;
+          padding: 0 0 var(--space-sm) 0;
+          font-size: 12px;
+          font-weight: 500;
+          text-transform: uppercase;
+          letter-spacing: 0.15em;
+          cursor: pointer;
+          font-family: var(--font-body);
+          white-space: nowrap;
+          border-radius: 0px;
+          transition: all 0.3s ease;
+        }
         
-        @media (max-width: 480px) { 
-          .enquiry-grid { grid-template-columns: 1fr !important; } 
-          .form-tabs { font-size: 10px !important; gap: var(--space-sm) !important; }
+        .field-group {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          margin-bottom: var(--space-lg);
+        }
+
+        .field-label {
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+          color: var(--color-text-dark);
+          font-family: var(--font-body);
+        }
+
+        .field-input {
+          width: 100%;
+          border: 1px solid rgba(201, 168, 76, 0.35);
+          border-radius: 0px;
+          padding: 12px 14px;
+          font-size: 16px;
+          font-family: var(--font-body);
+          color: var(--color-text-dark);
+          backgroundColor: #FFFFFF;
+          outline: none;
+          min-height: 52px;
+          transition: all 0.3s ease;
+        }
+        .field-input:focus {
+          border-color: var(--color-primary) !important;
+          box-shadow: 0 0 8px rgba(177, 18, 38, 0.15);
+        }
+
+        .guest-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: var(--space-sm);
+        }
+
+        .guest-btn {
+          height: 48px;
+          border: 1px solid rgba(201, 168, 76, 0.35);
+          background: #FFFFFF;
+          color: var(--color-text-dark);
+          font-family: var(--font-body);
+          font-size: 13px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.3s ease;
+        }
+        .guest-btn.active {
+          border-color: var(--color-primary);
+          background: rgba(177, 18, 38, 0.05);
+          color: var(--color-primary);
+        }
+
+        .budget-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: var(--space-sm);
+        }
+
+        .budget-btn {
+          height: 48px;
+          border: 1px solid rgba(201, 168, 76, 0.35);
+          background: #FFFFFF;
+          color: var(--color-text-dark);
+          font-family: var(--font-body);
+          font-size: 12px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          white-space: nowrap;
+        }
+        .budget-btn.active {
+          border-color: var(--color-primary);
+          background: rgba(177, 18, 38, 0.05);
+          color: var(--color-primary);
+        }
+
+        .cuisine-option-card {
+          display: flex;
+          align-items: center;
+          padding: var(--space-md);
+          border: 1px solid rgba(201, 168, 76, 0.22);
+          background: #FFFFFF;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          position: relative;
+        }
+        .cuisine-option-card.active {
+          border-color: var(--color-primary);
+          background: rgba(177, 18, 38, 0.04);
+        }
+
+        .cuisine-img {
+          width: 56px;
+          height: 56px;
+          background-size: cover;
+          background-position: center;
+          margin-right: var(--space-md);
+          border: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        .cuisine-title {
+          font-family: var(--font-display);
+          font-size: 18px;
+          font-weight: 600;
+          color: var(--color-text-dark);
+          line-height: 1.3;
+        }
+        
+        .cuisine-desc {
+          font-family: var(--font-body);
+          font-size: 12px;
+          color: rgba(26,26,26,0.55);
+        }
+
+        .action-btn-primary {
+          width: 100%;
+          height: 56px;
+          background: var(--color-primary);
+          color: #FFFFFF;
+          border: none;
+          font-family: var(--font-body);
+          font-size: 13px;
+          font-weight: 600;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: var(--space-xs);
+          transition: all 0.3s ease;
+          margin-top: var(--space-lg);
+        }
+        .action-btn-primary:hover {
+          background: var(--color-secondary);
+        }
+
+        .action-btn-secondary {
+          height: 56px;
+          background: #FFFFFF;
+          border: 1px solid var(--color-primary);
+          color: var(--color-primary);
+          font-family: var(--font-body);
+          font-size: 13px;
+          font-weight: 600;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.3s ease;
+          margin-top: var(--space-lg);
+        }
+
+        .btn-flex-row {
+          display: flex;
+          gap: var(--space-md);
+        }
+
+        .step-transition-container {
+          animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+          from { opacity: 0; transform: translateY(12px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+          .enquiry-container { padding: var(--space-md) !important; }
+          .form-tabs { 
+            gap: 8px !important; 
+            margin-bottom: var(--space-xl) !important; 
+            justify-content: space-between;
+          }
+          .form-tab-btn { 
+            font-size: 10px !important; 
+            letter-spacing: 0.05em !important;
+          }
+          .cuisine-title { font-size: 16px !important; }
+          .cuisine-desc { font-size: 11px !important; }
+          .guest-grid { 
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 6px !important; 
+          }
+          .guest-btn { font-size: 11px !important; }
+          .budget-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 6px !important;
+          }
+          .budget-btn { font-size: 11px !important; }
         }
       `}} />
 
-      {/* Tabs Switcher Grid Axis */}
-      <div className="form-tabs" style={{ display: 'flex', gap: 'var(--space-lg)', borderBottom: '1px solid rgba(201, 168, 76, 0.22)', marginBottom: 'var(--space-2xl)', overflowX: 'auto' }}>
-        {tabs.map((tab) => {
-          const isActive = activeTab === tab.id;
+      {/* Tabs Indicator Switcher */}
+      <div className="form-tabs">
+        {steps.map((s) => {
+          const isActive = step === s.num;
           return (
             <button
-              key={tab.id}
+              key={s.num}
               type="button"
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => setStep(s.num)}
+              className="form-tab-btn"
               style={{
-                background: 'none',
-                border: 'none',
-                borderBottom: isActive ? '2px solid var(--color-gold)' : '2px solid transparent',
-                color: isActive ? 'var(--color-gold)' : 'rgba(26,26,26,0.45)',
-                padding: '0 0 var(--space-sm) 0',
-                fontSize: '13px',
+                borderBottom: isActive ? '2px solid var(--color-primary)' : '2px solid transparent',
+                color: isActive ? 'var(--color-primary)' : 'rgba(26,26,26,0.4)',
                 fontWeight: isActive ? 600 : 400,
-                textTransform: 'uppercase',
-                letterSpacing: '0.1em',
-                cursor: 'pointer',
-                fontFamily: 'var(--font-body)',
-                whiteSpace: 'nowrap',
-                borderRadius: '0px',
               }}
             >
-              {tab.label}
+              {s.label}
             </button>
           );
         })}
       </div>
 
-      <form onSubmit={handleSubmit}>
-        <input type="hidden" name="enquiry_type" value={activeTab} />
+      <form onSubmit={handleSubmit} className="step-transition-container">
+        {/* STEP 1: EVENT DETAILS */}
+        {step === 1 && (
+          <div>
+            <div className="field-group">
+              <label className="field-label">Event Type</label>
+              <select
+                name="event_type"
+                value={eventType}
+                onChange={(e) => setEventType(e.target.value as any)}
+                className="field-input"
+                style={{ appearance: 'none', backgroundImage: 'url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%231A1A1A\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpolyline points=\'6 9 12 15 18 9\'/%3E%3C/svg%3E")', backgroundRepeat: 'no-repeat', backgroundPosition: 'right 14px center', backgroundSize: '16px' }}
+              >
+                <option value="wedding">Grand Wedding Gala</option>
+                <option value="corporate">Corporate / Diplomatic Event</option>
+                <option value="tasting">Private Tasting Session</option>
+              </select>
+            </div>
 
-        {/* ── WEDDING TAB ENTRY FIELDS ── */}
-        {activeTab === 'wedding' && (
-          <div className="enquiry-grid">
-            <div>
-              <label htmlFor="w-name" style={labelStyle}>Full Name</label>
-              <input type="text" id="w-name" name="name" required style={inputStyle} className="enquiry-input" />
+            <div className="field-group">
+              <label className="field-label">Preferred Date</label>
+              <input
+                type="date"
+                name="date"
+                required
+                value={preferredDate}
+                onChange={(e) => setPreferredDate(e.target.value)}
+                className="field-input"
+              />
             </div>
-            <div>
-              <label htmlFor="w-mobile" style={labelStyle}>Mobile Number</label>
-              <input type="tel" id="w-mobile" name="mobile" required style={inputStyle} className="enquiry-input" />
+
+            <div className="field-group">
+              <label className="field-label">Approximate Guest Scale</label>
+              <div className="guest-grid">
+                {['Under 200', '200–500', '500–1000', '1000+'].map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => setGuestCount(option)}
+                    className={`guest-btn ${guestCount === option ? 'active' : ''}`}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="enquiry-full">
-              <label htmlFor="w-email" style={labelStyle}>Email Address</label>
-              <input type="email" id="w-email" name="email" required style={inputStyle} className="enquiry-input" />
+
+            <div className="field-group">
+              <label className="field-label">Estimated Budget</label>
+              <div className="budget-grid">
+                {['Under ₹3L', '₹3L–₹5L', '₹5L–₹10L', '₹10L–₹25L', '₹25L–₹50L', '₹50L+'].map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => setBudget(option)}
+                    className={`budget-btn ${budget === option ? 'active' : ''}`}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div>
-              <label htmlFor="w-date" style={labelStyle}>Event Date</label>
-              <input type="date" id="w-date" name="date" required style={inputStyle} className="enquiry-input" />
+
+            <button
+              type="button"
+              onClick={() => setStep(2)}
+              className="action-btn-primary"
+            >
+              Next Chapter →
+            </button>
+          </div>
+        )}
+
+        {/* STEP 2: CUISINE CHOICE */}
+        {step === 2 && (
+          <div>
+            <p style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontStyle: 'italic', textAlign: 'center', color: 'rgba(26,26,26,0.65)', marginBottom: 'var(--space-md)' }}>
+              Select your preferred culinary heritage
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)' }}>
+              {[
+                {
+                  title: 'Continental Classic',
+                  desc: 'French & Mediterranean influences',
+                  img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDNykvuc1-gP8dckyQOTfPx9L9tH7gchdydynDFLak3poZ7LnXtPJ62dCpHzQlxxugWUBedBJD_T9tOJ1MthF3d8GScxTgoDXaH_z0ZhLM_hN_d8wFMO63g_VKhs4k-_on5hpqoK3WvT8GMsYHyEdix7ct663_RCvKf0zl-vXpyOgmzM9VbygWXUX6SVSq7ZIT6B6B_cwU0AvObB1MLYXAew0eWep-U8QJ-u8Ryf4R96nMjJ4jB-s81s8J5aI78973rLQ6KwU-hUpA',
+                },
+                {
+                  title: 'Imperial Asian',
+                  desc: 'Royal Mughlai & Pan-Asian fusion',
+                  img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCMn_qaIe3oYVKR54TgmEVOiKxDzxfsV7oobbzzuEKfvyphVvAzSto-I4s0ijWQ1TGp54i_YEbWdkFfeknRMRI9fHQrojdWJY0bd-C8Y7bqLwrby4TcQcLSzlQVRMr5RwacFlW_3bAM-E4vEfS6qSNWnkzFy2Ln1lBFXJ9EPwLiO4ul99ZfdDF4FaKRemQtGDsuNKYDfu7Jlcd4Gm8IKBVEtFvN1jBkqYM63RiX4OHQM5ikkkiqsOaPXGa_Ip1RIcj6cFcUEQ2surE',
+                },
+                {
+                  title: 'Modern Patisserie',
+                  desc: 'Artisanal desserts & high tea curation',
+                  img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDLKA8roSVGc63YlEjtnguBL6rsiOJXoUgU-yM2jVLVtCNlP__KbQ2OwWj4MzW6axZyqZhR0EfWRnAmsn77oD13KHzIOkzuTF3hYMH32l7VuyhZU_sC5uTkbFA1XkMYdGMjEdzLN1O48BzGUXNPqYGSYtj2gElv9xAvZq5DBrLTf0hhlvOTIy9z6r7AjVSgseAsAMeisrl03VhphjBz4lYh2foDLMJEISBvR-CzgH0IKSWVP-0Dug8A_nsHKbSRA7j-agrHLUhAHQI',
+                },
+              ].map((c) => {
+                const isActive = cuisines.includes(c.title);
+                return (
+                  <div
+                    key={c.title}
+                    onClick={() => handleCuisineToggle(c.title)}
+                    className={`cuisine-option-card ${isActive ? 'active' : ''}`}
+                  >
+                    <div className="cuisine-img" style={{ backgroundImage: `url(${c.img})` }} />
+                    <div style={{ flexGrow: 1 }}>
+                      <h4 className="cuisine-title">{c.title}</h4>
+                      <p className="cuisine-desc">{c.desc}</p>
+                    </div>
+                    <span
+                      style={{
+                        color: 'var(--color-primary)',
+                        fontSize: '20px',
+                        opacity: isActive ? 1 : 0.15,
+                        transition: 'opacity 0.3s ease',
+                      }}
+                    >
+                      ❖
+                    </span>
+                  </div>
+                );
+              })}
             </div>
-            <div>
-              <label htmlFor="w-guests" style={labelStyle}>Approximate Guest Count</label>
-              <select id="w-guests" name="guests" style={inputStyle} className="enquiry-input">
-                <option value="Under 200">Under 200</option>
-                <option value="200–500">200–500</option>
-                <option value="500–1000">500–1000</option>
-                <option value="1000–2000">1000–2000</option>
-                <option value="2000+">2000+</option>
-              </select>
-            </div>
-            <div className="enquiry-full">
-              <label htmlFor="w-venue" style={labelStyle}>Event Venue</label>
-              <input type="text" id="w-venue" name="venue" placeholder="Venue name or area" style={inputStyle} className="enquiry-input" />
-            </div>
-            <div className="enquiry-full">
-              <label htmlFor="w-cuisine" style={labelStyle}>Cuisine Preferences</label>
-              <textarea id="w-cuisine" name="cuisine" rows={3} placeholder="E.g. North Indian, Bengali, Live Sushi Counter..." style={{...inputStyle, resize: 'vertical'}} className="enquiry-input" />
-            </div>
-            <div className="enquiry-full">
-              <label htmlFor="w-source" style={labelStyle}>How did you hear about us?</label>
-              <select id="w-source" name="source" style={inputStyle} className="enquiry-input">
-                <option value="Google">Google</option>
-                <option value="WeddingWire">WeddingWire</option>
-                <option value="WedMeGood">WedMeGood</option>
-                <option value="JustDial">JustDial</option>
-                <option value="Word of mouth">Word of mouth</option>
-                <option value="Other">Other</option>
-              </select>
+
+            <div className="btn-flex-row">
+              <button
+                type="button"
+                onClick={() => setStep(1)}
+                className="action-btn-secondary"
+                style={{ flex: 1 }}
+              >
+                Back
+              </button>
+              <button
+                type="button"
+                onClick={() => setStep(3)}
+                className="action-btn-primary"
+                style={{ flex: 2 }}
+              >
+                Almost There →
+              </button>
             </div>
           </div>
         )}
 
-        {/* ── FIXED: CORPORATE TAB ENTRY FIELDS ── */}
-        {activeTab === 'corporate' && (
-          <div className="enquiry-grid">
-            <div>
-              <label htmlFor="c-company" style={labelStyle}>Company / Institution Name</label>
-              <input type="text" id="c-company" name="company_name" required style={inputStyle} className="enquiry-input" />
+        {/* STEP 3: CONTACT INFO */}
+        {step === 3 && (
+          <div>
+            <div className="field-group">
+              <label className="field-label">Full Name</label>
+              <input
+                type="text"
+                name="name"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Lord / Lady Surname"
+                className="field-input"
+              />
             </div>
-            <div>
-              <label htmlFor="c-contact" style={labelStyle}>Contact Person Name</label>
-              <input type="text" id="c-contact" name="name" required style={inputStyle} className="enquiry-input" />
-            </div>
-            <div>
-              <label htmlFor="c-mobile" style={labelStyle}>Mobile Number</label>
-              <input type="tel" id="c-mobile" name="mobile" required style={inputStyle} className="enquiry-input" />
-            </div>
-            <div>
-              <label htmlFor="c-email" style={labelStyle}>Official Email Address</label>
-              <input type="email" id="c-email" name="email" required style={inputStyle} className="enquiry-input" />
-            </div>
-            <div>
-              <label htmlFor="c-date" style={labelStyle}>Event Date</label>
-              <input type="date" id="c-date" name="date" required style={inputStyle} className="enquiry-input" />
-            </div>
-            <div>
-              <label htmlFor="c-format" style={labelStyle}>Type of Event</label>
-              <select id="c-format" name="event_format" style={inputStyle} className="enquiry-input">
-                <option value="Corporate Lunch/Dinner">Corporate Lunch / Dinner</option>
-                <option value="Conference/Seminar">Conference / Seminar</option>
-                <option value="Diplomatic Reception">Diplomatic Reception</option>
-                <option value="Gala/Award Ceremony">Award Ceremony / Gala</option>
-                <option value="Cocktail Networking">Cocktail Networking Service</option>
-                <option value="Social Milestone">Private Social Celebration</option>
-              </select>
-            </div>
-            <div>
-              <label htmlFor="c-guests" style={labelStyle}>Estimated Attendance</label>
-              <select id="c-guests" name="guests" style={inputStyle} className="enquiry-input">
-                <option value="50–100">50 – 100 guests</option>
-                <option value="100–300">100 – 300 guests</option>
-                <option value="300–500">300 – 500 guests</option>
-                <option value="500–1000">500 – 1,000 guests</option>
-                <option value="1000+">1,000+ guests (Large Scale Banquet)</option>
-              </select>
-            </div>
-            <div>
-              <label htmlFor="c-venue" style={labelStyle}>Event Venue/Location</label>
-              <input type="text" id="c-venue" name="venue" placeholder="E.g. Embassy complex, corporate office, hotel" style={inputStyle} className="enquiry-input" />
-            </div>
-            <div className="enquiry-full">
-              <label htmlFor="c-spec" style={labelStyle}>Special Instructions / Protocol Constraints</label>
-              <textarea id="c-spec" name="special_notes" rows={3} placeholder="E.g. Expats menu requirements, specific dietary mandates, VIP security protocols..." style={{...inputStyle, resize: 'vertical'}} className="enquiry-input" />
-            </div>
-          </div>
-        )}
 
-        {/* ── FIXED: TASTING CONSULTATION ENTRY FIELDS ── */}
-        {activeTab === 'tasting' && (
-          <div className="enquiry-grid">
-            <div>
-              <label htmlFor="t-name" style={labelStyle}>Full Name</label>
-              <input type="text" id="t-name" name="name" required style={inputStyle} className="enquiry-input" />
+            <div className="field-group">
+              <label className="field-label">Mobile Number</label>
+              <input
+                type="tel"
+                name="mobile"
+                required
+                value={mobile}
+                onChange={(e) => setMobile(e.target.value)}
+                placeholder="+91 XXXXX XXXXX"
+                className="field-input"
+              />
             </div>
-            <div>
-              <label htmlFor="t-mobile" style={labelStyle}>Mobile Number</label>
-              <input type="tel" id="t-mobile" name="mobile" required style={inputStyle} className="enquiry-input" />
+
+            <div className="field-group">
+              <label className="field-label">Email Address</label>
+              <input
+                type="email"
+                name="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="prestige@example.com"
+                className="field-input"
+              />
             </div>
-            <div className="enquiry-full">
-              <label htmlFor="t-email" style={labelStyle}>Email Address</label>
-              <input type="email" id="t-email" name="email" required style={inputStyle} className="enquiry-input" />
+
+            <div className="field-group">
+              <label className="field-label">Special Instructions / Custom Requests</label>
+              <textarea
+                name="notes"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder="List any VIP security, protocols, or specific menu curation requirements..."
+                rows={3}
+                className="field-input"
+                style={{ resize: 'vertical' }}
+              />
             </div>
-            <div>
-              <label htmlFor="t-proposed-date" style={labelStyle}>Target Wedding/Event Date</label>
-              <input type="date" id="t-proposed-date" name="event_date" required style={inputStyle} className="enquiry-input" />
+
+            <div className="btn-flex-row">
+              <button
+                type="button"
+                onClick={() => setStep(2)}
+                className="action-btn-secondary"
+                style={{ flex: 1 }}
+                disabled={submitting}
+              >
+                Back
+              </button>
+              <button
+                type="submit"
+                className="action-btn-primary"
+                style={{ flex: 2, opacity: submitting ? 0.7 : 1, cursor: submitting ? 'not-allowed' : 'pointer' }}
+                disabled={submitting}
+              >
+                {submitting ? 'SENDING...' : 'SEND ENQUIRY'}
+              </button>
             </div>
-            <div>
-              <label htmlFor="t-guests" style={labelStyle}>Anticipated Event Guest Scale</label>
-              <input type="number" id="t-guests" name="expected_guests" placeholder="E.g. 500" style={inputStyle} className="enquiry-input" />
-            </div>
-            <div className="enquiry-full">
-              <label htmlFor="t-tasting-date" style={labelStyle}>Requested Tasting Date (Tue - Sat, 10 AM - 4 PM)</label>
-              <input type="date" id="t-tasting-date" name="requested_tasting_date" required style={inputStyle} className="enquiry-input" />
-            </div>
-            <div className="enquiry-full">
-              <label htmlFor="t-dishes" style={labelStyle}>Target Dishes or Cuisines to Sample</label>
-              <textarea id="t-dishes" name="target_sampling_profile" rows={3} placeholder="List 4-5 signature items you are most eager to evaluate for your menu blueprint..." style={{...inputStyle, resize: 'vertical'}} className="enquiry-input" />
-            </div>
+            {submitError && (
+              <p style={{ fontSize: '12px', color: 'var(--color-primary)', textAlign: 'center', marginTop: 'var(--space-md)', fontFamily: 'var(--font-body)' }}>
+                ⚠ {submitError}
+              </p>
+            )}
+            <p style={{ fontSize: '10px', textTransform: 'uppercase', color: 'rgba(26,26,26,0.4)', textAlign: 'center', marginTop: 'var(--space-md)', letterSpacing: '0.05em' }}>
+              By submitting, you agree to our heritage service standards.
+            </p>
           </div>
         )}
-        
-        <button type="submit" style={buttonStyle}>
-          Submit Enquiry →
-        </button>
       </form>
     </div>
   );
