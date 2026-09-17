@@ -35,18 +35,19 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
     setSubmitting(true);
     setSubmitError(null);
     try {
-      const res = await fetch('/api/enquiry', {
+      const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          enquiryType: 'Detailed Enquiry',
           name,
           email,
-          mobile,
+          phone: mobile,
           eventType,
           preferredDate,
           guestCount,
           budget,
-          cuisines,
+          cuisines: cuisines.join(', '),
           notes,
         }),
       });

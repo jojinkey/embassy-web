@@ -135,6 +135,8 @@ export default function NavBar() {
             href="/contact"
             className="nav-contact-cta type-eyebrow"
             style={{
+              position: 'relative',
+              overflow: 'hidden',
               display: 'inline-block',
               fontFamily: 'var(--font-body)',
               fontSize: '11px',
@@ -148,17 +150,23 @@ export default function NavBar() {
               border: '1px solid rgba(255,255,255,0.35)',
               borderRadius: '2px',
               transition: 'all 0.3s var(--ease-embassy)',
+              animation: 'cta-pulse 2.5s infinite',
             } as React.CSSProperties}
             onMouseEnter={(e) => {
               e.currentTarget.style.background = 'rgba(255,255,255,0.25)';
-              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.6)';
+              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.8)';
+              e.currentTarget.style.animation = 'none'; // Pause pulse on hover
+              e.currentTarget.style.transform = 'scale(1.02)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = 'rgba(255,255,255,0.15)';
               e.currentTarget.style.borderColor = 'rgba(255,255,255,0.35)';
+              e.currentTarget.style.animation = 'cta-pulse 2.5s infinite';
+              e.currentTarget.style.transform = 'scale(1)';
             }}
           >
-            Contact Us
+            <span style={{ position: 'relative', zIndex: 2 }}>Contact Us</span>
+            <span className="cta-shimmer" />
           </Link>
         </div>
 
@@ -230,6 +238,35 @@ export default function NavBar() {
               .nav-desktop-link {
                 display: none !important;
               }
+            }
+
+            @keyframes cta-pulse {
+              0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.2); }
+              70% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
+              100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+            }
+
+            .cta-shimmer {
+              position: absolute;
+              top: 0;
+              left: -100%;
+              width: 50%;
+              height: 100%;
+              background: linear-gradient(
+                to right,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.4) 50%,
+                rgba(255,255,255,0) 100%
+              );
+              transform: skewX(-25deg);
+              animation: shimmer 3s infinite;
+              z-index: 1;
+            }
+
+            @keyframes shimmer {
+              0% { left: -100%; }
+              20% { left: 200%; }
+              100% { left: 200%; }
             }
           `,
         }}

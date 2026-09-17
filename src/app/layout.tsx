@@ -9,6 +9,7 @@ import '@/styles/typography.css';
 import './globals.css';
 
 import CustomCursor from '@/components/ui/CustomCursor';
+import FloatingContactCTA from '@/components/ui/FloatingContactCTA';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -265,6 +266,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PWAInstallPrompt />
         {children}
         <CustomCursor />
+        <FloatingContactCTA />
 
         <Script
           src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
