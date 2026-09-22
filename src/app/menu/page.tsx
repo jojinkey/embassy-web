@@ -46,63 +46,63 @@ const CUISINE_CATEGORIES = [
     cuisines: [
       { name: 'North Indian', img: '/assets/cuisine-north-indian.png' },
       { name: 'Mughlai & Frontier Cuisine', img: '/assets/cuisine-mughlai.png' },
-      { name: 'Punjabi Classics', img: '/assets/cuisine-north-indian.png' },
-      { name: 'Awadhi Cuisine', img: '/assets/cuisine-mughlai.png' },
-      { name: 'Kashmiri Wazwan', img: '/assets/cuisine-north-indian.png' },
-      { name: 'Delhi Heritage Cuisine', img: '/assets/cuisine-mughlai.png' },
-      { name: 'South Indian', img: '/assets/cuisine-south-indian.png' },
-      { name: 'Coastal Indian Specialities', img: '/assets/cuisine-south-indian.png' },
-      { name: 'Gujarati & Rajasthani Fare', img: '/assets/cuisine-north-indian.png' },
-      { name: 'Bengali Cuisine', img: '/assets/cuisine-south-indian.png' },
-      { name: 'Goan Cuisine', img: '/assets/cuisine-south-indian.png' },
+      { name: 'Punjabi Classics', img: 'https://media.istockphoto.com/id/527912548/photo/sarson-ka-saag-with-makke-ki-roti.jpg?s=612x612&w=0&k=20&c=sH4tQ9_ndAIswUZkacxuPu62jiIjAqEoTYUvWVASTW4=' },
+      { name: 'Awadhi Cuisine', img: 'https://media.istockphoto.com/id/2229586444/photo/homecooked-dindigul-thalappakatti-mutton-biryani.jpg?s=612x612&w=0&k=20&c=3nDS9h6jGxrPoNie9GJpn0YazeqqMDC_EjHEVaV30r0=' },
+      { name: 'Kashmiri Wazwan', img: 'https://media.istockphoto.com/id/1396092287/photo/dish-meat-based.jpg?s=612x612&w=0&k=20&c=UXgPXN2Otf_dpvOES9NIgQ1r0fAe-j7APFEoCfn6UuQ=' },
+      { name: 'Delhi Heritage Cuisine', img: 'https://media.istockphoto.com/id/873539518/photo/deep-fried-bread-spicy-chickpeas-curry-and-salad.jpg?s=612x612&w=0&k=20&c=S3YF4G2hCVQCccnjC0Q_Q4RXmR2vQmzDOcvdVwOjgLU=' },
+      { name: 'South Indian', img: 'https://media.istockphoto.com/id/1292563627/photo/assorted-south-indian-breakfast-foods-on-wooden-background-ghee-dosa-uttappam-medhu-vada.jpg?s=612x612&w=0&k=20&c=HvuYT3RiWj5YsvP2_pJrSWIcZUXhnTKqjKhdN3j_SgY=' },
+      { name: 'Coastal Indian Specialities', img: 'https://media.istockphoto.com/id/1292562009/photo/assorted-indian-sea-foods-fish-curry-meal-nethili-fry-prawn-biryani-pomfret-tawa-fry-and.jpg?s=612x612&w=0&k=20&c=f_2H8U6C0TYTvzOh21h5BvpUHdS6pYYIekzJfGhJIHE=' },
+      { name: 'Gujarati & Rajasthani Fare', img: 'https://media.istockphoto.com/id/1168396740/photo/traditional-food-thali-from-gujarat-india.jpg?s=612x612&w=0&k=20&c=3on9JlHYTMDW76DrNLcUe9jkaxt_QvbloT1azAJCZiQ=' },
+      { name: 'Bengali Cuisine', img: 'https://media.istockphoto.com/id/1124398915/photo/chicken-tikka-masala-with-rice-and-naan-bread-and-spices.jpg?s=612x612&w=0&k=20&c=1ZQv9gZeHx-HEGZMoroJfCQbOKdezCt85ilamTG2T98=' },
+      { name: 'Goan Cuisine', img: 'https://media.istockphoto.com/id/913998760/photo/spicy-hot-homemade-mutton-curry-kerala-india.jpg?s=612x612&w=0&k=20&c=0Q3jf4LKAQ43pDlq2E46Jx7KrvrKgH57lCKpQvj5CAA=' },
     ],
   },
   {
     region: 'Continental & European',
     cuisines: [
-      { name: 'Continental European', img: '/assets/cuisine-mediterranean.png' },
-      { name: 'Italian', img: '/assets/cuisine-italian.png' },
-      { name: 'French-inspired Menus', img: '/assets/cuisine-italian.png' },
-      { name: 'Mediterranean', img: '/assets/cuisine-mediterranean.png' },
-      { name: 'Spanish Tapas & Small Plates', img: '/assets/cuisine-mediterranean.png' },
-      { name: 'Modern European', img: '/assets/cuisine-italian.png' },
+      { name: 'Continental European', img: 'https://media.istockphoto.com/id/1301956915/photo/traditional-danish-dishes.jpg?s=612x612&w=0&k=20&c=klSZySYH2B1CSAoQmEL9Zo5DA2KZPGZvy6jeFwxCrk4=' },
+      { name: 'Italian', img: 'https://media.istockphoto.com/id/1227415751/photo/full-table-of-italian-meals-on-plates-pizza-pasta-ravioli-carpaccio-caprese-salad-and-tomato.jpg?s=612x612&w=0&k=20&c=0qCRhYGQw0w6ahhVX-4ezayA9r81A81cwbPDbgRlC5s=' },
+      { name: 'French-inspired Menus', img: 'https://media.istockphoto.com/id/1723606638/photo/traditional-french-food-mussel-and-meat-dishes-ratatouille-snails-croissants-desserts-fresh.jpg?s=612x612&w=0&k=20&c=JZYUF4Iwd2aNOd7MboWclERn0BU3zoseBq9q2ecewBc=' },
+      { name: 'Mediterranean', img: 'https://media.istockphoto.com/id/1462724148/photo/food-products-representing-the-mediterranean-diet.jpg?s=612x612&w=0&k=20&c=XQJQWW5NGPKrnb85-CWtyV4J5hbejWy1aK2OA5-ab8M=' },
+      { name: 'Spanish Tapas & Small Plates', img: 'https://media.istockphoto.com/id/2180044348/photo/assorted-tapas-from-spain-food-typical-spanish-recipes-and-pintxos-on-a-rustic-wood.jpg?s=612x612&w=0&k=20&c=s1GikDFeyqPsmgEL8unxSNT1Prrzdsq-GL6Sv_olYXg=' },
+      { name: 'Modern European', img: 'https://media.istockphoto.com/id/538045178/photo/codfish.jpg?s=612x612&w=0&k=20&c=MZvpsN8jdBNcf-FM78qFfqShuCRWxiJhgrQXohcdL98=' },
     ],
   },
   {
     region: 'Pan-Asian',
     cuisines: [
-      { name: 'Chinese', img: '/assets/cuisine-japanese.png' },
-      { name: 'Japanese', img: '/assets/cuisine-japanese.png' },
-      { name: 'Thai', img: '/assets/cuisine-japanese.png' },
-      { name: 'Korean', img: '/assets/cuisine-japanese.png' },
-      { name: 'Vietnamese', img: '/assets/cuisine-japanese.png' },
-      { name: 'Singaporean & Malaysian', img: '/assets/cuisine-japanese.png' },
+      { name: 'Chinese', img: 'https://media.istockphoto.com/id/1560615831/photo/stir-fry-noodles-with-vegetables-and-chicken-meat-in-a-bowl.jpg?s=612x612&w=0&k=20&c=LYQdI6fSywg06Gm2dCKVaeA4J3MBXb-YLR2oFt8XTVM=' },
+      { name: 'Japanese', img: 'https://media.istockphoto.com/id/1053855452/photo/sushi-set-on-bamboo-plate.jpg?s=612x612&w=0&k=20&c=oOPJ7oR1weGlwvhA7_hL6BLf1wnWox5_e4rzLdRmLdY=' },
+      { name: 'Thai', img: 'https://media.istockphoto.com/id/596799642/photo/beef-pad-thai-shot-from-overhead-view.jpg?s=612x612&w=0&k=20&c=6QkbaexWjrF7MLjoil9TE98Zzed8cAQb-LscMb9z3Ss=' },
+      { name: 'Korean', img: 'https://media.istockphoto.com/id/183752521/photo/bi-bim-bap.jpg?s=612x612&w=0&k=20&c=kK9ZtpnqNhG38QUZ-dRDd6eBlf-jj4XAVXQb6LRPEmk=' },
+      { name: 'Vietnamese', img: 'https://media.istockphoto.com/id/1471456977/photo/fried-spring-rolls-cold-rice-vermicelli-with-sauce-served-in-bowl-isolated-on-table-top-view.jpg?s=612x612&w=0&k=20&c=480XlWZ3S_SXgkgcji-gzkRFOvW0HsHEa5p-_fIEp1o=' },
+      { name: 'Singaporean & Malaysian', img: 'https://media.istockphoto.com/id/526149515/photo/nasi-lemak-malaysian-cuisine.jpg?s=612x612&w=0&k=20&c=XiJE-q-zUMj8KLEmrDnEWHwVgaP-VPhYaOoWUgnR6UY=' },
     ],
   },
   {
     region: 'Middle Eastern',
     cuisines: [
-      { name: 'Lebanese', img: '/assets/cuisine-mediterranean.png' },
-      { name: 'Turkish & Middle Eastern', img: '/assets/cuisine-mediterranean.png' },
+      { name: 'Lebanese', img: 'https://media.istockphoto.com/id/955998652/photo/homemade-chickpea-hummus-bowl-with-pita-chips-and-paprika.jpg?s=612x612&w=0&k=20&c=H3m78rhd7113mc06CqBKLH4PVn7e8AUmTes2yCQEzlY=' },
+      { name: 'Turkish & Middle Eastern', img: 'https://media.istockphoto.com/id/970416464/photo/kebab.jpg?s=612x612&w=0&k=20&c=RHZHEGPELwqADkUPCSFmC4Z3bZNJWw2uxC-cxKsfXy0=' },
     ],
   },
   {
     region: 'Americas',
     cuisines: [
-      { name: 'Mexican', img: '/assets/cuisine-north-indian.png' },
-      { name: 'Tex-Mex', img: '/assets/cuisine-north-indian.png' },
-      { name: 'American Grill & Barbecue', img: '/assets/cuisine-mughlai.png' },
+      { name: 'Mexican', img: 'https://media.istockphoto.com/id/638951176/photo/mexican-street-tacos-flat-lay-composition.jpg?s=612x612&w=0&k=20&c=a6_AxL4_gva5qeep71NTbV9M4BGGYwitpW0ByQRtC_U=' },
+      { name: 'Tex-Mex', img: 'https://media.istockphoto.com/id/2165322334/photo/fajita-with-peppers-and-onions-served-on-a-hot-iron-skillet.jpg?s=612x612&w=0&k=20&c=hCb94UdFq2T_aZL2-1O2oQtXZYBmZBxtMLccQV0aRho=' },
+      { name: 'American Grill & Barbecue', img: 'https://media.istockphoto.com/id/2197723646/photo/tasty-beef-burger-with-bacon-lettuce-cheese-and-tomato-onion-rings-garlic-sauce-and-a-glass.jpg?s=612x612&w=0&k=20&c=-7E_KD5cIi-2qRqCT-ajjlHuzQWjr1MFGojDf3IcfI0=' },
     ],
   },
   {
     region: 'Specialty & Dietary',
     cuisines: [
-      { name: 'Global Fusion Cuisine', img: '/assets/cuisine-mediterranean.png' },
-      { name: 'Artisanal Bakery & Desserts', img: '/assets/cuisine-italian.png' },
-      { name: 'Canapés & Hors d\'oeuvres', img: '/assets/cuisine-mediterranean.png' },
-      { name: 'Wellness-focused & Custom Dietary Menus', img: '/assets/cuisine-south-indian.png' },
-      { name: 'Jain, Satvik & Fasting Menus', img: '/assets/cuisine-north-indian.png' },
-      { name: 'Vegan & Plant-based Menus', img: '/assets/cuisine-south-indian.png' },
+      { name: 'Global Fusion Cuisine', img: 'https://media.istockphoto.com/id/1582970631/photo/quinoa-salad-with-fried-harissa-tofu-for-vegan-diet.jpg?s=612x612&w=0&k=20&c=_W-3ro9KoRNJsBZ7-dfpXCPnJDBr_ilFB5gVLsfqe2E=' },
+      { name: 'Artisanal Bakery & Desserts', img: 'https://media.istockphoto.com/id/645542956/photo/french-pastry.jpg?s=612x612&w=0&k=20&c=JE4QgqBdtvMqdMvUPRqvnw-hIfftwtSV8qSoPygF0Qk=' },
+      { name: 'Canapés & Hors d\'oeuvres', img: 'https://media.istockphoto.com/id/1745691137/photo/hors-doeuvres-on-a-glass-table-salsa-salmon-tomatoes-mozzarella-and-a-variety-of-cheese.jpg?s=612x612&w=0&k=20&c=4mhgEyEZeOrevxzghkZCnrzRBm_8oeOY_AsKgkCmn5Q=' },
+      { name: 'Wellness-focused & Custom Dietary Menus', img: 'https://media.istockphoto.com/id/955656512/photo/various-different-tasty-dishes-plates-on-dark-background-fish-steak-salad.jpg?s=612x612&w=0&k=20&c=VtL6vQUrxDw07t5fDO0AujBqDN84uDBSkSd0A4k1K1M=' },
+      { name: 'Jain, Satvik & Fasting Menus', img: 'https://media.istockphoto.com/id/1716168684/photo/navratri-upwas-thali-fasting-recipes-or-indian-food-platter.jpg?s=612x612&w=0&k=20&c=uAE1sKb_UB5zD8pgHMBysUTkJgY0lTiEwfKiMnz-cJM=' },
+      { name: 'Vegan & Plant-based Menus', img: 'https://media.istockphoto.com/id/2201068820/photo/female-preparing-aesthetically-pleasing-salad-bowls-adding-dressing-on-top-to-tie-flavors.jpg?s=612x612&w=0&k=20&c=2eoKHqzVNoP0BYnAFvYunOdsRX1zc7xQv5I6HRYgQRw=' },
     ],
   },
 ];
@@ -184,16 +184,16 @@ const getCounterIcon = (name: string) => {
 };
 
 const LIVE_COUNTERS = [
-  { name: 'Sushi Counter' },
-  { name: 'Dim Sum Station' },
-  { name: 'Teppanyaki Grill' },
-  { name: 'Live Pasta Station' },
-  { name: 'Modern Chaat Counter' },
-  { name: 'Tandoor Grills' },
-  { name: 'Dal Meat Counters' },
-  { name: 'Raan Station' },
-  { name: 'Regional Indian Kitchens' },
-  { name: 'Bespoke Speciality Counters' },
+  { name: 'Sushi Counter',            bg: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=600' },
+  { name: 'Dim Sum Station',          bg: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?q=80&w=600' },
+  { name: 'Teppanyaki Grill',         bg: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=600' },
+  { name: 'Live Pasta Station',       bg: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=600' },
+  { name: 'Modern Chaat Counter',     bg: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=600' },
+  { name: 'Tandoor Grills',           bg: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600' },
+  { name: 'Dal Meat Counters',        bg: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=600' },
+  { name: 'Raan Station',             bg: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?q=80&w=600' },
+  { name: 'Regional Indian Kitchens', bg: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?q=80&w=600' },
+  { name: 'Bespoke Speciality Counters', bg: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=600' },
 ];
 
 export default function MenuPage() {
@@ -293,7 +293,6 @@ export default function MenuPage() {
               {LIVE_COUNTERS.map((counter) => (
                 <div key={counter.name} className="live-card" style={{
                   padding: 'var(--space-xl)',
-                  background: 'rgba(26, 8, 9, 0.45)',
                   border: '1px solid rgba(201, 168, 76, 0.35)',
                   borderRadius: '0px',
                   textAlign: 'center',
@@ -302,17 +301,28 @@ export default function MenuPage() {
                   flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  minHeight: '120px'
+                  minHeight: '160px',
+                  overflow: 'hidden',
                 }}>
+                  {/* Background Image */}
+                  <img
+                    src={counter.bg}
+                    alt=""
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute', inset: 0, width: '100%', height: '100%',
+                      objectFit: 'cover', display: 'block',
+                      filter: 'brightness(0.28) saturate(0.8)',
+                      transition: 'filter 0.4s ease',
+                    }}
+                    className="live-card-bg"
+                  />
+                  {/* Dark overlay tint */}
+                  <div style={{ position: 'absolute', inset: 0, background: 'rgba(139,0,0,0.35)', pointerEvents: 'none' }} />
                   {/* Decorative Frame */}
-                  <div style={{
-                    position: 'absolute',
-                    inset: '4px',
-                    border: '1px solid rgba(201, 168, 76, 0.15)',
-                    pointerEvents: 'none'
-                  }} />
+                  <div style={{ position: 'absolute', inset: '4px', border: '1px solid rgba(201,168,76,0.2)', pointerEvents: 'none', zIndex: 1 }} />
                   
-                  <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                  <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                     <div style={{ marginBottom: 'var(--space-md)', display: 'flex', justifyContent: 'center' }}>
                       {getCounterIcon(counter.name)}
                     </div>
@@ -370,13 +380,13 @@ export default function MenuPage() {
                       gap: '0',
                       overflow: 'hidden',
                       position: 'relative',
-                      minHeight: '80px',
+                      minHeight: '100px',
                     }}>
                       {/* Photo Thumbnail */}
                       <div style={{
-                        width: '80px',
-                        minWidth: '80px',
-                        height: '80px',
+                        width: '100px',
+                        minWidth: '100px',
+                        height: '100px',
                         position: 'relative',
                         overflow: 'hidden',
                         flexShrink: 0,
@@ -405,7 +415,7 @@ export default function MenuPage() {
                       <div style={{ padding: '0 var(--space-lg)', flex: 1 }}>
                         <h4 style={{
                           fontFamily: 'var(--font-body)',
-                          fontSize: '12px',
+                          fontSize: '14px',
                           fontWeight: 600,
                           color: '#FFFFFF',
                           lineHeight: 1.4,
@@ -484,7 +494,8 @@ export default function MenuPage() {
         .cuisine-card:hover .cuisine-accent { background: rgba(201,168,76,0.85) !important; }
         .cuisine-card:hover img { filter: brightness(0.9) saturate(1.25) !important; }
         .live-card { transition: all 0.38s var(--ease-embassy) !important; }
-        .live-card:hover { background: rgba(139,0,0,0.25) !important; border-color: var(--color-gold) !important; transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35) !important; }
+        .live-card:hover { border-color: var(--color-gold) !important; transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important; }
+        .live-card:hover .live-card-bg { filter: brightness(0.42) saturate(1.1) !important; }
         
         @media (max-width: 1100px) {
           .live-grid { grid-template-columns: repeat(3, 1fr) !important; }

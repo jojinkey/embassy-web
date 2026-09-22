@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import NavBar from '@/components/primitives/NavBar';
 import Hero from '@/components/Homepage/Hero'; // Corrected import to match our optimized Moment 01 file
+import TrustedByMarquee from '@/components/Homepage/TrustedByMarquee';
 import Moment02Whisper from '@/components/Homepage/Moment02Whisper';
 import Moment03Mastery from '@/components/Homepage/Moment03Mastery';
 import Moment04Scale from '@/components/Homepage/Moment04scale';
@@ -62,6 +63,9 @@ export default function HomePage() {
 
         {/* 04 — THE SCALE */}
         <Moment04Scale />
+
+        {/* TRUSTED BY MARQUEE */}
+        <TrustedByMarquee />
 
         {/* 05 — THE EVIDENCE */}
         <Moment05Evidence />
