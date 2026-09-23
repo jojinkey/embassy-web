@@ -9,6 +9,7 @@ import '@/styles/typography.css';
 import './globals.css';
 
 import CustomCursor from '@/components/ui/CustomCursor';
+import SmoothScroll from '@/components/providers/SmoothScroll';
 import FloatingContactCTA from '@/components/ui/FloatingContactCTA';
 import EventIntentPrompt from '@/components/ui/EventIntentPrompt';
 
@@ -184,7 +185,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               itemOffered: {
                 '@type': 'Service',
                 name: 'Wedding Catering Delhi NCR',
-                description: 'Luxury wedding catering for 100–5,000 guests. Custom multi-cuisine menus, live counter stations, full-service banqueting. Starting from ₹2,600 per plate.',
+                description: 'Luxury wedding catering for 100–5,000 guests. Custom multi-cuisine menus, live counter stations, full-service banqueting. Prices start from ₹2,000 per person.',
               },
             },
             {
@@ -266,6 +267,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PWARegistrar />
         <PWAInstallPrompt />
         {children}
+        <SmoothScroll />
         <CustomCursor />
         <FloatingContactCTA />
         <EventIntentPrompt />
@@ -280,10 +282,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <Script
           src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"
-          strategy="afterInteractive"
-        />
-        <Script
-          src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"
           strategy="afterInteractive"
         />
         <Script

@@ -12,7 +12,8 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
   const [eventType, setEventType] = useState(defaultTab);
   const [preferredDate, setPreferredDate] = useState('');
   const [guestCount, setGuestCount] = useState('200–500');
-  const [budget, setBudget] = useState('₹5L–₹10L');
+  const [budget, setBudget] = useState('₹2,500–₹3,000');
+  const [budgetTouched, setBudgetTouched] = useState(false);
   const [cuisines, setCuisines] = useState<string[]>(['Imperial Asian']);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -46,7 +47,7 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
           eventType,
           preferredDate,
           guestCount,
-          budget,
+          budget: `${budget} per person`,
           cuisines: cuisines.join(', '),
           notes,
         }),
@@ -401,7 +402,10 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
                   <button
                     key={option}
                     type="button"
-                    onClick={() => setGuestCount(option)}
+                    onClick={() => {
+                      setGuestCount(option);
+                      if (!budgetTouched) setBudget(option === '500–1000' || option === '1000+' ? '₹2,000–₹2,500' : '₹2,500–₹3,000');
+                    }}
                     className={`guest-btn ${guestCount === option ? 'active' : ''}`}
                   >
                     {option}
@@ -411,13 +415,19 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
             </div>
 
             <div className="field-group">
-              <label className="field-label">Estimated Budget</label>
+              <label className="field-label">Estimated Budget (Per Person)</label>
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'rgba(26,26,26,0.5)', margin: '-2px 0 10px', lineHeight: 1.5 }}>
+                Our prices start from ₹2,000 per person and above.
+              </p>
               <div className="budget-grid">
-                {['Under ₹3L', '₹3L–₹5L', '₹5L–₹10L', '₹10L–₹25L', '₹25L–₹50L', '₹50L+'].map((option) => (
+                {['₹2,000–₹2,500', '₹2,500–₹3,000'].map((option) => (
                   <button
                     key={option}
                     type="button"
-                    onClick={() => setBudget(option)}
+                    onClick={() => {
+                      setBudget(option);
+                      setBudgetTouched(true);
+                    }}
                     className={`budget-btn ${budget === option ? 'active' : ''}`}
                   >
                     {option}

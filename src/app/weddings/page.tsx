@@ -16,7 +16,7 @@ import MenuPeek from '@/components/shared/MenuPeek';
 export const metadata: Metadata = {
   title: 'Wedding Catering Delhi NCR | Premium Banquet & Live Counter Since 1948',
   description:
-    "Award-winning luxury wedding catering in Delhi NCR since 1948. 10M+ guests served. Custom multi-cuisine menus, live counters, piping hot food. 100–5,000 guests. Starting ₹2,600/plate.",
+    "Award-winning luxury wedding catering in Delhi NCR since 1948. 10M+ guests served. Custom multi-cuisine menus, live counters, piping hot food. 100–5,000 guests. Prices start from ₹2,000 per person.",
   openGraph: {
     title: 'Wedding Catering Delhi NCR | The Embassy Catering Since 1948',
     description: "Delhi's most storied wedding caterer since 1948. 10M+ guests. Custom menus, live counters, one named contact for every event.",
@@ -41,8 +41,7 @@ const weddingSchema = {
       offers: {
         '@type': 'Offer',
         priceSpecification: [
-          { '@type': 'PriceSpecification', price: '2600', priceCurrency: 'INR', name: 'Vegetarian per plate (starting)' },
-          { '@type': 'PriceSpecification', price: '2800', priceCurrency: 'INR', name: 'Non-Vegetarian per plate (starting)' },
+          { '@type': 'PriceSpecification', price: '2000', priceCurrency: 'INR', name: 'Per person (starting)' },
         ],
       },
     },
@@ -165,10 +164,10 @@ export default function WeddingsPage() {
         <section style={{ background: 'linear-gradient(135deg, #B11226, #8B0000)', padding: 'var(--space-4xl) var(--space-xl)' }}>
           <div className="pricing-band-grid" style={{ maxWidth: '900px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-2xl)', alignItems: 'center' }}>
             <div style={{ display: 'flex', gap: 'var(--space-xl)', flexWrap: 'wrap' }}>
-              {[{ label: 'Vegetarian', price: '₹2,600', sub: 'per plate, starting' }, { label: 'Non-Vegetarian', price: '₹2,800', sub: 'per plate, starting' }].map((p) => (
+              {[{ label: '500+ guests', price: '₹2,000–2,500', sub: 'per person' }, { label: 'Under 500 guests', price: '₹2,500–3,000', sub: 'per person' }].map((p) => (
                 <div key={p.label} style={{ flex: 1, minWidth: '160px', padding: 'var(--space-xl)', background: 'rgba(255,255,255,0.1)', borderRadius: '4px', border: '1px solid rgba(255,255,255,0.2)' }}>
                   <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.14em', color: 'rgba(255,255,255,0.6)', marginBottom: 'var(--space-sm)', textTransform: 'uppercase' }}>{p.label}</p>
-                  <p style={{ fontFamily: 'var(--font-display)', fontSize: '36px', fontWeight: 600, color: '#C9A84C', lineHeight: 1 }}>{p.price}</p>
+                  <p style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 600, color: '#C9A84C', lineHeight: 1, whiteSpace: 'nowrap' }}>{p.price}</p>
                   <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: 'rgba(255,255,255,0.5)', marginTop: '4px' }}>{p.sub}</p>
                 </div>
               ))}
@@ -178,7 +177,7 @@ export default function WeddingsPage() {
                 Packages tailored to your event.
               </h3>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(255,255,255,0.65)', lineHeight: 1.75, marginBottom: 'var(--space-xl)' }}>
-                Final pricing depends on guest count, chosen cuisines, live counter stations, and service requirements. We provide a precise quote within 48 hours.
+                Our prices start from ₹2,000 per person and above. Final pricing depends on guest count, chosen cuisines, live counter stations, and service requirements. We provide a precise quote within 48 hours.
               </p>
               <ButtonSecondary href="#enquiry-form" theme="dark">
                 Request Your Quote

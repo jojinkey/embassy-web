@@ -5,7 +5,7 @@ import Moment07Departure from '@/components/Homepage/Moment07departure';
 import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import ButtonPrimary from '@/components/primitives/ButtonPrimary';
-import ClientLogo from '@/components/shared/ClientLogo';
+import TrustedByMarquee from '@/components/Homepage/TrustedByMarquee';
 
 export const metadata: Metadata = {
   title: 'About Us | The Embassy Catering — Since 1948 — 75+ Years of Heritage',
@@ -37,12 +37,6 @@ const legacySchema = {
     },
   ],
 };
-
-const CLIENT_LOGOS = [
-  'Nestlé', 'World Bank', 'LG', 'Porsche', 'Embassy of Spain', 'DLF',
-  'Philips', 'Liberty', 'Micromax', 'Jindal Steel', 'Fortis', 'Ranbaxy',
-  'Singapore Tourism Board', 'Oleev', 'FICCI', 'RedTape',
-];
 
 const RESTAURANTS = [
   {
@@ -212,40 +206,7 @@ export default function LegacyPage() {
           </div>
         </section>
 
-        {/* ── TRUSTED BY / CLIENT LOGOS ── */}
-        <section style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
-          <div style={{ maxWidth: '1100px', margin: '0 auto', textAlign: 'center' }}>
-            <ScriptEyebrow text="Trusted By" color="var(--color-primary)" />
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 600, color: 'var(--color-text-dark)', marginBottom: 'var(--space-lg)' }}>
-              Brands That Trust Us.
-            </h2>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(26,26,26,0.55)', lineHeight: 1.75, maxWidth: '520px', margin: '0 auto var(--space-4xl)' }}>
-              From global corporations and government institutions to foreign embassies and leading brands.
-            </p>
-            
-            <div className="logos-grid" style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(6, 1fr)',
-              gap: 'var(--space-md)',
-            }}>
-              {CLIENT_LOGOS.map((logo) => (
-                <div key={logo} style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: 'var(--space-xl) var(--space-md)',
-                  background: '#FAF7F2',
-                  border: '1px solid rgba(26,26,26,0.06)',
-                  borderRadius: '4px',
-                  minHeight: '88px',
-                  transition: 'border-color 0.3s ease, transform 0.3s ease',
-                }}>
-                  <ClientLogo name={logo} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <TrustedByMarquee />
 
         {/* ── CTA ── */}
         <section style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)', textAlign: 'center' }}>

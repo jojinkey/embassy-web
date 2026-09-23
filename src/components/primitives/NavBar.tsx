@@ -11,12 +11,13 @@ const NAV_LINKS = [
   { label: 'Weddings', href: '/weddings' },
   { label: 'Events', href: '/events' },
   { label: 'Menu', href: '/menu' },
-  { label: 'Blog', href: '/journal' },
+  { label: 'Corporate', href: '/events/corporate' },
 ];
 
 // Expanded links specifically for the mobile overlay
 const OVERLAY_LINKS = [
   ...NAV_LINKS,
+  { label: 'Blog', href: '/journal' },
   { label: 'Contact', href: '/contact' },
 ];
 

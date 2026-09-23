@@ -7,7 +7,7 @@ import TestimonialGrid from '@/components/shared/Testimonials';
 import FAQAccordion, { CORE_FAQS } from '@/components/shared/FAQAccordion';
 import GoogleReviews from '@/components/shared/GoogleReviews';
 import WhatsappButton from '@/components/ui/WhatsappButton';
-import ClientLogo from '@/components/shared/ClientLogo';
+import TrustedByMarquee from '@/components/Homepage/TrustedByMarquee';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import ButtonPrimary from '@/components/primitives/ButtonPrimary';
 
@@ -62,12 +62,6 @@ const CLIENT_TYPES = [
   { title: 'Government Departments' },
   { title: 'International Operations' },
   { title: 'Hospitality Groups' },
-];
-
-const COMPANY_LOGOS = [
-  'Nestlé', 'World Bank', 'FICCI', 'Liberty', 'RedTape', 'LG',
-  'Fortis', 'Embassy of Spain', 'DLF', 'Philips', 'Micromax',
-  'Jindal Steel', 'Ranbaxy', 'Singapore Tourism Board', 'Porsche', 'Oleev',
 ];
 
 const PROCESS_STEPS = [
@@ -164,25 +158,7 @@ export default function CorporateEventsPage() {
           </div>
         </section>
 
-        {/* ── COMPANY LOGOS ── */}
-        <section className="responsive-section" style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
-          <div style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'center' }}>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.22em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: 'var(--space-md)' }}>Events Delivered For</p>
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 600, color: 'var(--color-text-dark)', marginBottom: 'var(--space-lg)' }}>
-              Brands That Trust Us.
-            </h2>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(26,26,26,0.55)', lineHeight: 1.75, maxWidth: '520px', margin: '0 auto var(--space-4xl)' }}>
-              From global corporations and government bodies to international embassies — our corporate catering has been chosen by the most discerning organisations.
-            </p>
-            <div className="company-logos-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(8, 1fr)', gap: 'var(--space-sm)' }}>
-              {COMPANY_LOGOS.map((logo) => (
-                <div key={logo} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 'var(--space-lg) var(--space-sm)', background: '#FAF7F2', border: '1px solid rgba(201,168,76,0.18)', borderRadius: '0px', minHeight: '76px', transition: 'border-color 0.3s ease, transform 0.3s ease' }}>
-                  <ClientLogo name={logo} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <TrustedByMarquee />
 
         {/* ── PROCESS ── */}
         <section className="responsive-section" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>

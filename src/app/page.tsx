@@ -7,11 +7,10 @@ import Moment02Whisper from '@/components/Homepage/Moment02Whisper';
 import Moment03Mastery from '@/components/Homepage/Moment03Mastery';
 import Moment04Scale from '@/components/Homepage/Moment04scale';
 import MenuFlipSection from '@/components/shared/MenuFlipSection';
+import MenuPeek from '@/components/shared/MenuPeek';
 import Moment05Evidence from '@/components/Homepage/Moment05evidence';
 import Moment06Invitation from '@/components/Homepage/Moment06invitation';
 import Moment07Departure from '@/components/Homepage/Moment07departure';
-import LenisInit from '@/components/providers/LenisInit';
-import CustomCursor from '@/components/ui/CustomCursor';
 import CursorSpotlight from '@/components/ui/CursorSpotlight';
 import WhatsappButton from '@/components/ui/WhatsappButton';
 
@@ -42,10 +41,8 @@ export default function HomePage() {
   return (
     <>
       {/* Scroll orchestration */}
-      <LenisInit />
 
       {/* Signature Interaction Layer */}
-      <CustomCursor />
       <CursorSpotlight />
 
       {/* Global Navigation */}
@@ -63,7 +60,7 @@ export default function HomePage() {
         <Moment03Mastery />
 
         {/* MENU FLIP PREVIEW — From Our Kitchens */}
-        <MenuFlipSection variant="homepage" />
+        <MenuFlipSection variant="homepage" extra={<MenuPeek />} />
 
         {/* 04 — THE SCALE */}
         <Moment04Scale />
