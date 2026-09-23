@@ -10,22 +10,27 @@ export default function EventIntentPrompt() {
   useScrollLock(isOpen);
 
   useEffect(() => {
-    // TEMPORARILY DISABLED: Check if the user has already seen/dismissed the prompt
-    // const hasSeenPrompt = sessionStorage.getItem('eventPromptDismissed');
-    
-    // if (!hasSeenPrompt) {
-      // Set a 5-second timer
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-      }, 5000);
-      
-      return () => clearTimeout(timer);
-    // }
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem('eventPromptDismissed') === 'true';
+    } catch {}
+    if (seen) return;
+
+    const timer = setTimeout(() => {
+      try {
+        sessionStorage.setItem('eventPromptDismissed', 'true');
+      } catch {}
+      setIsOpen(true);
+    }, 5000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   const handleDismiss = () => {
     setIsOpen(false);
-    sessionStorage.setItem('eventPromptDismissed', 'true');
+    try {
+      sessionStorage.setItem('eventPromptDismissed', 'true');
+    } catch {}
   };
 
   const handleNavigate = (href: string) => {

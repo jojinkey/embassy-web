@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
         {
           author_name: "Aishwarya Rai Malhotra",
           rating: 5,
-          text: "We chose Embassy for our daughter's wedding at a farmhouse in New Delhi, hosting over 1,500 guests. The food was absolutely exquisite, served piping hot at 3 AM. Pranay took individual responsibility for the menu arrangements.",
+          text: "We chose Embassy for our daughter's wedding at a farmhouse in New Delhi, hosting over 1,500 guests. The food was absolutely exquisite, served piping hot at 3 AM. The team took individual responsibility for the menu arrangements.",
           relative_time_description: "A week ago",
           profile_photo_url: ""
         },
@@ -35,7 +35,7 @@ export async function GET(request: NextRequest) {
         {
           author_name: "Devika Kapoor",
           rating: 5,
-          text: "Preserving heritage flavors since 1948. From the Dal Makhani to the live hot Jalebi counters, everything was handled with luxury precision. Sandeep was our personal point person and guided us meticulously.",
+          text: "Preserving heritage flavors since 1948. From the Dal Makhani to the live hot Jalebi counters, everything was handled with luxury precision. Our personal point person guided us meticulously.",
           relative_time_description: "1 month ago",
           profile_photo_url: ""
         }

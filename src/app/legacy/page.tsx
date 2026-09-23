@@ -5,11 +5,12 @@ import Moment07Departure from '@/components/Homepage/Moment07departure';
 import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import ButtonPrimary from '@/components/primitives/ButtonPrimary';
+import ClientLogo from '@/components/shared/ClientLogo';
 
 export const metadata: Metadata = {
   title: 'About Us | The Embassy Catering — Since 1948 — 75+ Years of Heritage',
   description:
-    "The Embassy Catering — Delhi's original luxury caterer since 1948. Founded by Mr. Pranay Bahl, 25,000+ weddings, 50+ cuisines, 6,000+ dishes. A proud part of Tasteshop Private Limited.",
+    "The Embassy Catering — Delhi's original luxury caterer since 1948. 25,000+ weddings, 50+ cuisines, 6,000+ dishes. A proud part of Tasteshop Private Limited.",
   alternates: {
     canonical: 'https://embassy-catering.netlify.app/legacy',
   },
@@ -38,9 +39,49 @@ const legacySchema = {
 };
 
 const CLIENT_LOGOS = [
-  'Embassy of Spain', 'DLF', 'Philips', 'Liberty', 'Micromax',
-  'Jindal Steel', 'LG', 'Fortis', 'Ranbaxy', 'Singapore Tourism Board',
-  'Porsche', 'Oleev',
+  'Nestlé', 'World Bank', 'LG', 'Porsche', 'Embassy of Spain', 'DLF',
+  'Philips', 'Liberty', 'Micromax', 'Jindal Steel', 'Fortis', 'Ranbaxy',
+  'Singapore Tourism Board', 'Oleev', 'FICCI', 'RedTape',
+];
+
+const RESTAURANTS = [
+  {
+    name: 'Kampai',
+    logo: '/restaurants/kampai-logo.png',
+    image: '/restaurants/kampai.jpg',
+    location: 'Delhi',
+    desc: "Kampai, Delhi's acclaimed modern Japanese restaurant, offers a contemporary take on traditional Japanese cuisine.",
+    wide: true,
+  },
+  {
+    name: 'BASQUE',
+    logo: '/restaurants/basque-logo.png',
+    image: '/restaurants/basque.jpg',
+    location: 'Dehradun',
+    desc: "Set in Dehradun's scenic valley, BASQUE blends Italian, Asian and Indian cuisine with dining, events and entertainment.",
+    wide: true,
+  },
+  {
+    name: 'The Embassy',
+    logo: '/restaurants/embassy-logo.png',
+    image: '/restaurants/embassy-connaught-place.jpg',
+    location: 'Connaught Place',
+    desc: 'A Delhi dining institution since 1948, The Embassy is renowned for authentic North Indian cuisine and timeless hospitality.',
+  },
+  {
+    name: 'The Embassy',
+    logo: '/restaurants/embassy-logo.png',
+    image: '/restaurants/embassy-elan-epic-gurgaon.jpg',
+    location: 'Elan Epic | Gurgaon',
+    desc: 'A legendary Delhi institution since 1948, The Embassy serves classic Indian and continental cuisine with timeless appeal.',
+  },
+  {
+    name: 'The Embassy',
+    logo: '/restaurants/embassy-logo.png',
+    image: '/restaurants/embassy-dlf-promenade.jpg',
+    location: 'DLF Promenade | Vasant Kunj',
+    desc: 'Established in 1948, The Embassy brings its rich culinary heritage to Vasant Kunj with refined dining and contemporary hospitality.',
+  },
 ];
 
 export default function LegacyPage() {
@@ -91,7 +132,7 @@ export default function LegacyPage() {
                 </p>
                 
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'rgba(26, 26, 26, 0.85)', lineHeight: 1.8 }}>
-                  Over the decades, under the stewardship of <strong>Mr. Pranay Bahl</strong>, Embassy evolved beyond a celebrated restaurant into one of India&apos;s most respected and enduring catering legacies. Built on over <strong style={{ color: 'var(--color-gold)', fontWeight: 600 }}>75 years of culinary excellence</strong>, Embassy Catering today stands as a symbol of trust, scale and sophistication in the hospitality industry.
+                  Over the decades, across generations, Embassy evolved beyond a celebrated restaurant into one of India&apos;s most respected and enduring catering legacies. Built on over <strong style={{ color: 'var(--color-gold)', fontWeight: 600 }}>75 years of culinary excellence</strong>, Embassy Catering today stands as a symbol of trust, scale and sophistication in the hospitality industry.
                 </p>
                 
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'rgba(26, 26, 26, 0.85)', lineHeight: 1.8 }}>
@@ -104,112 +145,47 @@ export default function LegacyPage() {
               </div>
             </div>
             
-            {/* FOUNDER CARD */}
-            <div style={{ position: 'sticky', top: '120px' }}>
-              <div style={{
-                background: '#FAF7F2',
-                border: '1px solid rgba(177,18,38,0.12)',
-                borderRadius: '4px',
-                overflow: 'hidden',
-              }}>
-                {/* Founder Image Monogram Frame */}
-                <div style={{
-                  width: '100%',
-                  aspectRatio: '4/5',
-                  background: 'radial-gradient(circle at center, #3A0A0E 0%, #1A0507 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  position: 'relative',
-                  borderBottom: '1px solid rgba(201, 168, 76, 0.35)',
-                }}>
-                  {/* Decorative Frame Line */}
-                  <div style={{
-                    position: 'absolute',
-                    inset: '16px',
-                    border: '1px solid rgba(201, 168, 76, 0.22)',
-                    pointerEvents: 'none'
-                  }} />
-                  <div style={{
-                    textAlign: 'center',
-                  }}>
-                    <div style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: 'clamp(56px, 6.5vw, 84px)',
-                      fontWeight: 300,
-                      color: 'var(--color-gold)',
-                      lineHeight: 1,
-                      letterSpacing: '0.05em',
-                      marginBottom: 'var(--space-sm)',
-                      textShadow: '0 4px 12px rgba(0,0,0,0.5)'
-                    }}>
-                      PB
-                    </div>
-                    <p style={{
-                      fontFamily: 'var(--font-body)',
-                      fontSize: '10px',
-                      letterSpacing: '0.22em',
-                      textTransform: 'uppercase',
-                      color: 'rgba(255, 255, 255, 0.65)'
-                    }}>
-                      The Heritage Monogram
-                    </p>
-                  </div>
-                </div>
-                <div style={{ padding: 'var(--space-xl) var(--space-2xl)', textAlign: 'center' }}>
-                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--color-text-dark)', marginBottom: '4px' }}>
-                    Pranay Bahl
-                  </h3>
-                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.2em', color: 'var(--color-primary)', textTransform: 'uppercase', fontWeight: 600 }}>
-                    Founder & Managing Director
-                  </p>
-                </div>
-              </div>
+            {/* HERITAGE PHOTOS */}
+            <div className="heritage-photos" style={{ position: 'sticky', top: '120px' }}>
+              <figure className="heritage-photo heritage-photo--a">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/about/heritage-1.jpg" alt="Archive photograph of The Embassy restaurant dining room" loading="lazy" />
+              </figure>
+              <figure className="heritage-photo heritage-photo--b">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/about/heritage-2.jpg" alt="Archive photograph of guests dining at The Embassy" loading="lazy" />
+              </figure>
             </div>
           </div>
         </section>
 
-        {/* ── TASTESHOP GROUP ── */}
-        <section style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
-          <div style={{ maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
-            <ScriptEyebrow text="The Group" color="var(--color-primary)" />
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 48px)', fontWeight: 600, color: 'var(--color-text-dark)', lineHeight: 1.2, marginBottom: 'var(--space-xl)' }}>
-              A Proud Part of Tasteshop Private Limited.
+        {/* ── OUR RESTAURANTS ── */}
+        <section className="restaurants-section" style={{ background: 'linear-gradient(160deg, #A01813 0%, #7E0F0F 100%)', padding: 'var(--space-5xl) var(--space-xl)' }}>
+          <div style={{ maxWidth: '1100px', margin: '0 auto', textAlign: 'center' }}>
+            <ScriptEyebrow text="The Group" color="rgba(201,168,76,0.95)" />
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 4.2vw, 56px)', fontWeight: 400, color: '#FFF3DE', lineHeight: 1.15, margin: 'var(--space-md) 0 var(--space-lg)' }}>
+              Our Restaurants
             </h2>
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(26,26,26,0.65)', lineHeight: 1.85, maxWidth: '680px', margin: '0 auto var(--space-3xl)' }}>
-              Today, Embassy Catering is a proud part of <strong style={{ color: 'var(--color-text-dark)', fontWeight: 600 }}>Tasteshop Private Limited</strong> — a hospitality group behind acclaimed brands. Together, the group blends legacy with innovation, creating experiences rooted in heritage yet designed for the modern guest.
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(255,243,222,0.78)', lineHeight: 1.85, maxWidth: '640px', margin: '0 auto var(--space-4xl)' }}>
+              Embassy Catering is a proud part of <strong style={{ color: '#FFF3DE', fontWeight: 600 }}>Tasteshop Private Limited</strong> — a hospitality group behind acclaimed restaurants across Delhi NCR and Uttarakhand.
             </p>
 
-            {/* BRANDS GRID */}
-            <div className="brands-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 'var(--space-md)', marginBottom: 'var(--space-4xl)' }}>
-              {[
-                { name: 'Kampai', desc: 'Modern Asian' },
-                { name: 'Basque', desc: 'Spanish Cuisine' },
-                { name: 'The Cocktail Collective', desc: 'Mixology' },
-                { name: 'The Embassy Restaurant', desc: 'Heritage Dining' },
-                { name: 'Embassy Catering', desc: 'Luxury Catering' },
-              ].map((brand) => (
-                <div key={brand.name} style={{
-                  background: '#FFFFFF',
-                  padding: 'var(--space-xl) var(--space-md)',
-                  borderRadius: '4px',
-                  border: '1px solid rgba(26,26,26,0.08)',
-                  textAlign: 'center',
-                  transition: 'border-color 0.3s ease, box-shadow 0.3s ease',
-                }}>
-                  <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '16px', fontWeight: 600, color: 'var(--color-text-dark)', marginBottom: '4px' }}>
-                    {brand.name}
-                  </h4>
-                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '11px', color: 'rgba(26,26,26,0.45)', letterSpacing: '0.08em' }}>
-                    {brand.desc}
-                  </p>
-                </div>
+            <div className="restaurants-grid">
+              {RESTAURANTS.map((r) => (
+                <article key={r.image} className={`restaurant-card${r.wide ? ' restaurant-card--wide' : ''}`}>
+                  <div className="restaurant-logo">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={r.logo} alt={`${r.name} logo`} loading="lazy" />
+                  </div>
+                  <p className="restaurant-location">{r.location}</p>
+                  <div className="restaurant-photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={r.image} alt={`${r.name}, ${r.location}`} loading="lazy" />
+                  </div>
+                  <p className="restaurant-desc">{r.desc}</p>
+                </article>
               ))}
             </div>
-
-            <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(26,26,26,0.65)', lineHeight: 1.85, fontStyle: 'italic', maxWidth: '640px', margin: '0 auto' }}>
-              At Embassy Catering, we believe food is more than a service — it is tradition, celebration and storytelling. And for over seven decades, we&apos;ve been crafting unforgettable moments, one plate at a time!
-            </p>
           </div>
         </section>
 
@@ -241,7 +217,7 @@ export default function LegacyPage() {
           <div style={{ maxWidth: '1100px', margin: '0 auto', textAlign: 'center' }}>
             <ScriptEyebrow text="Trusted By" color="var(--color-primary)" />
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 600, color: 'var(--color-text-dark)', marginBottom: 'var(--space-lg)' }}>
-              Serving India&apos;s Most Esteemed Clientele.
+              Brands That Trust Us.
             </h2>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(26,26,26,0.55)', lineHeight: 1.75, maxWidth: '520px', margin: '0 auto var(--space-4xl)' }}>
               From global corporations and government institutions to foreign embassies and leading brands.
@@ -264,18 +240,7 @@ export default function LegacyPage() {
                   minHeight: '88px',
                   transition: 'border-color 0.3s ease, transform 0.3s ease',
                 }}>
-                  <span style={{
-                    fontFamily: 'var(--font-body)',
-                    fontSize: logo.length > 15 ? '11px' : '13px',
-                    fontWeight: 600,
-                    color: 'rgba(26,26,26,0.55)',
-                    textAlign: 'center',
-                    letterSpacing: '0.06em',
-                    textTransform: 'uppercase',
-                    lineHeight: 1.4,
-                  }}>
-                    {logo}
-                  </span>
+                  <ClientLogo name={logo} />
                 </div>
               ))}
             </div>
@@ -312,6 +277,21 @@ export default function LegacyPage() {
             background-image: linear-gradient(rgba(26, 8, 9, 0.76) 0%, rgba(26, 8, 9, 0.7) 100%), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1920');
           }
         }
+        .heritage-photos { position: relative; min-height: 560px; }
+        .heritage-photo { margin: 0; position: absolute; background: #fff; padding: 10px 10px 34px; box-shadow: 0 18px 44px rgba(26,8,9,0.22); }
+        .heritage-photo img { display: block; width: 100%; height: auto; }
+        .heritage-photo--a { width: 58%; top: 0; left: 0; transform: rotate(-4deg); }
+        .heritage-photo--b { width: 58%; bottom: 0; right: 0; transform: rotate(3.5deg); }
+        .restaurants-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-3xl) var(--space-2xl); text-align: center; }
+        .restaurant-card { grid-column: span 2; display: flex; flex-direction: column; align-items: center; }
+        .restaurant-card--wide { grid-column: span 3; }
+        .restaurant-logo { height: 64px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+        .restaurant-logo img { max-height: 100%; width: auto; max-width: 180px; }
+        .restaurant-location { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,243,222,0.8); min-height: 16px; margin-bottom: var(--space-md); }
+        .restaurant-photo { width: 100%; max-width: 420px; border: 4px solid #FFF3DE; border-radius: 16px; overflow: hidden; box-shadow: 0 16px 36px rgba(0,0,0,0.3); }
+        .restaurant-photo img { display: block; width: 100%; height: auto; transition: transform 0.7s var(--ease-embassy); }
+        .restaurant-card:hover .restaurant-photo img { transform: scale(1.05); }
+        .restaurant-desc { font-family: var(--font-body); font-style: italic; font-size: 14px; line-height: 1.75; color: rgba(255,243,222,0.88); max-width: 360px; margin-top: var(--space-lg); }
         .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-xl); }
         
         .logos-grid > div:hover { border-color: rgba(177,18,38,0.25) !important; transform: translateY(-2px); }
@@ -319,12 +299,14 @@ export default function LegacyPage() {
         @media (max-width: 900px) { 
           .stats-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-3xl) var(--space-xl); }
           .about-story-grid { grid-template-columns: 1fr !important; }
-          .brands-grid { grid-template-columns: repeat(3, 1fr) !important; }
+          .restaurants-grid { grid-template-columns: repeat(2, 1fr); }
+          .restaurant-card, .restaurant-card--wide { grid-column: span 1; }
+          .heritage-photos { min-height: 480px; max-width: 460px; margin: 0 auto; position: relative !important; top: 0 !important; }
           .logos-grid { grid-template-columns: repeat(4, 1fr) !important; }
         }
         @media (max-width: 600px) { 
           .stats-grid { grid-template-columns: 1fr; }
-          .brands-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          .restaurants-grid { grid-template-columns: 1fr; }
           .logos-grid { grid-template-columns: repeat(3, 1fr) !important; }
         }
       ` }} />

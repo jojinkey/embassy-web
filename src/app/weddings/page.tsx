@@ -10,6 +10,8 @@ import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import ButtonPrimary from '@/components/primitives/ButtonPrimary';
 import ButtonSecondary from '@/components/primitives/ButtonSecondary';
+import MenuFlipSection from '@/components/shared/MenuFlipSection';
+import MenuPeek from '@/components/shared/MenuPeek';
 
 export const metadata: Metadata = {
   title: 'Wedding Catering Delhi NCR | Premium Banquet & Live Counter Since 1948',
@@ -54,32 +56,9 @@ const weddingSchema = {
   ],
 };
 
-const MENU_SECTIONS = [
-  {
-    title: 'Starters — Vegetarian',
-    items: ['Paneer Tikka', 'Dahi Ke Sholay', 'Hara Bhara Kebab', 'Corn Cheese Balls', 'Mushroom Galawat', 'Raj Kachori', 'Palak Patta Chaat', 'Aloo Tikki'],
-  },
-  {
-    title: 'Starters — Non-Vegetarian',
-    items: ['Murgh Malai Tikka', 'Seekh Kebab', 'Achari Gosht Tikka', 'Fish Amritsari', 'Prawn Hariyali', 'Tangdi Kebab'],
-  },
-  {
-    title: 'Live Counter Stations',
-    items: ['Dimsum Counter (Assorted Varieties)', 'Sushi Bar (Vegetarian & Non-Veg)', 'Pizza Station (Wood-Fired)', 'Taco Station', 'Live Chaat Counter', 'Dosa & Idli Live Station'],
-  },
-  {
-    title: 'Main Course',
-    items: ['Dal Makhani', 'Butter Chicken', 'Rogan Josh', 'Vegetable Biryani / Gosht Biryani', 'Paneer Lababdar', 'Chettinad Curry', 'Bengali Maacher Jhol (on request)', 'Continental Selection', 'Mughlai Qorma'],
-  },
-  {
-    title: 'Desserts',
-    items: ['Gulab Jamun', 'Rasmalai', 'Gajar Ka Halwa', 'Phirni', 'Assorted Mithai Station', 'Continental Pastry Selection', 'Live Jalebi Counter', 'Ice Cream & Kulfi Station'],
-  },
-];
-
 const DIFFERENTIATORS = [
   { image: '/assets/diff-hot.png', title: 'Piping Hot. Every Course.', body: 'Our operational standards guarantee hot food at any hour — our clients have praised us at 4am. Always.' },
-  { image: '/assets/diff-contact.png', title: 'One Named Contact. Always.', body: 'Sandeep, Pranay, or Ashish — a senior person is accountable for your event from first call to final service.' },
+  { image: '/assets/diff-contact.png', title: 'One Named Contact. Always.', body: 'A senior Embassy team member is accountable for your event, from first call to final service.' },
   { image: '/assets/diff-scratch.png', title: 'Built From Scratch.', body: 'Every menu is customised for your family. Bengali specialties, dietary requirements, regional cuisines — all built to brief.' },
   { image: '/assets/diff-weddings.png', title: '75 Years of Weddings.', body: 'Since 1948, Embassy has served tens of millions of guests. Your wedding joins a lineage of celebrations.' },
   { image: '/assets/diff-calendar.png', title: 'Books 14–18 Months Ahead.', body: 'Premium dates fill early. We recommend enquiring as soon as your date is confirmed.' },
@@ -177,56 +156,10 @@ export default function WeddingsPage() {
           </div>
         </section>
 
-        {/* ── SAMPLE MENU ── */}
-        <section id="menu-section" className="responsive-section" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
-          <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-            <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
-              <ScriptEyebrow text="The Menu" color="var(--color-primary)" />
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 48px)', fontWeight: 600, color: 'var(--color-text-dark)' }}>A Taste of What We Offer.</h2>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(26,26,26,0.55)', marginTop: 'var(--space-md)', lineHeight: 1.7 }}>
-                This is a representative sample. Every menu is built from scratch for your event.
-              </p>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-              {MENU_SECTIONS.map((section) => (
-                <details key={section.title} style={{ background: '#FFFFFF', borderRadius: '0px', border: '1px solid rgba(26, 26, 26, 0.08)', marginBottom: 'var(--space-sm)' }}>
-                  <summary className="menu-summary" style={{
-                    padding: 'var(--space-xl) var(--space-2xl)',
-                    fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600,
-                    letterSpacing: '0.1em', textTransform: 'uppercase',
-                    color: 'var(--color-text-dark)', cursor: 'pointer', listStyle: 'none',
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                    borderBottom: '1px solid rgba(201, 168, 76, 0.22)',
-                  }}>
-                    {section.title}
-                    <span style={{ color: 'var(--color-primary)', fontSize: '20px', fontWeight: 300, lineHeight: 1 }}>+</span>
-                  </summary>
-                  <div className="menu-details-content" style={{ padding: 'var(--space-lg) var(--space-2xl) var(--space-xl)', borderTop: '1px solid rgba(26,26,26,0.06)' }}>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                      {section.items.map((item) => (
-                        <span key={item} style={{
-                          fontFamily: 'var(--font-body)', fontSize: '13px', color: 'rgba(26,26,26,0.7)',
-                          padding: '6px 14px', border: '1px solid rgba(26,26,26,0.1)', borderRadius: '20px',
-                          background: '#FAF7F2',
-                        }}>{item}</span>
-                      ))}
-                    </div>
-                  </div>
-                </details>
-              ))}
-            </div>
-            <div style={{ textAlign: 'center', marginTop: 'var(--space-3xl)', padding: 'var(--space-2xl)', background: '#FFFFFF', borderRadius: '2px', border: '1px solid rgba(26,26,26,0.08)' }}>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(26,26,26,0.6)', marginBottom: 'var(--space-lg)', lineHeight: 1.7 }}>
-                300+ dishes across 12 cuisine categories. The full menu is available on enquiry.
-              </p>
-              <div style={{ display: 'inline-flex', justifyContent: 'center' }}>
-                <ButtonPrimary href="#enquiry-form">
-                  Request the Full Menu →
-                </ButtonPrimary>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* ── MENU GLIMPSES ── */}
+        <div id="menu-section">
+          <MenuFlipSection variant="homepage" extra={<MenuPeek />} />
+        </div>
 
         {/* ── PRICING BAND ── */}
         <section style={{ background: 'linear-gradient(135deg, #B11226, #8B0000)', padding: 'var(--space-4xl) var(--space-xl)' }}>
@@ -323,8 +256,6 @@ export default function WeddingsPage() {
           .pricing-band-grid {
             grid-template-columns: 1fr !important;
           }
-          .menu-summary { padding: var(--space-lg) var(--space-md) !important; }
-          .menu-details-content { padding: var(--space-md) var(--space-md) var(--space-lg) !important; }
         }
       ` }} />
     </>

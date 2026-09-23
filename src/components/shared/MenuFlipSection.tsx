@@ -9,6 +9,7 @@ import { FEATURED_STATIONS, ALL_STATIONS, type MenuStation } from '@/data/menuSt
 
 interface MenuFlipSectionProps {
   variant: 'homepage' | 'full';
+  extra?: React.ReactNode;
 }
 
 // ─── Flip Card ──────────────────────────────────────────────────────────────
@@ -169,7 +170,7 @@ function RotatingTitle() {
 
 // ─── Section ─────────────────────────────────────────────────────────────────
 
-export default function MenuFlipSection({ variant }: MenuFlipSectionProps) {
+export default function MenuFlipSection({ variant, extra }: MenuFlipSectionProps) {
   const stations: MenuStation[] = variant === 'homepage' ? FEATURED_STATIONS : ALL_STATIONS;
   const isHomepage = variant === 'homepage';
 
@@ -212,6 +213,8 @@ export default function MenuFlipSection({ variant }: MenuFlipSectionProps) {
         ))}
         <SampleMenuCard index={stations.length} />
       </div>
+
+      {extra}
 
       {/* Homepage CTA */}
       {isHomepage && (

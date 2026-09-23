@@ -1,14 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import MenuDownloadCapture from '@/components/lead/MenuDownloadCapture';
+import SampleMenuModal from './SampleMenuModal';
 import { warmSampleMenu } from '@/lib/sampleMenu';
-import { useScrollLock } from '@/lib/useScrollLock';
 
 export default function SampleMenuCard({ index }: { index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
-  useScrollLock(open);
 
   useEffect(() => {
     const el = ref.current;
@@ -25,15 +23,6 @@ export default function SampleMenuCard({ index }: { index: number }) {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    window.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
 
   return (
     <>
@@ -66,16 +55,7 @@ export default function SampleMenuCard({ index }: { index: number }) {
         </button>
       </div>
 
-      {open && (
-        <div className="smc-overlay" data-lenis-prevent onClick={() => setOpen(false)}>
-          <div className="smc-modal" role="dialog" aria-modal="true" aria-label="Sample menu" onClick={(e) => e.stopPropagation()}>
-            <MenuDownloadCapture />
-            <button type="button" className="smc-close" onClick={() => setOpen(false)}>
-              Back to Website
-            </button>
-          </div>
-        </div>
-      )}
+      <SampleMenuModal open={open} onClose={() => setOpen(false)} />
 
       <style dangerouslySetInnerHTML={{ __html: `
         .smc-card {
@@ -119,20 +99,6 @@ export default function SampleMenuCard({ index }: { index: number }) {
         .smc-sub { font-family: var(--font-body); font-size: 12px; line-height: 1.5; opacity: 0.8; max-width: 22ch; }
         .smc-cta { margin-top: 6px; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: #fff; background: linear-gradient(135deg, #8B0000, #B11226); padding: 10px 16px; }
 
-        .smc-overlay {
-          position: fixed; inset: 0; z-index: 1000; overflow-y: auto; overscroll-behavior: contain;
-          background: rgba(0,0,0,0.7); backdrop-filter: blur(6px);
-          display: flex; align-items: flex-start; justify-content: center;
-          padding: 5vh 1rem; animation: smcFade 0.3s var(--ease-embassy);
-        }
-        .smc-modal { width: 100%; max-width: 880px; }
-        .smc-close {
-          display: block; margin: 20px auto 0; background: none; border: 0;
-          border-bottom: 1px solid currentColor; color: rgba(255,255,255,0.85);
-          font-family: var(--font-body); font-size: 12px; letter-spacing: 0.16em;
-          text-transform: uppercase; padding: 4px 0; cursor: pointer;
-        }
-        @keyframes smcFade { from { opacity: 0; } to { opacity: 1; } }
         @media (max-width: 520px) { .smc-sub { font-size: 11px; } .smc-cta { padding: 8px 10px; font-size: 9px; } }
       `}} />
     </>
