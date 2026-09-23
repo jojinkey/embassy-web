@@ -2,8 +2,9 @@
 // EMBASSY CATERING — src/components/shared/MenuFlipSection.tsx
 // Reusable flip-card menu section. Used on homepage (variant="homepage") and menu page (variant="full").
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import SampleMenuCard from './SampleMenuCard';
 import { FEATURED_STATIONS, ALL_STATIONS, type MenuStation } from '@/data/menuStations';
 
 interface MenuFlipSectionProps {
@@ -136,6 +137,36 @@ function FlipCard({ station, index }: { station: MenuStation; index: number }) {
   );
 }
 
+// ─── Rotating headline ───────────────────────────────────────────────────────
+
+const ROTATING_TITLES = [
+  { lead: 'From Our', accent: 'Kitchens' },
+  { lead: 'To Your', accent: 'Hearts' },
+];
+
+function RotatingTitle() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setIndex((i) => (i + 1) % ROTATING_TITLES.length), 3200);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <span className="mfs-rotator">
+      {ROTATING_TITLES.map((t, i) => (
+        <span
+          key={t.accent}
+          className={`mfs-rotator-line${i === index ? ' is-active' : ''}`}
+          aria-hidden={i !== index}
+        >
+          {t.lead} <em>{t.accent}</em>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 // ─── Section ─────────────────────────────────────────────────────────────────
 
 export default function MenuFlipSection({ variant }: MenuFlipSectionProps) {
@@ -155,7 +186,7 @@ export default function MenuFlipSection({ variant }: MenuFlipSectionProps) {
         </p>
         <h2 className="mfs-title">
           {isHomepage ? (
-            <>From Our <em>Kitchens</em></>
+            <RotatingTitle />
           ) : (
             <>{stations.length} <em>Culinary</em> Stations</>
           )}
@@ -179,6 +210,7 @@ export default function MenuFlipSection({ variant }: MenuFlipSectionProps) {
         {stations.map((station, i) => (
           <FlipCard key={station.id} station={station} index={i} />
         ))}
+        <SampleMenuCard index={stations.length} />
       </div>
 
       {/* Homepage CTA */}
@@ -234,6 +266,25 @@ export default function MenuFlipSection({ variant }: MenuFlipSectionProps) {
           color: #FFFFFF;
           line-height: 1.1;
           margin-bottom: var(--space-lg);
+        }
+        .mfs-rotator {
+          display: grid;
+        }
+        .mfs-rotator-line {
+          grid-area: 1 / 1;
+          opacity: 0;
+          transform: translateY(14px);
+          filter: blur(4px);
+          transition: opacity 0.9s var(--ease-embassy), transform 0.9s var(--ease-embassy), filter 0.9s var(--ease-embassy);
+          pointer-events: none;
+        }
+        .mfs-rotator-line.is-active {
+          opacity: 1;
+          transform: translateY(0);
+          filter: blur(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .mfs-rotator-line { transition: opacity 0.3s linear; transform: none; filter: none; }
         }
         .mfs-title em {
           font-style: italic;

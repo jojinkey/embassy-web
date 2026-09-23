@@ -202,7 +202,7 @@ export default function MenuPage() {
               Receive the Full Menu.
             </h2>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(26,26,26,0.6)', lineHeight: 1.75, marginBottom: 'var(--space-3xl)' }}>
-              6,000+ dishes across 50+ cuisine categories. The complete Embassy menu compendium, sent directly to your inbox.
+              6,000+ dishes across 50+ cuisine categories. Preview the Embassy menu right here and download it instantly.
             </p>
             <MenuDownloadCapture />
           </div>

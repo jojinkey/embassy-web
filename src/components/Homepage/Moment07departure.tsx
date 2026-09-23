@@ -4,6 +4,7 @@
 import React from 'react';
 import Link from 'next/link';
 import BrandMark from '../primitives/BrandMark';
+import { WHATSAPP_URL } from '@/lib/whatsapp';
 
 const EXPLORE_LINKS = [
   { label: 'Our Story', href: '/legacy' },
@@ -84,11 +85,11 @@ export default function Moment07Departure() {
                 Reach Us
               </h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' } as React.CSSProperties}>
-                <a href="tel:+919876543210" className="footer-link underline-draw" style={{ color: 'rgba(255, 255, 255, 0.9)' } as React.CSSProperties}>
-                  +91 98765 43210
+                <a href="tel:+918448496874" className="footer-link underline-draw" style={{ color: 'rgba(255, 255, 255, 0.9)' } as React.CSSProperties}>
+                  +91 84484 96874
                 </a>
                 <a
-                  href="https://wa.me/919876543210"
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer-link underline-draw"

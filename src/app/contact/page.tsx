@@ -5,6 +5,7 @@ import Moment07Departure from '@/components/Homepage/Moment07departure';
 import EnquiryForm from '@/components/lead/EnquiryForm';
 import FAQAccordion, { WEDDING_FAQS, CORE_FAQS } from '@/components/shared/FAQAccordion';
 import WhatsappButton from '@/components/ui/WhatsappButton';
+import { WHATSAPP_URL } from '@/lib/whatsapp';
 
 export const metadata: Metadata = {
   title: 'Contact The Embassy Catering Delhi | Enquire for Weddings & Events',
@@ -105,11 +106,11 @@ export default function ContactPage() {
                   Reach Us Directly
                 </h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-lg)' }}>
-                  <a href="tel:+911141234567" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none' }}>
+                  <a href="tel:+918448496874" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none' }}>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.12em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: '3px' }}>Phone</span>
-                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'var(--color-primary)', fontWeight: 500 }}>+91 11 4123 4567</span>
+                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: 'var(--color-primary)', fontWeight: 500 }}>+91 84484 96874</span>
                   </a>
-                  <a href="https://wa.me/919876543210?text=Hello%20Embassy%20Catering%2C%20I%27d%20like%20to%20enquire%20about%20catering%20for%20my%20event."
+                  <a href={WHATSAPP_URL}
                     target="_blank" rel="noopener noreferrer"
                     style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none' }}>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.12em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: '3px' }}>WhatsApp</span>

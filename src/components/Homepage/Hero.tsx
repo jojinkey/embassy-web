@@ -334,6 +334,9 @@ export default function Hero() {
           <ButtonPrimary href="/contact">
             Plan Your Celebration
           </ButtonPrimary>
+          <ButtonSecondary href="/events/corporate" theme="dark">
+            Corporate Events →
+          </ButtonSecondary>
           <ButtonSecondary href="/legacy" theme="dark">
             View Our Legacy →
           </ButtonSecondary>

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle, CircleNotch } from 'phosphor-react';
+import { useScrollLock } from '@/lib/useScrollLock';
 
 interface LeadCaptureModalProps {
   isOpen: boolean;
@@ -14,21 +15,16 @@ export default function LeadCaptureModal({ isOpen, onClose }: LeadCaptureModalPr
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
-  // Lock body scroll when modal is open
+  useScrollLock(isOpen);
+
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+    if (!isOpen) {
       // Reset state when closed
       setTimeout(() => {
         setStatus('idle');
         setFormData({ name: '', phone: '', email: '' });
       }, 500);
     }
-    return () => {
-      document.body.style.overflow = '';
-    };
   }, [isOpen]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -59,6 +55,7 @@ export default function LeadCaptureModal({ isOpen, onClose }: LeadCaptureModalPr
     <AnimatePresence>
       {isOpen && (
         <motion.div
+          data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -74,6 +71,8 @@ export default function LeadCaptureModal({ isOpen, onClose }: LeadCaptureModalPr
             backdropFilter: 'blur(12px)',
             WebkitBackdropFilter: 'blur(12px)',
             padding: '24px',
+            overflowY: 'auto',
+            overscrollBehavior: 'contain',
           }}
           onClick={onClose}
         >

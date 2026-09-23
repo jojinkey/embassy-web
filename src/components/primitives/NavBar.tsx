@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import BrandMark from './BrandMark';
+import { WHATSAPP_URL } from '@/lib/whatsapp';
 
 const NAV_LINKS = [
   { label: 'About Us', href: '/legacy' },
@@ -94,6 +95,7 @@ export default function NavBar() {
         {/* DESKTOP NAV LINKS */}
         <div
           role="list"
+          className="nav-links-group"
           style={{
             flex: 1,
             display: 'flex',
@@ -218,6 +220,14 @@ export default function NavBar() {
       <style
         dangerouslySetInnerHTML={{
           __html: `
+            body[data-cta-docked="true"] .nav-links-group {
+              justify-content: flex-end !important;
+              padding-left: 0 !important;
+              gap: var(--space-xl) !important;
+            }
+            body[data-cta-docked="true"] .nav-contact-cta {
+              display: none !important;
+            }
             @media (max-width: 1100px) {
               .nav-contact-cta {
                 display: none !important;
@@ -351,7 +361,7 @@ function NavOverlay({
 
       {/* MOBILE WHATSAPP CTA */}
       <a
-        href="https://wa.me/919876543210?text=Hello%20Embassy%20Catering%2C%20I%27d%20like%20to%20enquire."
+        href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         onClick={onClose}

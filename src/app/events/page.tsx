@@ -7,6 +7,7 @@ import TestimonialGrid from '@/components/shared/Testimonials';
 import FAQAccordion, { CORE_FAQS } from '@/components/shared/FAQAccordion';
 import GoogleReviews from '@/components/shared/GoogleReviews';
 import WhatsappButton from '@/components/ui/WhatsappButton';
+import ClientLogo from '@/components/shared/ClientLogo';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import ButtonPrimary from '@/components/primitives/ButtonPrimary';
 
@@ -208,18 +209,7 @@ export default function EventsPage() {
                   minHeight: '76px',
                   transition: 'border-color 0.3s ease, transform 0.3s ease',
                 }}>
-                  <span style={{
-                    fontFamily: 'var(--font-body)',
-                    fontSize: logo.length > 14 ? '10px' : '12px',
-                    fontWeight: 600,
-                    color: 'rgba(26,26,26,0.55)',
-                    textAlign: 'center',
-                    letterSpacing: '0.05em',
-                    textTransform: 'uppercase',
-                    lineHeight: 1.3,
-                  }}>
-                    {logo}
-                  </span>
+                  <ClientLogo name={logo} />
                 </div>
               ))}
             </div>

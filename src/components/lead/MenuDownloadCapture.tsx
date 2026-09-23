@@ -1,28 +1,80 @@
 // EMBASSY CATERING — src/components/lead/MenuDownloadCapture.tsx — Optimized 2026-06-13
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
+import {
+  SAMPLE_MENU_URL,
+  SAMPLE_MENU_UNLOCK_KEY,
+  triggerMenuDownload,
+  warmSampleMenu,
+} from '@/lib/sampleMenu';
 
 export default function MenuDownloadCapture() {
   const [submitted, setSubmitted] = useState(false);
+  const uid = useId();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    warmSampleMenu();
+    try {
+      if (localStorage.getItem(SAMPLE_MENU_UNLOCK_KEY) === '1') setSubmitted(true);
+    } catch {}
+  }, []);
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formData = new FormData(e.target as HTMLFormElement);
-    console.log('Menu Requested:', Object.fromEntries(formData));
+    const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+
+    fetch('/api/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        enquiryType: 'Sample Menu Download',
+        name: data.name,
+        email: data.email,
+        phone: data.mobile,
+        eventType: data.eventType,
+        notes: 'Requested sample menu download from website.',
+      }),
+    }).catch(() => {});
+
+    try {
+      localStorage.setItem(SAMPLE_MENU_UNLOCK_KEY, '1');
+    } catch {}
+    triggerMenuDownload();
     setSubmitted(true);
   };
 
   if (submitted) {
     return (
-      <div style={{ padding: 'var(--space-3xl) var(--space-xl)', textAlign: 'center', background: 'var(--color-bg-white)', borderRadius: '2px', border: '1px solid rgba(26,26,26,0.08)' }}>
-        <div style={{ fontSize: '48px', color: 'var(--color-gold)', marginBottom: 'var(--space-md)' }}>✓</div>
-        <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', color: 'var(--color-text-dark)', marginBottom: 'var(--space-sm)' }}>
-          The menu compendium is on its way.
+      <div style={{ background: '#FFFDF9', border: 'var(--border-double-gold)', padding: 'var(--space-lg)', textAlign: 'center' }}>
+        <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', color: 'var(--color-text-dark)', marginBottom: 'var(--space-xs)' }}>
+          Your menu is ready.
         </h3>
-        <p style={{ color: 'rgba(26,26,26,0.62)', fontSize: '14px', fontFamily: 'var(--font-body)' }}>
-          Check your inbox — we've sent the full Embassy menu to your email address.
+        <p style={{ color: 'rgba(26,26,26,0.62)', fontSize: '14px', fontFamily: 'var(--font-body)', marginBottom: 'var(--space-md)' }}>
+          The download has started. Preview it below — our team will be in touch shortly.
         </p>
+        <iframe
+          src={`${SAMPLE_MENU_URL}#toolbar=0&navpanes=0&view=FitH`}
+          title="Embassy Catering sample menu preview"
+          style={{ width: '100%', height: 'min(70vh, 620px)', border: '1px solid rgba(201,168,76,0.35)', background: '#fff' }}
+        />
+        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginTop: 'var(--space-md)' }}>
+          <button
+            type="button"
+            onClick={triggerMenuDownload}
+            style={{ padding: '14px 28px', fontSize: '11px', letterSpacing: '0.16em', fontWeight: 600, textTransform: 'uppercase', color: '#fff', background: 'linear-gradient(135deg, #8B0000, #B11226)', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-body)' }}
+          >
+            Download Menu ↓
+          </button>
+          <a
+            href={SAMPLE_MENU_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ padding: '14px 28px', fontSize: '11px', letterSpacing: '0.16em', fontWeight: 600, textTransform: 'uppercase', color: 'var(--color-primary)', border: '1px solid var(--color-primary)', textDecoration: 'none', fontFamily: 'var(--font-body)' }}
+          >
+            Open Full Screen ↗
+          </a>
+        </div>
       </div>
     );
   }
@@ -91,20 +143,20 @@ export default function MenuDownloadCapture() {
       
       <form onSubmit={handleSubmit} className="menu-form-grid">
         <div>
-          <label htmlFor="m-name" style={labelStyle}>Full Name</label>
-          <input type="text" id="m-name" name="name" required style={inputStyle} className="menu-input" />
+          <label htmlFor={`${uid}-name`} style={labelStyle}>Full Name</label>
+          <input type="text" id={`${uid}-name`} name="name" required style={inputStyle} className="menu-input" />
         </div>
         <div>
-          <label htmlFor="m-mobile" style={labelStyle}>Mobile Number</label>
-          <input type="tel" id="m-mobile" name="mobile" required style={inputStyle} className="menu-input" />
+          <label htmlFor={`${uid}-mobile`} style={labelStyle}>Mobile Number</label>
+          <input type="tel" id={`${uid}-mobile`} name="mobile" required style={inputStyle} className="menu-input" />
         </div>
         <div className="menu-form-full">
-          <label htmlFor="m-email" style={labelStyle}>Email Address</label>
-          <input type="email" id="m-email" name="email" required style={inputStyle} className="menu-input" />
+          <label htmlFor={`${uid}-email`} style={labelStyle}>Email Address</label>
+          <input type="email" id={`${uid}-email`} name="email" required style={inputStyle} className="menu-input" />
         </div>
         <div className="menu-form-full">
-          <label htmlFor="m-type" style={labelStyle}>Event Type</label>
-          <select id="m-type" name="eventType" style={inputStyle} className="menu-input">
+          <label htmlFor={`${uid}-type`} style={labelStyle}>Event Type</label>
+          <select id={`${uid}-type`} name="eventType" style={inputStyle} className="menu-input">
             <option value="Wedding">Wedding</option>
             <option value="Corporate Event">Corporate Event</option>
             <option value="Social Celebration">Social Celebration</option>
@@ -114,7 +166,7 @@ export default function MenuDownloadCapture() {
         
         <div className="menu-form-full" style={{ marginTop: 'var(--space-sm)' }}>
           <button type="submit" style={buttonStyle}>
-            Send Me the Menu →
+            View & Download the Menu →
           </button>
         </div>
       </form>

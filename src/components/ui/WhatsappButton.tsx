@@ -3,10 +3,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { WHATSAPP_URL } from '@/lib/whatsapp';
 
 const HIDDEN_PATHS = ['/contact', '/book-a-tasting'];
-const WHATSAPP_NUMBER = '919876543210';
-const WHATSAPP_MESSAGE = encodeURIComponent('Hello — I would like to enquire about an event.');
 
 export default function WhatsappButton() {
   const pathname = usePathname();
@@ -64,7 +63,7 @@ export default function WhatsappButton() {
 
         {/* Primary CTA Button */}
         <a
-          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
+          href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="whatsapp-btn"

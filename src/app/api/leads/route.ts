@@ -31,6 +31,7 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify(body),
       redirect: 'follow', // Crucial for Google Apps Script
+      signal: AbortSignal.timeout(9000),
     });
 
     if (!response.ok) {
