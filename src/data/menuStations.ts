@@ -141,6 +141,47 @@ export const MENU_STATIONS: MenuStation[] = [
   },
 
   {
+    id: 'seasonal-salad',
+    name: 'Seasonal Salad & Fresh Green',
+    tagline: 'Crisp. Vibrant. Refreshing.',
+    description:
+      'A refreshing medley of crisp greens, global salads, and herb-forward compositions. Designed to balance richer flavours with brightness, crunch, and natural freshness.',
+    isLive: false,
+    theme: 'fusion',
+    image: 'https://images.unsplash.com/photo-1621634892819-80f7874c96dd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8c2Vhc29uJTIwc2FsYWR8ZW58MHx8MHx8fDA%3D',
+    featured: false,
+    dishes: [
+      { name: 'Greek Feta Salad', isVeg: true, note: 'Bell pepper, feta cheese, onion rings, kalamata olive, olive oil, sea salt' },
+      { name: 'Green Papaya Salad (Sum Tham Thai)', isVeg: true, note: 'Shredded raw papaya, peanuts, cucumber, tomato & beans dressed with spicy tamarind glace' },
+      { name: 'Tomato, Corn, Asparagus & Bell Pepper in Herb Dressing', isVeg: true, note: 'Handpicked tomatoes, baby corns, tender asparagus, finished with oregano' },
+      { name: 'Fresh Garden Green Salad', isVeg: true, note: 'Hand picked fresh vegetable, properly lined on a platter' },
+      { name: 'Aloo Chana Chaat', isVeg: true, note: 'Cubes of potatoes, chickpeas, chopped onion, green chillies & tomatoes finished in tangy mint chutney' },
+    ],
+    accompaniments: ['Laccha Pyaz', 'Sirka Onion'],
+  },
+
+  {
+    id: 'papad-raita',
+    name: 'Papad & Raita Bar',
+    tagline: 'Crunchy. Cooling. Artisanal.',
+    description:
+      'Traditional Indian accompaniments presented in a refined format. Crunchy papads, artisanal pickles, and cooling raitas to complement robust main courses.',
+    isLive: false,
+    theme: 'indian',
+    image: 'https://media.istockphoto.com/id/1205798594/photo/papad.webp?a=1&b=1&s=612x612&w=0&k=20&c=NuEfzr-V5cpgUxZYAoVSOhcG8XSnxmYxyx7xAEdOQK0=',
+    featured: false,
+    dishes: [
+      { name: 'Plain Papad', isVeg: true },
+      { name: 'Rajasthani Masala Papad Cones', isVeg: true },
+      { name: 'Pappadam', isVeg: true },
+      { name: 'Fryums', isVeg: true },
+      { name: 'Buhrani Raita', isVeg: true, note: 'Garlic infused sweetened curd preparation' },
+      { name: 'Vegetable Raita', isVeg: true, note: 'Wholesome homestyle curd with fresh vegetables' },
+    ],
+    accompaniments: ['Achaar (Mirchi, Aam, Nimbu, Shalgam, Mix)'],
+  },
+
+  {
     id: 'embassy-signature',
     name: 'Embassy Signature Kitchen',
     tagline: 'Heritage Indian. Since 1948.',
@@ -219,6 +260,30 @@ export const MENU_STATIONS: MenuStation[] = [
       { name: 'Jeera Pulao', isVeg: true },
     ],
     accompaniments: ['Buhrani Raita', 'Dahi Ki Chutney', 'Laccha Pyaz'],
+  },
+
+  {
+    id: 'artisan-roti',
+    name: 'Artisan Roti & Breads',
+    tagline: 'Tandoor-baked. Fresh. Live.',
+    description:
+      'Freshly baked Indian breads prepared live from the tandoor and tawa. Soft, flaky, and aromatic accompaniments to elevate every curry and grill.',
+    isLive: true,
+    theme: 'indian',
+    image: 'https://images.unsplash.com/photo-1697155406014-04dc649b0953?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+    featured: false,
+    dishes: [
+      { name: 'Butter Naan', isVeg: true, note: 'Tandoor' },
+      { name: 'Garlic Naan', isVeg: true, note: 'Tandoor' },
+      { name: 'Coriander Naan', isVeg: true, note: 'Tandoor' },
+      { name: 'Plain Naan', isVeg: true, note: 'Tandoor' },
+      { name: 'Missi Roti', isVeg: true, note: 'Tandoor' },
+      { name: 'Tandoori Roti', isVeg: true, note: 'Tandoor' },
+      { name: 'Mirch Roti', isVeg: true, note: 'Tandoor' },
+      { name: 'Laccha Paratha', isVeg: true, note: 'Tawa / Tandoor' },
+      { name: 'Pudina Paratha', isVeg: true, note: 'Tawa / Tandoor' },
+      { name: 'Mirch Paratha', isVeg: true, note: 'Tawa / Tandoor' },
+    ],
   },
 
   {
@@ -316,6 +381,27 @@ export const MENU_STATIONS: MenuStation[] = [
       { name: 'Lemon Tarts', isVeg: true },
       { name: 'Biscoff Cheesecake', isVeg: true },
       { name: 'Gooey Chocolate Cake', isVeg: true, note: 'Molten centre + vanilla ice cream' },
+    ],
+  },
+  {
+    id: 'beverage-tea',
+    name: 'Beverage & Tea Lounge',
+    tagline: 'Warm. Aromatic. Soulful.',
+    description:
+      'A curated selection of hot beverages to accompany desserts and late evening conversations. Comforting brews served with quiet elegance to conclude the celebration.',
+    isLive: false,
+    theme: 'dessert',
+    image: 'https://plus.unsplash.com/premium_photo-1674406481284-43eba097a291?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YmV2ZXJhZ2UlMjBhbmQlMjB0ZWElMjBsb3VuZ2V8ZW58MHx8MHx8fDA%3D',
+    featured: false,
+    dishes: [
+      { name: 'Green Tea', isVeg: true },
+      { name: 'Black Tea', isVeg: true },
+      { name: 'Tea', isVeg: true },
+      { name: 'Coffee', isVeg: true },
+      { name: 'Black Coffee', isVeg: true },
+      { name: 'Mineral Water - 200 ml', isVeg: true },
+
+
     ],
   },
 ];
