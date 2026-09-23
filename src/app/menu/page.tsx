@@ -7,6 +7,7 @@ import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import MenuDownloadCapture from '@/components/lead/MenuDownloadCapture';
 import ButtonPrimary from '@/components/primitives/ButtonPrimary';
 import ButtonSecondary from '@/components/primitives/ButtonSecondary';
+import MenuFlipSection from '@/components/shared/MenuFlipSection';
 
 export const metadata: Metadata = {
   title: 'Menu | 6,000+ Dishes Across 50+ Cuisines | The Embassy Catering',
@@ -107,94 +108,6 @@ const CUISINE_CATEGORIES = [
   },
 ];
 
-const getCounterIcon = (name: string) => {
-  const props = { stroke: 'var(--color-gold)', strokeWidth: 1.5, fill: 'none', width: '36', height: '36', viewBox: '0 0 24 24' };
-  switch (name) {
-    case 'Sushi Counter':
-      return (
-        <svg {...props}>
-          <ellipse cx="12" cy="7" rx="8" ry="4" />
-          <path d="M4 7v10c0 2.2 3.6 4 8 4s8-1.8 8-4V7" />
-          <path d="M12 11c4.4 0 8-1.8 8-4M4 11v6c0 2.2 3.6 4 8 4s8-1.8 8-4v-6" />
-        </svg>
-      );
-    case 'Dim Sum Station':
-      return (
-        <svg {...props}>
-          <path d="M12 3a9 9 0 0 0-9 9h18a9 9 0 0 0-9-9z" />
-          <path d="M3 12v3a6 6 0 0 0 18 0v-3" />
-        </svg>
-      );
-    case 'Teppanyaki Grill':
-      return (
-        <svg {...props}>
-          <path d="M2 12h20M6 12v6a6 6 0 0 0 12 0v-6" />
-          <path d="M12 4v4M8 5v2M16 5v2" />
-        </svg>
-      );
-    case 'Live Pasta Station':
-      return (
-        <svg {...props}>
-          <path d="M12 2a10 10 0 0 0-10 10h20a10 10 0 0 0-10-10zM2 12v2a8 8 0 0 0 16 0v-2M6 12a6 6 0 0 0 12 0" />
-        </svg>
-      );
-    case 'Modern Chaat Counter':
-      return (
-        <svg {...props}>
-          <path d="M12 3a7 7 0 0 0-7 7v8a4 4 0 0 0 8 0v-8a7 7 0 0 0-1-7z" />
-          <circle cx="12" cy="14" r="3" />
-        </svg>
-      );
-    case 'Tandoor Grills':
-      return (
-        <svg {...props}>
-          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 17c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z" />
-          <line x1="12" y1="7" x2="12" y2="12" />
-        </svg>
-      );
-    case 'Dal Meat Counters':
-      return (
-        <svg {...props}>
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 8v8M8 12h8" />
-        </svg>
-      );
-    case 'Raan Station':
-      return (
-        <svg {...props}>
-          <path d="M12 2C8 2 4 6 4 12s4.5 8 8 8c2.5 0 4-1 5.5-2.5S20 14 20 12c0-5.5-4.5-10-8-10z" />
-          <path d="M16 8l-4 4" />
-        </svg>
-      );
-    case 'Regional Indian Kitchens':
-      return (
-        <svg {...props}>
-          <path d="M12 2L2 12h3v8h14v-8h3L12 2z" />
-          <path d="M9 20v-6h6v6" />
-        </svg>
-      );
-    case 'Bespoke Speciality Counters':
-    default:
-      return (
-        <svg {...props}>
-          <polygon points="12,2 15,9 22,9 17,14 19,21 12,17 5,21 7,14 2,9 9,9" />
-        </svg>
-      );
-  }
-};
-
-const LIVE_COUNTERS = [
-  { name: 'Sushi Counter',            bg: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=600' },
-  { name: 'Dim Sum Station',          bg: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?q=80&w=600' },
-  { name: 'Teppanyaki Grill',         bg: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=600' },
-  { name: 'Live Pasta Station',       bg: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=600' },
-  { name: 'Modern Chaat Counter',     bg: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=600' },
-  { name: 'Tandoor Grills',           bg: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600' },
-  { name: 'Dal Meat Counters',        bg: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=600' },
-  { name: 'Raan Station',             bg: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?q=80&w=600' },
-  { name: 'Regional Indian Kitchens', bg: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?q=80&w=600' },
-  { name: 'Bespoke Speciality Counters', bg: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=600' },
-];
 
 export default function MenuPage() {
   return (
@@ -277,171 +190,9 @@ export default function MenuPage() {
           </div>
         </section>
 
-        {/* ── LIVE CULINARY COUNTERS ── */}
-        <section className="responsive-section" style={{ background: 'linear-gradient(135deg, #B11226, #8B0000)', padding: 'var(--space-5xl) var(--space-xl)' }}>
-          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-            <div style={{ textAlign: 'center', marginBottom: 'var(--space-4xl)' }}>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.2em', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', marginBottom: 'var(--space-md)' }}>Live Culinary Counters</p>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 3.5vw, 48px)', fontWeight: 600, color: '#FFFFFF' }}>
-                Theatre, freshness & unforgettable dining.
-              </h2>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(255,255,255,0.6)', maxWidth: '580px', margin: 'var(--space-md) auto 0', lineHeight: 1.75 }}>
-                Our catering experiences are elevated through immersive live culinary counters, bringing theatre and freshness to every event. Guests indulge in interactive stations designed to create unforgettable dining experiences.
-              </p>
-            </div>
-            <div className="live-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 'var(--space-md)' }}>
-              {LIVE_COUNTERS.map((counter) => (
-                <div key={counter.name} className="live-card" style={{
-                  padding: 'var(--space-xl)',
-                  border: '1px solid rgba(201, 168, 76, 0.35)',
-                  borderRadius: '0px',
-                  textAlign: 'center',
-                  position: 'relative',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  minHeight: '160px',
-                  overflow: 'hidden',
-                }}>
-                  {/* Background Image */}
-                  <img
-                    src={counter.bg}
-                    alt=""
-                    aria-hidden="true"
-                    style={{
-                      position: 'absolute', inset: 0, width: '100%', height: '100%',
-                      objectFit: 'cover', display: 'block',
-                      filter: 'brightness(0.28) saturate(0.8)',
-                      transition: 'filter 0.4s ease',
-                    }}
-                    className="live-card-bg"
-                  />
-                  {/* Dark overlay tint */}
-                  <div style={{ position: 'absolute', inset: 0, background: 'rgba(139,0,0,0.35)', pointerEvents: 'none' }} />
-                  {/* Decorative Frame */}
-                  <div style={{ position: 'absolute', inset: '4px', border: '1px solid rgba(201,168,76,0.2)', pointerEvents: 'none', zIndex: 1 }} />
-                  
-                  <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                    <div style={{ marginBottom: 'var(--space-md)', display: 'flex', justifyContent: 'center' }}>
-                      {getCounterIcon(counter.name)}
-                    </div>
-                    <h3 style={{ fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 600, color: '#FFFFFF', lineHeight: 1.4, letterSpacing: '0.04em' }}>
-                      {counter.name}
-                    </h3>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* ── FULL MENU FLIP STATIONS ── */}
+        <MenuFlipSection variant="full" />
 
-        {/* ── CUISINE CATALOGUE ── */}
-        <section id="cuisines" className="responsive-section" style={{ background: '#FAF7F2', padding: 'var(--space-5xl) var(--space-xl)' }}>
-          <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-            {/* Section Header */}
-            <div style={{ textAlign: 'center', marginBottom: 'var(--space-5xl)' }}>
-              <ScriptEyebrow text="Our Cuisines" color="var(--color-primary)" />
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 4vw, 54px)', fontWeight: 300, color: 'var(--color-text-dark)', letterSpacing: '-0.01em', marginTop: 'var(--space-md)' }}>
-                50+ Cuisines. <em style={{ fontStyle: 'italic', fontWeight: 400 }}>6,000+</em> Dishes.
-              </h2>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(26,26,26,0.5)', marginTop: 'var(--space-md)', letterSpacing: '0.04em' }}>
-                A living compendium of flavour — curated across continents, refined over seven decades.
-              </p>
-            </div>
-
-            {CUISINE_CATEGORIES.map((cat) => (
-              <div key={cat.region} style={{ marginBottom: 'var(--space-5xl)' }}>
-                {/* Gold Region Divider */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-xl)', marginBottom: 'var(--space-2xl)' }}>
-                  <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, rgba(201,168,76,0.6), rgba(201,168,76,0.1))' }} />
-                  <h3 style={{
-                    fontFamily: 'var(--font-body)',
-                    fontSize: '10px',
-                    fontWeight: 600,
-                    letterSpacing: '0.26em',
-                    textTransform: 'uppercase',
-                    color: 'rgba(201,168,76,0.85)',
-                    whiteSpace: 'nowrap',
-                    flexShrink: 0,
-                  }}>
-                    {cat.region}
-                  </h3>
-                  <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to left, rgba(201,168,76,0.6), rgba(201,168,76,0.1))' }} />
-                </div>
-
-                {/* Cuisine Cards Grid */}
-                <div className="cuisine-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1px', background: 'rgba(201,168,76,0.15)' }}>
-                  {cat.cuisines.map((cuisine) => (
-                    <div key={cuisine.name} className="cuisine-card" style={{
-                      background: '#1A1A1A',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0',
-                      overflow: 'hidden',
-                      position: 'relative',
-                      minHeight: '100px',
-                    }}>
-                      {/* Photo Thumbnail */}
-                      <div style={{
-                        width: '100px',
-                        minWidth: '100px',
-                        height: '100px',
-                        position: 'relative',
-                        overflow: 'hidden',
-                        flexShrink: 0,
-                      }}>
-                        <img
-                          src={cuisine.img}
-                          alt={cuisine.name}
-                          style={{
-                            width: '100%',
-                            height: '100%',
-                            objectFit: 'cover',
-                            display: 'block',
-                            filter: 'brightness(0.72) saturate(1.1)',
-                          }}
-                        />
-                        {/* Gradient overlay from photo into card */}
-                        <div style={{
-                          position: 'absolute',
-                          inset: 0,
-                          background: 'linear-gradient(to right, transparent 50%, #1A1A1A 100%)',
-                          pointerEvents: 'none',
-                        }} />
-                      </div>
-
-                      {/* Cuisine Name */}
-                      <div style={{ padding: '0 var(--space-lg)', flex: 1 }}>
-                        <h4 style={{
-                          fontFamily: 'var(--font-body)',
-                          fontSize: '14px',
-                          fontWeight: 600,
-                          color: '#FFFFFF',
-                          lineHeight: 1.4,
-                          letterSpacing: '0.03em',
-                        }}>
-                          {cuisine.name}
-                        </h4>
-                      </div>
-
-                      {/* Gold right accent line on hover — via CSS class */}
-                      <div className="cuisine-accent" style={{
-                        position: 'absolute',
-                        right: 0,
-                        top: 0,
-                        bottom: 0,
-                        width: '2px',
-                        background: 'rgba(201,168,76,0)',
-                        transition: 'background 0.3s ease',
-                      }} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
 
         {/* ── MENU DOWNLOAD LEAD MAGNET ── */}
         <section id="menu-download" className="responsive-section" style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
@@ -493,27 +244,19 @@ export default function MenuPage() {
         .cuisine-card:hover { background: #221010 !important; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.35), 0 0 0 1px rgba(201,168,76,0.55) !important; }
         .cuisine-card:hover .cuisine-accent { background: rgba(201,168,76,0.85) !important; }
         .cuisine-card:hover img { filter: brightness(0.9) saturate(1.25) !important; }
-        .live-card { transition: all 0.38s var(--ease-embassy) !important; }
-        .live-card:hover { border-color: var(--color-gold) !important; transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important; }
-        .live-card:hover .live-card-bg { filter: brightness(0.42) saturate(1.1) !important; }
+        .live-card { display: none; }
         
         @media (max-width: 1100px) {
           .live-grid { grid-template-columns: repeat(3, 1fr) !important; }
           .cuisine-grid { grid-template-columns: repeat(3, 1fr) !important; }
         }
         @media (max-width: 900px) { 
-          .cuisine-grid { grid-template-columns: repeat(2, 1fr) !important; } 
-          .live-grid { grid-template-columns: repeat(2, 1fr) !important; } 
           .philosophy-grid { grid-template-columns: 1fr !important; }
         }
         @media (max-width: 600px) { 
-          #menu-hero-content { padding: 0 var(--space-lg) !important; }
-          .cuisine-grid { grid-template-columns: repeat(2, 1fr) !important; } 
-          .live-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          .cuisine-grid { grid-template-columns: repeat(2, 1fr) !important; }
         }
         @media (max-width: 480px) {
-          .live-card { padding: var(--space-md) !important; min-height: 100px !important; }
-          .live-card h3 { font-size: 11px !important; }
           .cuisine-card { min-height: 70px !important; }
           .cuisine-card img { width: 60px !important; height: 60px !important; }
           .cuisine-card div[style*="width"] { width: 60px !important; min-width: 60px !important; height: 60px !important; }
