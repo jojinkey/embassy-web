@@ -189,7 +189,7 @@ export default function MenuFlipSection({ variant, extra }: MenuFlipSectionProps
           {isHomepage ? (
             <RotatingTitle />
           ) : (
-            <>{stations.length} <em>Culinary</em> Stations</>
+            <>Experiential <em>Culinary</em> Stations</>
           )}
         </h2>
         <p className="mfs-subtitle">

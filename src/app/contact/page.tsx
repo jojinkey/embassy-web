@@ -116,9 +116,9 @@ export default function ContactPage() {
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.12em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: '3px' }}>WhatsApp</span>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: '#25D366', fontWeight: 500 }}>Chat with us ↗</span>
                   </a>
-                  <a href="mailto:events@embassycatering.com" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none' }}>
+                  <a href="mailto:events@embassycatering.in" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none' }}>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.12em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: '3px' }}>Email</span>
-                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--color-primary)', fontWeight: 400 }}>events@embassycatering.com</span>
+                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--color-primary)', fontWeight: 400 }}>events@embassycatering.in</span>
                   </a>
                 </div>
               </div>
@@ -129,8 +129,8 @@ export default function ContactPage() {
                   Our Kitchen
                 </h3>
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'rgba(26,26,26,0.7)', lineHeight: 1.8 }}>
-                  C-27, Okhla Industrial Area<br />
-                  Phase 1, New Delhi — 110020
+                  D-100, Udyog Vihar, Phase -V<br />
+                  Gurgaon, Haryana — 122016
                 </p>
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'rgba(26,26,26,0.45)', marginTop: 'var(--space-md)', lineHeight: 1.7 }}>
                   Monday – Saturday<br />9:00 AM – 8:00 PM
@@ -178,7 +178,7 @@ export default function ContactPage() {
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.4746624996414!2d77.2687588761158!3d28.52543417572421!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce197febebb33%3A0xd9fbe665a7b44cff!2sThe%20Embassy%20Catering!5e0!3m2!1sen!2sin!4v1718460000000!5m2!1sen!2sin"
                 width="100%" height="100%"
                 style={{ border: 0 }} allowFullScreen loading="lazy"
-                title="The Embassy Catering Kitchen Location — Okhla Phase 1, New Delhi"
+                title="The Embassy Catering Kitchen Location — Udyog Vihar, Gurgaon"
               />
             </div>
           </div>

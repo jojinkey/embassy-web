@@ -123,63 +123,6 @@ export const MENU_STATIONS: MenuStation[] = [
     accompaniments: ['Sour Cream', 'Guacamole', 'Tomato Salsa', 'Monterey Jack Cheese', 'Salsa Fresca'],
   },
 
-  {
-    id: 'soup',
-    name: 'Soup & Broths',
-    tagline: 'Warm. Aromatic. Global classics.',
-    description:
-      'Comforting, aromatic soups served hot to awaken the palate. A balance of global and Indian classics, crafted for warmth and gentle indulgence.',
-    isLive: true,
-    theme: 'asian',
-    image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=800',
-    featured: false,
-    dishes: [
-      { name: 'Khao Suay Soup (Burmese)', isVeg: false, note: 'DIY counter — choose your accompaniments' },
-      { name: 'Tamater Dhaniya Ka Shorba', isVeg: true },
-    ],
-    accompaniments: ['Chicken', 'Boiled Egg', 'Lemon Wedge', 'Basil', 'Garlic Flakes', 'Noodles'],
-  },
-
-  {
-    id: 'seasonal-salad',
-    name: 'Seasonal Salad & Fresh Green',
-    tagline: 'Crisp. Vibrant. Refreshing.',
-    description:
-      'A refreshing medley of crisp greens, global salads, and herb-forward compositions. Designed to balance richer flavours with brightness, crunch, and natural freshness.',
-    isLive: false,
-    theme: 'fusion',
-    image: 'https://images.unsplash.com/photo-1621634892819-80f7874c96dd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8c2Vhc29uJTIwc2FsYWR8ZW58MHx8MHx8fDA%3D',
-    featured: false,
-    dishes: [
-      { name: 'Greek Feta Salad', isVeg: true, note: 'Bell pepper, feta cheese, onion rings, kalamata olive, olive oil, sea salt' },
-      { name: 'Green Papaya Salad (Sum Tham Thai)', isVeg: true, note: 'Shredded raw papaya, peanuts, cucumber, tomato & beans dressed with spicy tamarind glace' },
-      { name: 'Tomato, Corn, Asparagus & Bell Pepper in Herb Dressing', isVeg: true, note: 'Handpicked tomatoes, baby corns, tender asparagus, finished with oregano' },
-      { name: 'Fresh Garden Green Salad', isVeg: true, note: 'Hand picked fresh vegetable, properly lined on a platter' },
-      { name: 'Aloo Chana Chaat', isVeg: true, note: 'Cubes of potatoes, chickpeas, chopped onion, green chillies & tomatoes finished in tangy mint chutney' },
-    ],
-    accompaniments: ['Laccha Pyaz', 'Sirka Onion'],
-  },
-
-  {
-    id: 'papad-raita',
-    name: 'Papad & Raita Bar',
-    tagline: 'Crunchy. Cooling. Artisanal.',
-    description:
-      'Traditional Indian accompaniments presented in a refined format. Crunchy papads, artisanal pickles, and cooling raitas to complement robust main courses.',
-    isLive: false,
-    theme: 'indian',
-    image: 'https://media.istockphoto.com/id/1205798594/photo/papad.webp?a=1&b=1&s=612x612&w=0&k=20&c=NuEfzr-V5cpgUxZYAoVSOhcG8XSnxmYxyx7xAEdOQK0=',
-    featured: false,
-    dishes: [
-      { name: 'Plain Papad', isVeg: true },
-      { name: 'Rajasthani Masala Papad Cones', isVeg: true },
-      { name: 'Pappadam', isVeg: true },
-      { name: 'Fryums', isVeg: true },
-      { name: 'Buhrani Raita', isVeg: true, note: 'Garlic infused sweetened curd preparation' },
-      { name: 'Vegetable Raita', isVeg: true, note: 'Wholesome homestyle curd with fresh vegetables' },
-    ],
-    accompaniments: ['Achaar (Mirchi, Aam, Nimbu, Shalgam, Mix)'],
-  },
 
   {
     id: 'embassy-signature',

@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         type: 'enquiry',
-        text: `New web enquiry submitted from embassycatering.com — ${typeMap[eventType] ?? 'general'} catering request for ${guestNum} guests.`,
+        text: `New web enquiry submitted from embassycatering.in — ${typeMap[eventType] ?? 'general'} catering request for ${guestNum} guests.`,
         user: 'Web Portal',
         time: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
       }),

@@ -8,17 +8,31 @@ import { WHATSAPP_URL } from '@/lib/whatsapp';
 
 const NAV_LINKS = [
   { label: 'About Us', href: '/legacy' },
-  { label: 'Weddings', href: '/weddings' },
-  { label: 'Events', href: '/events' },
+  { 
+    label: 'Events', 
+    href: '/events',
+    dropdown: [
+      { label: 'Weddings', href: '/weddings' },
+      { label: 'Corporate Events', href: '/events/corporate' },
+      { label: 'Social Events', href: '/events/social' },
+      { label: 'All Events', href: '/events' },
+    ]
+  },
   { label: 'Menu', href: '/menu' },
-  { label: 'Corporate', href: '/events/corporate' },
+  { label: 'Gallery', href: '/gallery' },
 ];
 
 // Expanded links specifically for the mobile overlay
 const OVERLAY_LINKS = [
-  ...NAV_LINKS,
+  { label: 'About Us', href: '/legacy' },
+  { label: 'Weddings', href: '/weddings' },
+  { label: 'Events', href: '/events' },
+  { label: 'Menu', href: '/menu' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Blog', href: '/journal' },
   { label: 'Contact', href: '/contact' },
+  { label: 'Corporate Events', href: '/events/corporate' },
+  { label: 'Social Events', href: '/events/social' },
 ];
 
 export default function NavBar() {
@@ -110,27 +124,39 @@ export default function NavBar() {
           } as React.CSSProperties}
         >
           {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="nav-desktop-link type-nav"
-              style={{
-                color: 'var(--color-white)',
-                opacity: 0.92,
-                textDecoration: 'none',
-                transition: 'all var(--dur-hover) var(--ease-embassy)',
-              } as React.CSSProperties}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.opacity = '1';
-                e.currentTarget.style.transform = 'translateY(-2px)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.opacity = '0.92';
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
-            >
-              {link.label}
-            </Link>
+            <div key={link.label} className="nav-desktop-item" style={{ position: 'relative', height: '100%', display: 'flex', alignItems: 'center' }}>
+              <Link
+                href={link.href}
+                className="nav-desktop-link type-nav"
+                style={{
+                  color: 'var(--color-white)',
+                  opacity: 0.92,
+                  textDecoration: 'none',
+                  transition: 'all var(--dur-hover) var(--ease-embassy)',
+                  padding: '30px 0', // larger hover area for dropdown
+                } as React.CSSProperties}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.opacity = '1';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.opacity = '0.92';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                {link.label} {link.dropdown && <span style={{ fontSize: '10px', marginLeft: '4px' }}>▼</span>}
+              </Link>
+              
+              {link.dropdown && (
+                <div className="nav-dropdown">
+                  {link.dropdown.map(drop => (
+                    <Link key={drop.label} href={drop.href} className="nav-dropdown-link">
+                      {drop.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
 
           {/* CONTACT US CTA BUTTON */}
@@ -221,6 +247,47 @@ export default function NavBar() {
       <style
         dangerouslySetInnerHTML={{
           __html: `
+            .nav-dropdown {
+              position: absolute;
+              top: 60px;
+              left: 50%;
+              transform: translateX(-50%) translateY(10px);
+              background: rgba(255, 255, 255, 0.98);
+              backdrop-filter: blur(10px);
+              padding: 12px 0;
+              border-radius: 2px;
+              box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+              opacity: 0;
+              visibility: hidden;
+              transition: all 0.3s ease;
+              min-width: 220px;
+              display: flex;
+              flex-direction: column;
+              pointer-events: none;
+            }
+            .nav-desktop-item:hover .nav-dropdown {
+              opacity: 1;
+              visibility: visible;
+              transform: translateX(-50%) translateY(0);
+              pointer-events: auto;
+            }
+            .nav-dropdown-link {
+              color: var(--color-primary);
+              text-decoration: none;
+              padding: 12px 24px;
+              font-family: var(--font-body);
+              font-size: 11px;
+              letter-spacing: 0.16em;
+              text-transform: uppercase;
+              font-weight: 500;
+              transition: all 0.2s ease;
+              text-align: center;
+            }
+            .nav-dropdown-link:hover {
+              background: rgba(201,168,76,0.08);
+              color: #C9A84C;
+            }
+
             body[data-cta-docked="true"] .nav-links-group {
               justify-content: flex-end !important;
               padding-left: 0 !important;

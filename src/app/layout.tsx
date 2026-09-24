@@ -129,7 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         foundingDate: '1948',
         description: "Delhi NCR's original luxury caterer since 1948. Award-winning multi-cuisine catering for weddings, corporate events, diplomatic banquets, and private celebrations. Over 10 million guests served across 75+ years of heritage.",
         telephone: '+91-11-4123-4567',
-        email: 'events@embassycatering.com',
+        email: 'events@embassycatering.in',
         openingHoursSpecification: [
           {
             '@type': 'OpeningHoursSpecification',
@@ -160,10 +160,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         },
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'C-27, Okhla Industrial Area, Phase 1',
-          addressLocality: 'New Delhi',
-          addressRegion: 'Delhi',
-          postalCode: '110020',
+          streetAddress: 'D-100, Udyog Vihar, Phase -V',
+          addressLocality: 'Gurgaon',
+          addressRegion: 'Haryana',
+          postalCode: '122016',
           addressCountry: 'IN',
         },
         geo: {

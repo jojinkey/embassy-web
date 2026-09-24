@@ -97,8 +97,8 @@ export default function Moment07Departure() {
                 >
                   WhatsApp Enquiry
                 </a>
-                <a href="mailto:events@embassycatering.com" className="footer-link underline-draw" style={{ color: 'rgba(255, 255, 255, 0.9)' } as React.CSSProperties}>
-                  events@embassycatering.com
+                <a href="mailto:events@embassycatering.in" className="footer-link underline-draw" style={{ color: 'rgba(255, 255, 255, 0.9)' } as React.CSSProperties}>
+                  events@embassycatering.in
                 </a>
               </div>
             </address>
@@ -120,9 +120,9 @@ export default function Moment07Departure() {
                   lineHeight: 1.8 
                 } as React.CSSProperties}
               >
-                Okhla Phase 1
+                D-100, Udyog Vihar
                 <br />
-                New Delhi — 110020
+                Phase -V
                 <br />
                 <span style={{ display: 'block', marginTop: 'var(--space-sm)', color: 'rgba(255, 255, 255, 0.65)' } as React.CSSProperties}>
                   Monday to Saturday<br />9:00 AM — 8:00 PM
