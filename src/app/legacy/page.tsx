@@ -231,11 +231,11 @@ export default function LegacyPage() {
 
       <style dangerouslySetInnerHTML={{ __html: `
         .legacy-hero-section {
-          background-image: linear-gradient(rgba(26, 8, 9, 0.76) 0%, rgba(26, 8, 9, 0.7) 100%), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=70&w=800');
+          background-image: linear-gradient(rgba(26, 8, 9, 0.72) 0%, rgba(26, 8, 9, 0.65) 100%), url('/about/about-hero.jpg');
         }
         @media (min-width: 768px) {
           .legacy-hero-section {
-            background-image: linear-gradient(rgba(26, 8, 9, 0.76) 0%, rgba(26, 8, 9, 0.7) 100%), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1920');
+            background-image: linear-gradient(rgba(26, 8, 9, 0.72) 0%, rgba(26, 8, 9, 0.65) 100%), url('/about/about-hero.jpg');
           }
         }
         .heritage-photos { position: relative; min-height: 560px; }

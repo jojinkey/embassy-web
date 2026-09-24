@@ -8,6 +8,7 @@ import MenuDownloadCapture from '@/components/lead/MenuDownloadCapture';
 import ButtonPrimary from '@/components/primitives/ButtonPrimary';
 import ButtonSecondary from '@/components/primitives/ButtonSecondary';
 import MenuFlipSection from '@/components/shared/MenuFlipSection';
+import MenuPackagesSection from '@/components/shared/MenuPackagesSection';
 
 export const metadata: Metadata = {
   title: 'Menu | 6,000+ Dishes Across 50+ Cuisines | The Embassy Catering',
@@ -198,7 +199,13 @@ export default function MenuPage() {
         <section id="menu-download" className="responsive-section" style={{ background: '#FFFFFF', padding: 'var(--space-5xl) var(--space-xl)' }}>
           <div style={{ maxWidth: '680px', margin: '0 auto', textAlign: 'center' }}>
             <ScriptEyebrow text="The Menu Compendium" color="var(--color-primary)" />
-            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 4vw, 56px)', fontWeight: 600, color: 'var(--color-primary)', lineHeight: 1.1, margin: 'var(--space-lg) 0 var(--space-md)' }}>
+          </div>
+
+          {/* ── EVENT PACKAGES ── */}
+          <MenuPackagesSection />
+
+          <div style={{ maxWidth: '680px', margin: '0 auto', textAlign: 'center' }}>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 4vw, 56px)', fontWeight: 600, color: 'var(--color-primary)', lineHeight: 1.1, margin: '0 0 var(--space-md)' }}>
               Receive the Full Menu.
             </h2>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: '15px', color: 'rgba(26,26,26,0.6)', lineHeight: 1.75, marginBottom: 'var(--space-3xl)' }}>

@@ -354,3 +354,43 @@ export const FEATURED_STATIONS = MENU_STATIONS.filter((s) => s.featured);
 
 // All stations for the full menu page
 export const ALL_STATIONS = MENU_STATIONS;
+
+export interface MenuPackage {
+  id: string;
+  title: string;
+  eventType: 'wedding' | 'corporate' | 'social';
+  description: string;
+  image: string;
+  suggestedStations: string[];
+  guestSize: string;
+}
+
+export const MENU_PACKAGES: MenuPackage[] = [
+  {
+    id: 'grand-wedding',
+    title: 'The Grand Embassy Wedding',
+    eventType: 'wedding',
+    description: 'An opulent culinary experience featuring our most celebrated live counters, a sprawling Indian feast, and theatrical desserts, designed for grand celebrations.',
+    image: '', // Placeholder
+    suggestedStations: ['hors-doeuvres', 'teppanyaki', 'asian', 'modern-indian-chaat'],
+    guestSize: '500+ Guests',
+  },
+  {
+    id: 'corporate-gala',
+    title: 'Executive Corporate Gala',
+    eventType: 'corporate',
+    description: 'Sophisticated global flavours, elegant pass-arounds, and seamless service designed to impress partners and celebrate milestones.',
+    image: '', // Placeholder
+    suggestedStations: ['hors-doeuvres', 'european', 'sushi-bar', 'artisanal-cheese'],
+    guestSize: '100 - 500 Guests',
+  },
+  {
+    id: 'social-soiree',
+    title: 'Intimate Social Soirée',
+    eventType: 'social',
+    description: 'A curated selection of interactive food stations and crowd-favourite dishes, perfect for anniversaries, birthdays, and private gatherings.',
+    image: '', // Placeholder
+    suggestedStations: ['asian', 'mexican', 'indian-street-food', 'dessert'],
+    guestSize: '50 - 200 Guests',
+  }
+];
