@@ -3,16 +3,17 @@ import type { Metadata } from 'next';
 import NavBar from '@/components/primitives/NavBar';
 import Hero from '@/components/Homepage/Hero'; // Corrected import to match our optimized Moment 01 file
 import TrustedByMarquee from '@/components/Homepage/TrustedByMarquee';
-import Moment02Whisper from '@/components/Homepage/Moment02Whisper';
-import Moment03Mastery from '@/components/Homepage/Moment03Mastery';
-import Moment04Scale from '@/components/Homepage/Moment04scale';
-import MenuFlipSection from '@/components/shared/MenuFlipSection';
+import dynamic from 'next/dynamic';
 
-import Moment05Evidence from '@/components/Homepage/Moment05evidence';
-import Moment06Invitation from '@/components/Homepage/Moment06invitation';
-import Moment07Departure from '@/components/Homepage/Moment07departure';
-import CursorSpotlight from '@/components/ui/CursorSpotlight';
-import WhatsappButton from '@/components/ui/WhatsappButton';
+const Moment02Whisper = dynamic(() => import('@/components/Homepage/Moment02Whisper'), { ssr: true });
+const Moment03Mastery = dynamic(() => import('@/components/Homepage/Moment03Mastery'), { ssr: true });
+const Moment04Scale = dynamic(() => import('@/components/Homepage/Moment04scale'), { ssr: true });
+const MenuFlipSection = dynamic(() => import('@/components/shared/MenuFlipSection'), { ssr: true });
+const Moment05Evidence = dynamic(() => import('@/components/Homepage/Moment05evidence'), { ssr: true });
+const Moment06Invitation = dynamic(() => import('@/components/Homepage/Moment06invitation'), { ssr: true });
+const Moment07Departure = dynamic(() => import('@/components/Homepage/Moment07departure'), { ssr: true });
+const CursorSpotlight = dynamic(() => import('@/components/ui/CursorSpotlight'));
+const WhatsappButton = dynamic(() => import('@/components/ui/WhatsappButton'));
 
 export const metadata: Metadata = {
   title: 'The Embassy Catering — Every Celebration Carries a Legacy | Since 1948',

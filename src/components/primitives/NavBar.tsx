@@ -22,17 +22,29 @@ const NAV_LINKS = [
   { label: 'Gallery', href: '/gallery' },
 ];
 
+type NavLinkType = {
+  label: string;
+  href: string;
+  dropdown?: { label: string; href: string }[];
+};
+
 // Expanded links specifically for the mobile overlay
-const OVERLAY_LINKS = [
+const OVERLAY_LINKS: NavLinkType[] = [
   { label: 'About Us', href: '/legacy' },
-  { label: 'Weddings', href: '/weddings' },
-  { label: 'Events', href: '/events' },
+  { 
+    label: 'Events', 
+    href: '/events',
+    dropdown: [
+      { label: 'Weddings', href: '/weddings' },
+      { label: 'Corporate Events', href: '/events/corporate' },
+      { label: 'Social Events', href: '/events/social' },
+      { label: 'All Events', href: '/events' },
+    ]
+  },
   { label: 'Menu', href: '/menu' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Blog', href: '/journal' },
   { label: 'Contact', href: '/contact' },
-  { label: 'Corporate Events', href: '/events/corporate' },
-  { label: 'Social Events', href: '/events/social' },
 ];
 
 export default function NavBar() {
@@ -346,6 +358,17 @@ export default function NavBar() {
               20% { left: 200%; }
               100% { left: 200%; }
             }
+
+            @keyframes dropdownFadeIn {
+              from {
+                opacity: 0;
+                transform: translateY(-10px);
+              }
+              to {
+                opacity: 1;
+                transform: translateY(0);
+              }
+            }
           `,
         }}
       />
@@ -361,9 +384,16 @@ function NavOverlay({
 }: {
   open: boolean;
   onClose: () => void;
-  links: { label: string; href: string }[];
+  links: NavLinkType[];
   pathname: string;
 }) {
+  const [expandedDropdown, setExpandedDropdown] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) {
+      setTimeout(() => setExpandedDropdown(null), 500);
+    }
+  }, [open]);
   return (
     <div
       style={{
@@ -408,23 +438,85 @@ function NavOverlay({
       </button>
 
       {links.map((link, i) => (
-        <Link
+        <div 
           key={link.href}
-          href={link.href}
-          onClick={onClose}
           style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(36px, 10vw, 48px)',
-            fontWeight: link.href === pathname ? 700 : 400,
-            color: link.href === pathname ? 'var(--color-white)' : 'rgba(255,255,255,0.85)',
-            textDecoration: 'none',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
             opacity: open ? 1 : 0,
-            transform: open ? 'translateY(0)' : 'translateY(24px)', // Slide entrance animation
+            transform: open ? 'translateY(0)' : 'translateY(24px)',
             transition: `all 0.6s var(--ease-embassy) ${open ? 0.2 + i * 0.08 : 0}s`,
-          } as React.CSSProperties}
+          }}
         >
-          {link.label}
-        </Link>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <Link
+              href={link.href}
+              onClick={onClose}
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(36px, 10vw, 48px)',
+                fontWeight: link.href === pathname ? 700 : 400,
+                color: link.href === pathname ? 'var(--color-white)' : 'rgba(255,255,255,0.85)',
+                textDecoration: 'none',
+              }}
+            >
+              {link.label}
+            </Link>
+            {link.dropdown && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setExpandedDropdown(expandedDropdown === link.label ? null : link.label);
+                }}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'rgba(255,255,255,0.85)',
+                  fontSize: '20px',
+                  padding: '10px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  transform: expandedDropdown === link.label ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.3s ease',
+                }}
+              >
+                ▼
+              </button>
+            )}
+          </div>
+          
+          {link.dropdown && expandedDropdown === link.label && (
+            <div style={{ 
+              display: 'flex', 
+              flexDirection: 'column', 
+              alignItems: 'center', 
+              gap: '16px', 
+              marginTop: '20px',
+              animation: 'dropdownFadeIn 0.3s ease forwards',
+            }}>
+              {link.dropdown.map((drop) => (
+                <Link
+                  key={drop.href}
+                  href={drop.href}
+                  onClick={onClose}
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontSize: 'clamp(24px, 6vw, 32px)',
+                    fontWeight: drop.href === pathname ? 700 : 400,
+                    color: drop.href === pathname ? 'var(--color-white)' : 'rgba(255,255,255,0.6)',
+                    textDecoration: 'none',
+                    transition: 'color 0.2s ease',
+                  }}
+                >
+                  {drop.label}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
       ))}
 
       {/* MOBILE WHATSAPP CTA */}

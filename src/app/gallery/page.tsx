@@ -127,7 +127,6 @@ function GalleryCard({ item, index }: { item: GalleryItem; index: number }) {
         gridColumn: isWide ? 'span 2' : 'span 1',
         gridRow: isTall ? 'span 2' : 'span 1',
         opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(28px)',
         transition: `opacity 0.7s ease ${index * 0.07}s, transform 0.7s ease ${index * 0.07}s`,
         position: 'relative',
         borderRadius: '4px',
