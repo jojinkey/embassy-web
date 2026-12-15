@@ -7,6 +7,27 @@ import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import Link from 'next/link';
 import { EMBASSY_OUTLETS, SIGNATURES, CUISINES, RESERVE_NOTE, GROUP_NAME } from '@/lib/restaurants';
 
+/**
+ * The signatures that have photography, and only those whose picture and name
+ * agree. The other four are named in the line beneath rather than shown with a
+ * picture that is not theirs. Both pictures here come from the same styled set
+ * (their own room, red placemat, typewriter) so the row reads as one shoot.
+ */
+const SIGNATURE_PHOTOS = [
+  {
+    name: 'Tandoori Chicken',
+    src: '/restaurants/signatures/tandoori-chicken.jpg',
+    alt: 'Tandoori chicken on a plate at The Embassy, with mint chutney and pickled onion',
+  },
+  {
+    name: 'Seekh Kebab',
+    src: '/restaurants/signatures/rampuri-seekh-kebab.jpg',
+    alt: 'Rampuri seekh kebab on a plate at The Embassy, with mint chutney and pickled onion',
+  },
+];
+
+const PHOTOGRAPHED = new Set(SIGNATURE_PHOTOS.map((dish) => dish.name));
+
 export const metadata: Metadata = {
   title: 'The Embassy Restaurant Since 1948 | Connaught Place, Vasant Kunj, Elan Epic',
   description:
@@ -283,11 +304,24 @@ export default function EmbassyRestaurantPage() {
 
             <div className="rest-kitchen">
               <p className="type-eyebrow rest-kitchen-label">Signatures</p>
-              <ul className="rest-signatures">
-                {SIGNATURES.map((dish) => (
-                  <li key={dish}>{dish}</li>
+              <div className="rest-signature-row">
+                {SIGNATURE_PHOTOS.map((dish) => (
+                  <figure key={dish.name} className="rest-signature-card">
+                    <img
+                      src={dish.src}
+                      alt={dish.alt}
+                      width={1000}
+                      height={1000}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption className="rest-signature-name">{dish.name}</figcaption>
+                  </figure>
                 ))}
-              </ul>
+              </div>
+              <p className="rest-signature-line">
+                Also on the card: {SIGNATURES.filter((dish) => !PHOTOGRAPHED.has(dish)).join(', ')}.
+              </p>
 
               <div className="rest-kitchen-foot">
                 <p className="type-eyebrow rest-kitchen-label">The card covers</p>
@@ -545,6 +579,36 @@ export default function EmbassyRestaurantPage() {
           color: rgba(26, 26, 26, 0.65);
           margin-bottom: var(--space-lg);
         }
+        .rest-signature-row {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: var(--space-xl);
+        }
+        .rest-signature-card { margin: 0; }
+        .rest-signature-card img {
+          display: block;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 1 / 1;
+          object-fit: cover;
+        }
+        .rest-signature-name {
+          font-family: var(--font-display);
+          font-size: clamp(20px, 1.7vw, 26px);
+          font-weight: 400;
+          color: var(--color-text-dark);
+          padding: var(--space-md) 0 var(--space-sm);
+          border-bottom: 1px solid rgba(26, 26, 26, 0.12);
+        }
+        .rest-signature-line {
+          font-family: var(--font-body);
+          font-size: 14px;
+          line-height: 1.9;
+          letter-spacing: 0.04em;
+          color: rgba(26, 26, 26, 0.7);
+          margin-top: var(--space-lg);
+          max-width: 60ch;
+        }
         .rest-signatures {
           list-style: none;
           display: grid;
@@ -604,6 +668,7 @@ export default function EmbassyRestaurantPage() {
         @media (max-width: 600px) {
           .rest-hero-title { font-size: clamp(48px, 14vw, 72px); }
           .rest-signatures { grid-template-columns: 1fr; }
+          .rest-signature-row { grid-template-columns: 1fr; max-width: 420px; }
           .rest-hero {
             flex-direction: column;
             justify-content: flex-end;
