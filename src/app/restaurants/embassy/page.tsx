@@ -5,7 +5,7 @@ import Moment07Departure from '@/components/Homepage/Moment07departure';
 import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import Link from 'next/link';
-import { EMBASSY_OUTLETS, SIGNATURES, CUISINES, RESERVE_NOTE, GROUP_NAME, SHOW_UNCLEARED_PHOTOS, VK_GALLERY } from '@/lib/restaurants';
+import { EMBASSY_OUTLETS, SIGNATURES, CUISINES, RESERVE_NOTE, GROUP_NAME, SHOW_UNCLEARED_PHOTOS, VK_GALLERY, CP_GALLERY } from '@/lib/restaurants';
 
 /**
  * The signatures that have photography, and only those whose picture and name
@@ -142,6 +142,52 @@ const directionsUrl = (address: string[]) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `The Embassy Restaurant, ${address.join(', ')}`
   )}`;
+
+/**
+ * A room's interior photographs. Preview only: rendered behind
+ * SHOW_UNCLEARED_PHOTOS, because none of these files has a confirmed licence yet.
+ */
+function RoomGallery({
+  eyebrow,
+  heading,
+  lead,
+  shots,
+}: {
+  eyebrow: string;
+  heading: string;
+  lead?: { src: string; alt: string; width: number; height: number };
+  shots: { src: string; alt: string }[];
+}) {
+  return (
+    <div className="rest-gallery">
+      <div className="rest-gallery-head">
+        <ScriptEyebrow text={eyebrow} color="var(--color-primary)" />
+        <h2
+          className="type-h2"
+          style={{ color: 'var(--color-text-dark)', fontWeight: 400, textWrap: 'balance' } as React.CSSProperties}
+        >
+          {heading}
+        </h2>
+      </div>
+
+      {lead && (
+        <figure className="rest-gallery-lead">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} loading="lazy" />
+        </figure>
+      )}
+
+      <div className="rest-gallery-grid">
+        {shots.map((shot) => (
+          <figure key={shot.src} className="rest-gallery-shot">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={shot.src} alt={shot.alt} width={1200} height={800} loading="lazy" />
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function EmbassyRestaurantPage() {
   return (
@@ -286,37 +332,19 @@ export default function EmbassyRestaurantPage() {
             </div>
 
             {SHOW_UNCLEARED_PHOTOS && (
-              <div className="rest-vk">
-                <div className="rest-vk-head">
-                  <ScriptEyebrow text="Inside Vasant Kunj" color="var(--color-primary)" />
-                  <h2
-                    className="type-h2"
-                    style={{ color: 'var(--color-text-dark)', fontWeight: 400, textWrap: 'balance' } as React.CSSProperties}
-                  >
-                    Forty-five covers inside, thirty-five more on the terrace.
-                  </h2>
-                </div>
-
-                <figure className="rest-vk-lead">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={VK_GALLERY.lead.src}
-                    alt={VK_GALLERY.lead.alt}
-                    width={VK_GALLERY.lead.width}
-                    height={VK_GALLERY.lead.height}
-                    loading="lazy"
-                  />
-                </figure>
-
-                <div className="rest-vk-grid">
-                  {VK_GALLERY.shots.map((shot) => (
-                    <figure key={shot.src} className="rest-vk-shot">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={shot.src} alt={shot.alt} width={1200} height={800} loading="lazy" />
-                    </figure>
-                  ))}
-                </div>
-              </div>
+              <>
+                <RoomGallery
+                  eyebrow="Inside Connaught Place"
+                  heading="The room the house was built on."
+                  shots={CP_GALLERY.shots}
+                />
+                <RoomGallery
+                  eyebrow="Inside Vasant Kunj"
+                  heading="Forty-five covers inside, thirty-five more on the terrace."
+                  lead={VK_GALLERY.lead}
+                  shots={VK_GALLERY.shots}
+                />
+              </>
             )}
 
             <p className="type-caption" style={{ color: 'rgba(26, 26, 26, 0.65)', textAlign: 'center', marginTop: 'var(--space-2xl)' }}>
@@ -674,31 +702,31 @@ export default function EmbassyRestaurantPage() {
         }
 
         /* ── VASANT KUNJ GALLERY (preview only, behind NEXT_PUBLIC_SHOW_UNCLEARED_PHOTOS) ── */
-        .rest-vk { margin-top: var(--space-5xl); }
-        .rest-vk-head { text-align: center; margin-bottom: var(--space-2xl); }
-        .rest-vk-lead {
+        .rest-gallery { margin-top: var(--space-5xl); }
+        .rest-gallery-head { text-align: center; margin-bottom: var(--space-2xl); }
+        .rest-gallery-lead {
           margin: 0 0 var(--space-md);
           overflow: hidden;
           border: 1px solid rgba(201, 168, 76, 0.2);
         }
-        .rest-vk-lead img {
+        .rest-gallery-lead img {
           display: block;
           width: 100%;
           height: auto;
           aspect-ratio: 1800 / 760;
           object-fit: cover;
         }
-        .rest-vk-grid {
+        .rest-gallery-grid {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
           gap: var(--space-md);
         }
-        .rest-vk-shot {
+        .rest-gallery-shot {
           margin: 0;
           overflow: hidden;
           border: 1px solid rgba(201, 168, 76, 0.2);
         }
-        .rest-vk-shot img {
+        .rest-gallery-shot img {
           display: block;
           width: 100%;
           height: auto;
@@ -722,7 +750,7 @@ export default function EmbassyRestaurantPage() {
 
         @media (max-width: 1024px) {
           .rest-rooms-grid { grid-template-columns: 1fr; gap: var(--space-2xl); }
-          .rest-vk-grid { grid-template-columns: repeat(2, 1fr); }
+          .rest-gallery-grid { grid-template-columns: repeat(2, 1fr); }
           .rest-room { max-width: 560px; margin: 0 auto; width: 100%; }
         }
         @media (max-width: 900px) {
@@ -734,8 +762,8 @@ export default function EmbassyRestaurantPage() {
           .rest-signatures { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 600px) {
-          .rest-vk-lead img { aspect-ratio: 4 / 3; }
-          .rest-vk { margin-top: var(--space-4xl); }
+          .rest-gallery-lead img { aspect-ratio: 4 / 3; }
+          .rest-gallery { margin-top: var(--space-4xl); }
           .rest-hero-title { font-size: clamp(48px, 14vw, 72px); }
           .rest-signatures { grid-template-columns: 1fr; }
           .rest-signature-row { grid-template-columns: 1fr; max-width: 420px; }

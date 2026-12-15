@@ -91,6 +91,27 @@ export const EMBASSY_OUTLETS: Outlet[] = [
  */
 export const SHOW_UNCLEARED_PHOTOS = process.env.NEXT_PUBLIC_SHOW_UNCLEARED_PHOTOS === '1';
 
+export const CP_GALLERY = {
+  shots: [
+    {
+      src: '/restaurants/connaught-place/cp-dining-arches.jpg',
+      alt: 'The dining room at Connaught Place, with arched windows, a red ceiling and lattice screens',
+    },
+    {
+      src: '/restaurants/connaught-place/cp-dining-room.jpg',
+      alt: 'A long row of laid tables along the windows at Connaught Place',
+    },
+    {
+      src: '/restaurants/connaught-place/cp-tables.jpg',
+      alt: 'Red banquettes and laid tables at Connaught Place',
+    },
+    {
+      src: '/restaurants/connaught-place/cp-window-tables.jpg',
+      alt: 'The colonnade dining room at Connaught Place, with the columns lit and tables full',
+    },
+  ],
+};
+
 export const VK_GALLERY = {
   lead: {
     src: '/restaurants/vasant-kunj/vk-lead.jpg',
