@@ -225,6 +225,19 @@ export default function Hero() {
           <ScriptEyebrow text="Est. 1948" animate color="var(--color-gold, #C9A84C)" />
         </div>
 
+        {/* TITLE — the page's h1. The wrapper reproduces the flex column the two
+            lines sat in before, so nothing moves. */}
+        <h1
+          style={{
+            margin: 0,
+            padding: 0,
+            font: 'inherit',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            width: '100%',
+          }}
+        >
         {/* LINE 1 */}
         <div
           ref={line1Ref}
@@ -274,6 +287,8 @@ export default function Hero() {
             Carries a Legacy!
           </div>
         </div>
+
+        </h1>
 
         {/* TAGLINE */}
         <div
