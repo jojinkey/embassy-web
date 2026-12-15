@@ -195,8 +195,10 @@ export default function RestaurantsPage() {
                   className={`rest-card rest-card--out rest-card--${r.variant}`}
                   style={
                     {
-                      '--accent': r.accent,
-                      '--accent-soft': r.accentSoft,
+                      '--ground': r.ground,
+                      '--ink': r.ink,
+                      '--ink-soft': r.inkSoft,
+                      '--rule': r.rule,
                     } as React.CSSProperties
                   }
                 >
@@ -205,10 +207,8 @@ export default function RestaurantsPage() {
                     <img src={r.image} alt={r.imageAlt} loading="lazy" />
                   </div>
                   <span className="rest-lockup">
-                    <span className="rest-plate">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={r.logo} alt="" loading="lazy" />
-                    </span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={r.logo} alt="" loading="lazy" />
                   </span>
                   <p className="type-eyebrow rest-card-eyebrow">{r.location}</p>
                   <h3 className="type-h3 rest-card-name">{r.name}</h3>
@@ -364,65 +364,59 @@ export default function RestaurantsPage() {
         .rest-card-link:hover { border-color: var(--color-primary); letter-spacing: 0.3em; }
 
         /* ── OUTBOUND BRAND CARDS (Kampai, Basque) ───────────────────────
-           Each brand keeps its own accent, sampled from its own stylesheet.
-           The accent reaches only the eyebrow, the hairline and the CTA. */
+           These two are sister brands that live elsewhere: the whole card is
+           dressed in the brand's own ground and type, so the pair reads as a
+           separate row, not as two more Embassy rooms. */
         .rest-card--out {
           text-decoration: none;
           color: inherit;
           cursor: pointer;
+          background: var(--ground);
+          border-color: var(--ground);
+        }
+        .rest-card--out:hover {
+          border-color: var(--rule);
+          box-shadow: 0 18px 44px rgba(20, 33, 61, 0.22);
+        }
+        .rest-card--out:focus-visible {
+          outline: 2px solid var(--ink);
+          outline-offset: 3px;
         }
         .rest-card--out .rest-card-photo {
           aspect-ratio: 16 / 9;
+          border: 1px solid var(--rule);
         }
         .rest-card--out .rest-card-photo img {
           width: 100%;
           height: 100%;
           object-fit: cover;
         }
-        .rest-card--out:hover {
-          border-color: var(--accent);
-          box-shadow: 0 16px 40px rgba(26, 26, 26, 0.12);
-        }
-        .rest-card--out:focus-visible {
-          outline: 2px solid var(--accent);
-          outline-offset: 3px;
-        }
         .rest-lockup {
           display: flex;
           align-items: center;
           min-height: 110px;
-          margin-bottom: var(--space-lg);
         }
-        .rest-plate {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          background: var(--accent);
-        }
-        .rest-plate img {
+        .rest-lockup img {
           display: block;
           width: 100%;
-          height: 100%;
-          object-fit: contain;
+          max-width: 148px;
+          height: auto;
         }
         .rest-card-eyebrow {
-          color: var(--accent);
-          margin-bottom: var(--space-sm);
+          color: var(--ink-soft);
         }
         .rest-card-name {
-          color: var(--color-text-dark);
+          color: var(--ink);
           font-weight: 400;
-          margin-bottom: var(--space-sm);
         }
         .rest-card-desc {
-          color: rgba(26, 26, 26, 0.68);
+          color: var(--ink-soft);
           font-size: 15px;
         }
         .rest-card-cta {
           margin-top: auto;
-          padding-top: var(--space-lg);
-          border-top: 1px solid var(--accent-soft);
-          color: var(--accent);
+          border-top: 1px solid var(--rule);
+          color: var(--ink);
           display: flex;
           align-items: center;
           justify-content: space-between;
@@ -430,7 +424,7 @@ export default function RestaurantsPage() {
           transition: border-color var(--dur-hover) var(--ease-embassy), letter-spacing var(--dur-hover) var(--ease-embassy);
         }
         .rest-card--out:hover .rest-card-cta {
-          border-top-color: var(--accent);
+          border-top-color: var(--ink-soft);
           letter-spacing: 0.24em;
         }
         .rest-card-cta-mark {
@@ -438,41 +432,60 @@ export default function RestaurantsPage() {
           line-height: 1;
         }
 
-        /* Kampai — restrained: a square seal, tight rule, room to breathe. */
+        /* Kampai — dense and precise: tight rhythm, one rule, no ornament. */
         .rest-card--kampai {
           padding: var(--space-xl);
         }
-        .rest-card--kampai .rest-plate {
-          width: 150px;
-          height: 110px;
-          padding: 10px;
+        .rest-card--kampai .rest-card-photo {
+          margin-bottom: var(--space-2xl);
+        }
+        .rest-card--kampai .rest-lockup {
+          margin-bottom: var(--space-xl);
         }
         .rest-card--kampai .rest-card-eyebrow {
-          letter-spacing: 0.34em;
+          letter-spacing: 0.32em;
+          margin-bottom: var(--space-md);
+        }
+        .rest-card--kampai .rest-card-name {
+          margin-bottom: var(--space-md);
         }
         .rest-card--kampai .rest-card-desc {
-          max-width: 34ch;
-          line-height: 1.8;
+          line-height: 1.75;
+          margin-bottom: var(--space-xl);
+        }
+        .rest-card--kampai .rest-card-cta {
+          padding-top: var(--space-lg);
+        }
+        .rest-card--kampai .rest-lockup img {
+          max-width: 190px;
         }
 
-        /* Basque — garden: a wider band, softer ground, looser leading. */
+        /* Basque — open and soft: wide margins, looser leading, warm light. */
         .rest-card--basque {
-          background: #F8FAF9;
-          padding: var(--space-lg) var(--space-lg) var(--space-xl);
+          padding: var(--space-2xl);
         }
-        .rest-card--basque .rest-plate {
-          height: 60px;
-          padding: 0 var(--space-lg);
+        .rest-card--basque .rest-card-photo {
+          margin-bottom: var(--space-3xl);
         }
-        .rest-card--basque .rest-plate img {
-          width: 148px;
-          height: auto;
+        .rest-card--basque .rest-lockup {
+          margin-bottom: var(--space-2xl);
+        }
+        .rest-card--basque .rest-lockup img {
+          max-width: 168px;
+        }
+        .rest-card--basque .rest-card-eyebrow {
+          letter-spacing: 0.26em;
+          margin-bottom: var(--space-lg);
+        }
+        .rest-card--basque .rest-card-name {
+          margin-bottom: var(--space-lg);
         }
         .rest-card--basque .rest-card-desc {
-          line-height: 1.9;
+          line-height: 2;
+          margin-bottom: var(--space-2xl);
         }
         .rest-card--basque .rest-card-cta {
-          letter-spacing: 0.22em;
+          padding-top: var(--space-xl);
         }
 
         .rest-cta {

@@ -75,13 +75,22 @@ export const EMBASSY_OUTLETS: Outlet[] = [
 
 /**
  * The group's other dining rooms. Each is its own brand with its own website, so
- * these cards are outbound doors rather than pages on this site.
+ * these cards are outbound doors rather than pages on this site, and each card is
+ * dressed in the brand's own colours.
  *
- * Accent colours are sampled from each brand's own live stylesheet (read 16 Dec 2026):
- * - Kampai  https://kampai.in/assets/index-9EyuNiR1.css  →  --ink / --navy: #14213D
- *   (their --gold is #F2A516; not used for text, it measures 2.07:1 on white)
- * - Basque  https://basquedehradun.com/assets/index-DRUBeQbC.css  →  --basque-green: #1F4C42
- * Contrast on white: #14213D 15.97:1, #1F4C42 9.67:1 — both clear 4.5:1 for the CTA label.
+ * Colours are sampled from each brand's own live stylesheet (read 16 Dec 2026):
+ * - Kampai  https://kampai.in/assets/index-9EyuNiR1.css
+ *     ground  #14213D  (--ink / --navy)
+ *     type    #FDF4DC  (--cream)
+ *     (their --gold #F2A516 measures 2.07:1 on white; it is not used for text)
+ * - Basque  https://basquedehradun.com/assets/index-DRUBeQbC.css
+ *     ground  #1F4C42  (--basque-green)
+ *     type    #F8EBCB  (--beige)
+ *
+ * Contrast, measured on the card grounds:
+ *   #FDF4DC on #14213D = 14.57:1;  the muted cream used for the body = 9.35:1
+ *   #F8EBCB on #1F4C42 =  8.17:1;  the muted beige used for the body = 6.07:1
+ * Every text element clears 4.5:1.
  */
 export const GROUP_ROOMS = [
   {
@@ -94,8 +103,10 @@ export const GROUP_ROOMS = [
     desc: "Kampai, Delhi's modern Japanese restaurant, offers a contemporary take on traditional Japanese cuisine.",
     href: 'https://kampai.in/',
     cta: 'Visit kampai.in',
-    accent: '#14213D',
-    accentSoft: 'rgba(20, 33, 61, 0.18)',
+    ground: '#14213D',
+    ink: '#FDF4DC',
+    inkSoft: 'rgba(253, 244, 220, 0.78)',
+    rule: 'rgba(253, 244, 220, 0.26)',
   },
   {
     name: 'Basque',
@@ -107,8 +118,10 @@ export const GROUP_ROOMS = [
     desc: "Set in Dehradun's scenic valley, Basque blends Italian, Asian and Indian cuisine with dining, events and entertainment.",
     href: 'https://basquedehradun.com/',
     cta: 'Visit basquedehradun.com',
-    accent: '#1F4C42',
-    accentSoft: 'rgba(31, 76, 66, 0.18)',
+    ground: '#1F4C42',
+    ink: '#F8EBCB',
+    inkSoft: 'rgba(248, 235, 203, 0.82)',
+    rule: 'rgba(248, 235, 203, 0.3)',
   },
 ];
 
