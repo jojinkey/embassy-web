@@ -18,6 +18,7 @@ const NAV_LINKS = [
       { label: 'All Events', href: '/events' },
     ]
   },
+  { label: 'Restaurants', href: '/restaurants' },
   { label: 'Menu', href: '/menu' },
   { label: 'Gallery', href: '/gallery' },
 ];
@@ -41,6 +42,7 @@ const OVERLAY_LINKS: NavLinkType[] = [
       { label: 'All Events', href: '/events' },
     ]
   },
+  { label: 'Restaurants', href: '/restaurants' },
   { label: 'Menu', href: '/menu' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Blog', href: '/journal' },
