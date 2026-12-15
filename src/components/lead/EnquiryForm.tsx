@@ -318,10 +318,14 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
 
         @media (max-width: 600px) {
           .enquiry-container { padding: var(--space-md) !important; }
-          .form-tabs { 
-            gap: 8px !important; 
-            margin-bottom: var(--space-xl) !important; 
-            justify-content: space-between;
+          /* Three tabs at this width do not fit one row. Wrap them instead of
+             scrolling: every label stays visible and the page never scrolls sideways. */
+          .form-tabs {
+            gap: 8px 14px !important;
+            margin-bottom: var(--space-xl) !important;
+            justify-content: flex-start !important;
+            flex-wrap: wrap !important;
+            overflow: visible !important;
           }
           .form-tab-btn { 
             font-size: 10px !important; 

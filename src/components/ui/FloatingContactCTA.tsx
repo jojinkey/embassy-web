@@ -34,7 +34,7 @@ export default function FloatingContactCTA() {
       <motion.button
         key={docked ? 'docked' : 'floating'}
         className={`fcta glass-btn ${docked ? 'fcta--docked' : ''}`}
-        data-tone="light"
+        data-tone={docked ? 'bar' : 'light'}
         initial={docked ? { y: -30, x: '-50%', opacity: 0 } : { y: 100, opacity: 0, scale: 0.8 }}
         animate={docked ? { y: 0, x: '-50%', opacity: 1 } : { y: 0, opacity: 1, scale: 1 }}
         transition={{
@@ -52,7 +52,10 @@ export default function FloatingContactCTA() {
       <LeadCaptureModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
       <style dangerouslySetInnerHTML={{ __html: `
-        .fcta {
+        /* The glass layer's base rule sets position:relative on every .glass-btn,
+           which took this pill out of the viewport and parked it at the end of the
+           document. Doubled class restores fixed, and wins on document order. */
+        .fcta.fcta {
           position: fixed;
           bottom: 36px;
           right: 110px;
@@ -77,7 +80,13 @@ export default function FloatingContactCTA() {
           box-shadow: 0 16px 56px rgba(201, 168, 76, 0.7), inset 0 2px 4px rgba(255, 255, 255, 0.6);
           filter: brightness(1.06);
         }
-        .fcta--docked {
+        /* It floats over whatever is beneath it, so the frosted fill is stronger
+           than the flat-ground tint and the ink label holds on any ground. The
+           tone selector matches the glass rule's weight and this sheet comes later. */
+        .fcta.fcta[data-tone='light'] {
+          background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.74));
+        }
+        .fcta.fcta--docked {
           top: 20px;
           bottom: auto;
           right: auto;
@@ -103,8 +112,14 @@ export default function FloatingContactCTA() {
         }
 
         @media (max-width: 899px) {
-          .fcta { bottom: 24px; right: 80px; padding: 16px 28px; font-size: 11px; }
-          .fcta--docked { top: 19px; bottom: auto; right: auto; padding: 9px 18px; font-size: 10px; letter-spacing: 0.14em; }
+          .fcta.fcta { bottom: 24px; right: 80px; padding: 16px 28px; font-size: 11px; }
+          /* It floats over whatever is beneath it, so the frosted fill is stronger
+           than the flat-ground tint and the ink label holds on any ground. The
+           tone selector matches the glass rule's weight and this sheet comes later. */
+        .fcta.fcta[data-tone='light'] {
+          background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.74));
+        }
+        .fcta.fcta--docked { top: 19px; bottom: auto; right: auto; padding: 9px 18px; font-size: 10px; letter-spacing: 0.14em; }
         }
       `}} />
     </>

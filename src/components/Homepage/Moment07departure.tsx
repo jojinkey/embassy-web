@@ -4,6 +4,7 @@
 import React from 'react';
 import Link from 'next/link';
 import BrandMark from '../primitives/BrandMark';
+import FooterSkyline from '../shared/FooterSkyline';
 import { WHATSAPP_URL } from '@/lib/whatsapp';
 
 const EXPLORE_LINKS = [
@@ -30,7 +31,7 @@ export default function Moment07Departure() {
       >
         <div 
           className="container footer-grid"
-          style={{ padding: 'var(--space-4xl) var(--space-xl) var(--space-3xl)' } as React.CSSProperties}
+          style={{ padding: 'var(--space-4xl) var(--space-xl) 0' } as React.CSSProperties}
         >
           {/* BRAND PANEL */}
           <div className="footer-brand-panel">
@@ -132,6 +133,9 @@ export default function Moment07Departure() {
 
           </div>
         </div>
+
+        {/* THE CITY THE RESTAURANT OPENED INTO — decorative band, aria-hidden */}
+        <FooterSkyline />
       </footer>
 
       {/* REACT-SAFE STYLESHEET (Handles structural layout & link interactions) */}
@@ -140,9 +144,28 @@ export default function Moment07Departure() {
           __html: `
             .footer-grid {
               display: grid;
-              grid-template-columns: 40% 60%;
-              gap: var(--space-3xl);
+              grid-template-columns: 38% 62%;
+              gap: var(--space-4xl);
+              align-items: start;
             }
+
+            /* a single hairline between the mark and the columns, not a boxed card */
+            .footer-links-grid {
+              border-left: 1px solid rgba(255, 255, 255, 0.14);
+              padding-left: var(--space-3xl);
+            }
+
+            #moment-07-departure { padding-bottom: 0 !important; }
+            .footer-skyline {
+              position: relative;
+              z-index: 1;
+              margin-top: var(--space-3xl);
+              line-height: 0;
+              pointer-events: none;
+            }
+            .footer-skyline svg { width: 100%; height: auto; }
+            .footer-skyline .footer-skyline__wide { display: block; }
+            .footer-skyline .footer-skyline__narrow { display: none; }
 
             .footer-links-grid {
               display: grid;
@@ -173,6 +196,11 @@ export default function Moment07Departure() {
                 gap: var(--space-4xl);
               }
 
+              .footer-links-grid {
+                border-left: 0;
+                padding-left: 0;
+              }
+
               .footer-brand-panel {
                 text-align: center;
                 display: flex;
@@ -183,6 +211,12 @@ export default function Moment07Departure() {
               .footer-links-grid {
                 grid-template-columns: 1fr 1fr;
               }
+            }
+
+            @media (max-width: 700px) {
+              /* fewer monuments, larger: crop to Humayun's Tomb through Jama Masjid */
+              .footer-skyline .footer-skyline__wide { display: none; }
+              .footer-skyline .footer-skyline__narrow { display: block; height: 132px; }
             }
 
             @media (max-width: 600px) {
