@@ -34,7 +34,7 @@ export default function MenuPeek() {
             </button>
           ))}
         </div>
-        <button type="button" className="mpk-cta glass-btn" data-tone="light" onClick={() => setOpen(true)} onMouseEnter={warmSampleMenu}>
+        <button type="button" className="mpk-cta glass-btn" data-tone="bar" data-emphasis="primary" onClick={() => setOpen(true)} onMouseEnter={warmSampleMenu}>
           View &amp; Download the Sample Menu →
         </button>
       </div>

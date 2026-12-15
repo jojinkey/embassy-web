@@ -317,9 +317,9 @@ export default function EmbassyRestaurantPage() {
               receptions since the restaurant opened. A part of {GROUP_NAME}.
             </p>
             <div style={{ display: 'flex', gap: 'var(--space-md)', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link href="/weddings" className="glass-btn" data-tone="light">Wedding Catering</Link>
-              <Link href="/events" className="glass-btn" data-tone="light">Event Catering</Link>
-              <Link href="/restaurants" className="glass-btn" data-tone="light">All Our Restaurants</Link>
+              <Link href="/weddings" className="glass-btn" data-tone="bar" data-emphasis="primary">Wedding Catering</Link>
+              <Link href="/events" className="glass-btn" data-tone="bar" data-emphasis="secondary">Event Catering</Link>
+              <Link href="/restaurants" className="glass-btn" data-tone="bar" data-emphasis="secondary">All Our Restaurants</Link>
             </div>
           </div>
         </section>

@@ -237,8 +237,8 @@ export default function RestaurantsPage() {
               receptions and corporate galas since 1948.
             </p>
             <div style={{ display: 'flex', gap: 'var(--space-md)', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link href="/contact" className="glass-btn" data-tone="light">Plan an Event</Link>
-              <Link href="/weddings" className="glass-btn" data-tone="light">Wedding Catering</Link>
+              <Link href="/contact" className="glass-btn" data-tone="bar" data-emphasis="primary">Plan an Event</Link>
+              <Link href="/weddings" className="glass-btn" data-tone="bar" data-emphasis="secondary">Wedding Catering</Link>
             </div>
           </div>
         </section>

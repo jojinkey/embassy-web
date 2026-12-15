@@ -5,14 +5,16 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import Link from 'next/link';
 
-export type GlassTone = 'auto' | 'clear' | 'light';
+export type GlassTone = 'auto' | 'clear' | 'light' | 'bar';
 
 type CommonProps = {
   children: React.ReactNode;
   /** Second, smaller line under the label. Only where a button truly needs one. */
   sublabel?: React.ReactNode;
-  /** 'auto' reads the ground behind the button and picks clear or tint. */
+  /** 'auto' reads the ground behind the button and picks clear, tint or bar. */
   tone?: GlassTone;
+  /** Within one material: primary carries a stronger edge, secondary sits back. */
+  emphasis?: 'primary' | 'secondary';
   shape?: 'pill' | 'block';
   fullWidth?: boolean;
   disabled?: boolean;
@@ -46,22 +48,42 @@ function luminance(r: number, g: number, b: number) {
   return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
 }
 
-/** Reads the ground behind the button and decides clear vs tint. */
-function detectTone(el: HTMLElement): 'clear' | 'light' {
+/** Classifies a ground colour into the tone the material needs on it. */
+function classify(r: number, g: number, b: number): 'clear' | 'light' | 'bar' {
+  const lum = luminance(r, g, b);
+  if (lum > 0.45) return 'light';
+  // A saturated, dark, red-dominant ground is the brand crimson. A tinted fill
+  // would read as a pink slab there and clear glass re-saturates the red under
+  // the pill, so it takes the edge-only bar treatment.
+  if (r > 90 && r > g * 1.7 && r > b * 1.5 && lum < 0.22) return 'bar';
+  return 'clear';
+}
+
+/** Reads the ground behind the button and decides clear, tint or bar. */
+function detectTone(el: HTMLElement): 'clear' | 'light' | 'bar' {
   let node: HTMLElement | null = el.parentElement;
   while (node && node !== document.documentElement) {
     const cs = getComputedStyle(node);
-    // only an actual image counts as a photographic ground; gradients are flat
-    if (cs.backgroundImage && cs.backgroundImage.includes('url(')) return 'clear';
+    const bi = cs.backgroundImage;
+    // an actual image is a photographic ground
+    if (bi && bi.includes('url(')) return 'clear';
+    // a flat gradient: classify its first stop, which is the colour behind the pill
+    if (bi && bi.includes('gradient')) {
+      const g = bi.match(/rgba?\(([^)]+)\)/);
+      if (g) {
+        const p = g[1].split(',').map((v) => parseFloat(v));
+        const a = p.length > 3 ? p[3] : 1;
+        if (a > 0.05) {
+          return classify(p[0] * a + 255 * (1 - a), p[1] * a + 255 * (1 - a), p[2] * a + 255 * (1 - a));
+        }
+      }
+    }
     const m = cs.backgroundColor.match(/rgba?\(([^)]+)\)/);
     if (m) {
       const p = m[1].split(',').map((v) => parseFloat(v));
       const a = p.length > 3 ? p[3] : 1;
       if (a > 0.05) {
-        const r = p[0] * a + 255 * (1 - a);
-        const g = p[1] * a + 255 * (1 - a);
-        const b = p[2] * a + 255 * (1 - a);
-        return luminance(r, g, b) > 0.45 ? 'light' : 'clear';
+        return classify(p[0] * a + 255 * (1 - a), p[1] * a + 255 * (1 - a), p[2] * a + 255 * (1 - a));
       }
     }
     node = node.parentElement;
@@ -70,7 +92,7 @@ function detectTone(el: HTMLElement): 'clear' | 'light' {
 }
 
 export default function GlassButton(props: GlassButtonProps) {
-  const { children, sublabel, tone = 'auto', shape = 'pill', fullWidth, disabled, className = '', style } = props;
+  const { children, sublabel, tone = 'auto', emphasis, shape = 'pill', fullWidth, disabled, className = '', style } = props;
   const ref = useRef<HTMLElement | null>(null);
 
   useLayoutEffect(() => {
@@ -95,6 +117,7 @@ export default function GlassButton(props: GlassButtonProps) {
     className: classes,
     'data-tone': tone === 'auto' ? 'clear' : tone,
     'data-shape': shape,
+    'data-emphasis': emphasis,
     style,
   } as const;
 

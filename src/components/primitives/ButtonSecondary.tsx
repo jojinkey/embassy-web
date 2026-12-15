@@ -15,7 +15,7 @@ type ButtonSecondaryProps = {
   fullWidth?: boolean;
   theme?: 'light' | 'dark';
   style?: React.CSSProperties;
-  tone?: 'auto' | 'clear' | 'light';
+  tone?: 'auto' | 'clear' | 'light' | 'bar';
   target?: string;
   rel?: string;
   sublabel?: React.ReactNode;
@@ -43,6 +43,7 @@ export default function ButtonSecondary({
         className={className}
         style={style}
         tone={tone}
+      emphasis="secondary"
         fullWidth={fullWidth}
         target={target}
         rel={rel}
@@ -59,6 +60,7 @@ export default function ButtonSecondary({
       className={className}
       style={style}
       tone={tone}
+      emphasis="secondary"
       fullWidth={fullWidth}
       disabled={disabled}
       sublabel={sublabel}

@@ -14,7 +14,7 @@ type ButtonPrimaryProps = {
   disabled?: boolean;
   fullWidth?: boolean;
   style?: React.CSSProperties;
-  tone?: 'auto' | 'clear' | 'light';
+  tone?: 'auto' | 'clear' | 'light' | 'bar';
   target?: string;
   rel?: string;
   sublabel?: React.ReactNode;
@@ -42,6 +42,7 @@ export default function ButtonPrimary({
         className={className}
         style={style}
         tone={tone}
+      emphasis="primary"
         fullWidth={fullWidth}
         target={target}
         rel={rel}
@@ -58,6 +59,7 @@ export default function ButtonPrimary({
       className={className}
       style={style}
       tone={tone}
+      emphasis="primary"
       fullWidth={fullWidth}
       disabled={disabled}
       sublabel={sublabel}
