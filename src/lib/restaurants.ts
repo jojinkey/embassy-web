@@ -73,23 +73,42 @@ export const EMBASSY_OUTLETS: Outlet[] = [
   },
 ];
 
-/** The group's other dining rooms. Cards on the index only: no verified page content yet. */
+/**
+ * The group's other dining rooms. Each is its own brand with its own website, so
+ * these cards are outbound doors rather than pages on this site.
+ *
+ * Accent colours are sampled from each brand's own live stylesheet (read 16 Dec 2026):
+ * - Kampai  https://kampai.in/assets/index-9EyuNiR1.css  →  --ink / --navy: #14213D
+ *   (their --gold is #F2A516; not used for text, it measures 2.07:1 on white)
+ * - Basque  https://basquedehradun.com/assets/index-DRUBeQbC.css  →  --basque-green: #1F4C42
+ * Contrast on white: #14213D 15.97:1, #1F4C42 9.67:1 — both clear 4.5:1 for the CTA label.
+ */
 export const GROUP_ROOMS = [
   {
     name: 'Kampai',
+    variant: 'kampai',
     logo: '/restaurants/kampai-logo.png',
     image: '/restaurants/kampai.jpg',
-    imageAlt: 'The garden terrace at Kampai',
+    imageAlt: 'The dining room and bar at Kampai, Aerocity',
     location: 'Aerocity, New Delhi',
-    desc: "Kampai, Delhi's acclaimed modern Japanese restaurant, offers a contemporary take on traditional Japanese cuisine.",
+    desc: "Kampai, Delhi's modern Japanese restaurant, offers a contemporary take on traditional Japanese cuisine.",
+    href: 'https://kampai.in/',
+    cta: 'Visit kampai.in',
+    accent: '#14213D',
+    accentSoft: 'rgba(20, 33, 61, 0.18)',
   },
   {
-    name: 'BASQUE',
+    name: 'Basque',
+    variant: 'basque',
     logo: '/restaurants/basque-logo.png',
     image: '/restaurants/basque.jpg',
-    imageAlt: 'The courtyard at Basque',
+    imageAlt: 'The garden courtyard at Basque, Dehradun',
     location: 'Dehradun',
-    desc: "Set in Dehradun's scenic valley, BASQUE blends Italian, Asian and Indian cuisine with dining, events and entertainment.",
+    desc: "Set in Dehradun's scenic valley, Basque blends Italian, Asian and Indian cuisine with dining, events and entertainment.",
+    href: 'https://basquedehradun.com/',
+    cta: 'Visit basquedehradun.com',
+    accent: '#1F4C42',
+    accentSoft: 'rgba(31, 76, 66, 0.18)',
   },
 ];
 

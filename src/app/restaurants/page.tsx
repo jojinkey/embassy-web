@@ -186,21 +186,40 @@ export default function RestaurantsPage() {
               ))}
 
               {GROUP_ROOMS.map((r) => (
-                <article key={r.name} className="rest-card">
+                /* Outbound door: the whole card is the link to the brand's own site. */
+                <a
+                  key={r.name}
+                  href={r.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`rest-card rest-card--out rest-card--${r.variant}`}
+                  style={
+                    {
+                      '--accent': r.accent,
+                      '--accent-soft': r.accentSoft,
+                    } as React.CSSProperties
+                  }
+                >
                   <div className="rest-card-photo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={r.image} alt={r.imageAlt} loading="lazy" />
                   </div>
-                  <p className="type-eyebrow" style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>
-                    {r.location}
-                  </p>
-                  <h3 className="type-h3" style={{ color: 'var(--color-text-dark)', fontWeight: 400, marginBottom: 'var(--space-sm)' }}>
-                    {r.name}
-                  </h3>
-                  <p className="type-body" style={{ color: 'rgba(26, 26, 26, 0.65)', fontSize: '15px' }}>
-                    {r.desc}
-                  </p>
-                </article>
+                  <span className="rest-lockup">
+                    <span className="rest-plate">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={r.logo} alt="" loading="lazy" />
+                    </span>
+                  </span>
+                  <p className="type-eyebrow rest-card-eyebrow">{r.location}</p>
+                  <h3 className="type-h3 rest-card-name">{r.name}</h3>
+                  <p className="type-body rest-card-desc">{r.desc}</p>
+                  <span className="rest-card-cta type-eyebrow">
+                    {r.cta}
+                    <span className="rest-card-cta-mark" aria-hidden="true">
+                      ↗
+                    </span>
+                  </span>
+                </a>
               ))}
             </div>
           </div>
@@ -343,6 +362,118 @@ export default function RestaurantsPage() {
           transition: border-color var(--dur-hover) var(--ease-embassy), letter-spacing var(--dur-hover) var(--ease-embassy);
         }
         .rest-card-link:hover { border-color: var(--color-primary); letter-spacing: 0.3em; }
+
+        /* ── OUTBOUND BRAND CARDS (Kampai, Basque) ───────────────────────
+           Each brand keeps its own accent, sampled from its own stylesheet.
+           The accent reaches only the eyebrow, the hairline and the CTA. */
+        .rest-card--out {
+          text-decoration: none;
+          color: inherit;
+          cursor: pointer;
+        }
+        .rest-card--out .rest-card-photo {
+          aspect-ratio: 16 / 9;
+        }
+        .rest-card--out .rest-card-photo img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .rest-card--out:hover {
+          border-color: var(--accent);
+          box-shadow: 0 16px 40px rgba(26, 26, 26, 0.12);
+        }
+        .rest-card--out:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 3px;
+        }
+        .rest-lockup {
+          display: flex;
+          align-items: center;
+          min-height: 110px;
+          margin-bottom: var(--space-lg);
+        }
+        .rest-plate {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: var(--accent);
+        }
+        .rest-plate img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+        .rest-card-eyebrow {
+          color: var(--accent);
+          margin-bottom: var(--space-sm);
+        }
+        .rest-card-name {
+          color: var(--color-text-dark);
+          font-weight: 400;
+          margin-bottom: var(--space-sm);
+        }
+        .rest-card-desc {
+          color: rgba(26, 26, 26, 0.68);
+          font-size: 15px;
+        }
+        .rest-card-cta {
+          margin-top: auto;
+          padding-top: var(--space-lg);
+          border-top: 1px solid var(--accent-soft);
+          color: var(--accent);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--space-md);
+          transition: border-color var(--dur-hover) var(--ease-embassy), letter-spacing var(--dur-hover) var(--ease-embassy);
+        }
+        .rest-card--out:hover .rest-card-cta {
+          border-top-color: var(--accent);
+          letter-spacing: 0.24em;
+        }
+        .rest-card-cta-mark {
+          font-size: 13px;
+          line-height: 1;
+        }
+
+        /* Kampai — restrained: a square seal, tight rule, room to breathe. */
+        .rest-card--kampai {
+          padding: var(--space-xl);
+        }
+        .rest-card--kampai .rest-plate {
+          width: 150px;
+          height: 110px;
+          padding: 10px;
+        }
+        .rest-card--kampai .rest-card-eyebrow {
+          letter-spacing: 0.34em;
+        }
+        .rest-card--kampai .rest-card-desc {
+          max-width: 34ch;
+          line-height: 1.8;
+        }
+
+        /* Basque — garden: a wider band, softer ground, looser leading. */
+        .rest-card--basque {
+          background: #F8FAF9;
+          padding: var(--space-lg) var(--space-lg) var(--space-xl);
+        }
+        .rest-card--basque .rest-plate {
+          height: 60px;
+          padding: 0 var(--space-lg);
+        }
+        .rest-card--basque .rest-plate img {
+          width: 148px;
+          height: auto;
+        }
+        .rest-card--basque .rest-card-desc {
+          line-height: 1.9;
+        }
+        .rest-card--basque .rest-card-cta {
+          letter-spacing: 0.22em;
+        }
 
         .rest-cta {
           position: relative;
