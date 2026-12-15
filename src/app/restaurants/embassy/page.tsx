@@ -5,7 +5,7 @@ import Moment07Departure from '@/components/Homepage/Moment07departure';
 import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import Link from 'next/link';
-import { EMBASSY_OUTLETS, SIGNATURES, CUISINES, RESERVE_NOTE, GROUP_NAME } from '@/lib/restaurants';
+import { EMBASSY_OUTLETS, SIGNATURES, CUISINES, RESERVE_NOTE, GROUP_NAME, SHOW_UNCLEARED_PHOTOS, VK_GALLERY } from '@/lib/restaurants';
 
 /**
  * The signatures that have photography, and only those whose picture and name
@@ -284,6 +284,40 @@ export default function EmbassyRestaurantPage() {
                 </article>
               ))}
             </div>
+
+            {SHOW_UNCLEARED_PHOTOS && (
+              <div className="rest-vk">
+                <div className="rest-vk-head">
+                  <ScriptEyebrow text="Inside Vasant Kunj" color="var(--color-primary)" />
+                  <h2
+                    className="type-h2"
+                    style={{ color: 'var(--color-text-dark)', fontWeight: 400, textWrap: 'balance' } as React.CSSProperties}
+                  >
+                    Forty-five covers inside, thirty-five more on the terrace.
+                  </h2>
+                </div>
+
+                <figure className="rest-vk-lead">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={VK_GALLERY.lead.src}
+                    alt={VK_GALLERY.lead.alt}
+                    width={VK_GALLERY.lead.width}
+                    height={VK_GALLERY.lead.height}
+                    loading="lazy"
+                  />
+                </figure>
+
+                <div className="rest-vk-grid">
+                  {VK_GALLERY.shots.map((shot) => (
+                    <figure key={shot.src} className="rest-vk-shot">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={shot.src} alt={shot.alt} width={1200} height={800} loading="lazy" />
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <p className="type-caption" style={{ color: 'rgba(26, 26, 26, 0.65)', textAlign: 'center', marginTop: 'var(--space-2xl)' }}>
               {RESERVE_NOTE} Connaught Place takes bookings on the phone; Vasant Kunj and Elan Epic
@@ -639,6 +673,39 @@ export default function EmbassyRestaurantPage() {
           padding: 8px 14px;
         }
 
+        /* ── VASANT KUNJ GALLERY (preview only, behind NEXT_PUBLIC_SHOW_UNCLEARED_PHOTOS) ── */
+        .rest-vk { margin-top: var(--space-5xl); }
+        .rest-vk-head { text-align: center; margin-bottom: var(--space-2xl); }
+        .rest-vk-lead {
+          margin: 0 0 var(--space-md);
+          overflow: hidden;
+          border: 1px solid rgba(201, 168, 76, 0.2);
+        }
+        .rest-vk-lead img {
+          display: block;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 1800 / 760;
+          object-fit: cover;
+        }
+        .rest-vk-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: var(--space-md);
+        }
+        .rest-vk-shot {
+          margin: 0;
+          overflow: hidden;
+          border: 1px solid rgba(201, 168, 76, 0.2);
+        }
+        .rest-vk-shot img {
+          display: block;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 3 / 2;
+          object-fit: cover;
+        }
+
         /* ── CLOSING ── */
         .rest-closing {
           position: relative;
@@ -655,6 +722,7 @@ export default function EmbassyRestaurantPage() {
 
         @media (max-width: 1024px) {
           .rest-rooms-grid { grid-template-columns: 1fr; gap: var(--space-2xl); }
+          .rest-vk-grid { grid-template-columns: repeat(2, 1fr); }
           .rest-room { max-width: 560px; margin: 0 auto; width: 100%; }
         }
         @media (max-width: 900px) {
@@ -666,6 +734,8 @@ export default function EmbassyRestaurantPage() {
           .rest-signatures { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 600px) {
+          .rest-vk-lead img { aspect-ratio: 4 / 3; }
+          .rest-vk { margin-top: var(--space-4xl); }
           .rest-hero-title { font-size: clamp(48px, 14vw, 72px); }
           .rest-signatures { grid-template-columns: 1fr; }
           .rest-signature-row { grid-template-columns: 1fr; max-width: 420px; }

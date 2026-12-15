@@ -74,6 +74,67 @@ export const EMBASSY_OUTLETS: Outlet[] = [
 ];
 
 /**
+ * Photographs of the Promenade Mall, Vasant Kunj room. These are the ten that came
+ * with the outlet listings, not from the house. Their licence is unconfirmed: the
+ * uploader field on every one reads "Zomato", not the restaurant, so nobody has
+ * established who shot them or what they may be used for. They are therefore kept
+ * out of any deploy build and only rendered when NEXT_PUBLIC_SHOW_UNCLEARED_PHOTOS
+ * is set, which a production build never sets. The room card's own photograph is a
+ * separate, brand-owned facade shot and is unaffected by this switch.
+ *
+ * The files live in preview-assets/, not in public/, so that a production build
+ * cannot publish them even as unreferenced URLs. To see them in a preview build:
+ *   node scripts/preview-assets.mjs && NEXT_PUBLIC_SHOW_UNCLEARED_PHOTOS=1 npx next build
+ *
+ * Alt text describes only what is in the frame; it makes no claim about the room
+ * beyond what the photograph shows.
+ */
+export const SHOW_UNCLEARED_PHOTOS = process.env.NEXT_PUBLIC_SHOW_UNCLEARED_PHOTOS === '1';
+
+export const VK_GALLERY = {
+  lead: {
+    src: '/restaurants/vasant-kunj/vk-lead.jpg',
+    alt: 'The garden terrace at The Embassy, Promenade Mall, with tables laid under planting',
+    width: 1800,
+    height: 760,
+  },
+  shots: [
+    {
+      src: '/restaurants/vasant-kunj/vk-cabanas.jpg',
+      alt: 'Cane cabanas over laid tables on the terrace at The Embassy, Promenade Mall',
+    },
+    {
+      src: '/restaurants/vasant-kunj/vk-sofas.jpg',
+      alt: 'Red cushioned sofas and laid tables on the terrace at The Embassy, Promenade Mall',
+    },
+    {
+      src: '/restaurants/vasant-kunj/vk-pergola.jpg',
+      alt: 'A cane pergola over a corner table on the terrace at The Embassy, Promenade Mall',
+    },
+    {
+      src: '/restaurants/vasant-kunj/vk-facade-1948.jpg',
+      alt: 'The lit frontage of The Embassy at Promenade Mall, with the house name and 1948 above the door',
+    },
+    {
+      src: '/restaurants/vasant-kunj/vk-doors.jpg',
+      alt: 'The glazed entrance doors of The Embassy at Promenade Mall',
+    },
+    {
+      src: '/restaurants/vasant-kunj/vk-story-wall.jpg',
+      alt: 'The Embassy Story timeline board on the wall at Promenade Mall',
+    },
+    {
+      src: '/restaurants/vasant-kunj/vk-photo-wall.jpg',
+      alt: 'Framed archive menu cards and photographs on the wall at Promenade Mall',
+    },
+    {
+      src: '/restaurants/vasant-kunj/vk-banquette.jpg',
+      alt: 'Buttoned banquettes and laid tables in the dining room at Promenade Mall',
+    },
+  ],
+};
+
+/**
  * The group's other dining rooms. Each is its own brand with its own website, so
  * these cards are outbound doors rather than pages on this site, and each card is
  * dressed in the brand's own colours.
