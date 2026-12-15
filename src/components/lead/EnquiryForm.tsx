@@ -351,12 +351,8 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
               key={s.num}
               type="button"
               onClick={() => setStep(s.num)}
-              className="form-tab-btn"
-              style={{
-                borderBottom: isActive ? '2px solid var(--color-primary)' : '2px solid transparent',
-                color: isActive ? 'var(--color-primary)' : 'rgba(26,26,26,0.4)',
-                fontWeight: isActive ? 600 : 400,
-              }}
+              className={`form-tab-btn glass-btn glass-btn--sm ${isActive ? 'is-active' : ''}`}
+              data-tone="light"
             >
               {s.label}
             </button>
@@ -406,7 +402,8 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
                       setGuestCount(option);
                       if (!budgetTouched) setBudget(option === '500–1000' || option === '1000+' ? '₹2,000–₹2,500' : '₹2,500–₹3,000');
                     }}
-                    className={`guest-btn ${guestCount === option ? 'active' : ''}`}
+                    className={`guest-btn glass-btn glass-btn--sm ${guestCount === option ? 'active' : ''}`}
+                    data-tone="light"
                   >
                     {option}
                   </button>
@@ -428,7 +425,8 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
                       setBudget(option);
                       setBudgetTouched(true);
                     }}
-                    className={`budget-btn ${budget === option ? 'active' : ''}`}
+                    className={`budget-btn glass-btn glass-btn--sm ${budget === option ? 'active' : ''}`}
+                    data-tone="light"
                   >
                     {option}
                   </button>
@@ -439,7 +437,7 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="action-btn-primary"
+              className="action-btn-primary glass-btn" data-tone="light"
             >
               Next Chapter →
             </button>
@@ -502,7 +500,7 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="action-btn-secondary"
+                className="action-btn-secondary glass-btn" data-tone="light"
                 style={{ flex: 1 }}
               >
                 Back
@@ -510,7 +508,7 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="action-btn-primary"
+                className="action-btn-primary glass-btn" data-tone="light"
                 style={{ flex: 2 }}
               >
                 Almost There →
@@ -578,7 +576,7 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="action-btn-secondary"
+                className="action-btn-secondary glass-btn" data-tone="light"
                 style={{ flex: 1 }}
                 disabled={submitting}
               >
@@ -586,7 +584,7 @@ export default function EnquiryForm({ defaultTab = 'wedding' }: EnquiryFormProps
               </button>
               <button
                 type="submit"
-                className="action-btn-primary"
+                className="action-btn-primary glass-btn" data-tone="light"
                 style={{ flex: 2, opacity: submitting ? 0.7 : 1, cursor: submitting ? 'not-allowed' : 'pointer' }}
                 disabled={submitting}
               >

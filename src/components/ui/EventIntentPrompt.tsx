@@ -88,7 +88,7 @@ export default function EventIntentPrompt() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <button
-            className="luxury-btn-red"
+            className="glass-btn" data-tone="light"
             onClick={() => handleNavigate('/events/corporate')}
             style={{ width: '100%', padding: '1.2rem', justifyContent: 'center', fontSize: '1.1rem' }}
           >
@@ -96,7 +96,7 @@ export default function EventIntentPrompt() {
           </button>
           
           <button
-            className="luxury-btn-red"
+            className="glass-btn" data-tone="light"
             onClick={() => handleNavigate('/events/social')}
             style={{ width: '100%', padding: '1.2rem', justifyContent: 'center', fontSize: '1.1rem' }}
           >
@@ -104,7 +104,7 @@ export default function EventIntentPrompt() {
           </button>
 
           <button
-            className="luxury-btn-red"
+            className="glass-btn" data-tone="light"
             onClick={() => handleNavigate('/weddings')}
             style={{ width: '100%', padding: '1.2rem', justifyContent: 'center', fontSize: '1.1rem' }}
           >
@@ -112,7 +112,7 @@ export default function EventIntentPrompt() {
           </button>
 
           <button
-            className="luxury-btn-red"
+            className="glass-btn" data-tone="light"
             onClick={() => handleNavigate('/contact')}
             style={{ width: '100%', padding: '1.2rem', justifyContent: 'center', fontSize: '1.1rem' }}
           >

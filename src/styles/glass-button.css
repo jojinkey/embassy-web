@@ -1,0 +1,236 @@
+/* ==========================================================================
+   THE GLASS BUTTON — one material, used for every button on the site.
+   Reference: the "Clear" tile (iOS) from the client's three-tile study.
+   Clear white fill, a gradient hairline edge brightest top-left, a 1px inner
+   top highlight, wide ambient shadow plus a tight contact shadow, pill radius.
+   On flat grounds the same material is tinted dark so the white label holds
+   contrast; geometry, edge and highlight never change.
+   ========================================================================== */
+
+:root {
+  --glass-blur: 10px;
+  --glass-saturate: 150%;
+  --glass-radius: 999px;
+  --glass-radius-block: 28px;
+
+  /* Clear: over photography and dark grounds */
+  --glass-fill-top: rgba(255, 255, 255, 0.17);
+  --glass-fill-bottom: rgba(255, 255, 255, 0.09);
+  --glass-fill-top-hover: rgba(255, 255, 255, 0.23);
+  --glass-fill-bottom-hover: rgba(255, 255, 255, 0.14);
+  --glass-fill-top-active: rgba(255, 255, 255, 0.07);
+  --glass-fill-bottom-active: rgba(255, 255, 255, 0.04);
+
+  /* Light: over flat light and mid grounds. The fill stays glass, the label
+     takes the deep brand ink so it holds contrast on any light surface. */
+  --glass-light-top: rgba(255, 255, 255, 0.58);
+  --glass-light-bottom: rgba(255, 255, 255, 0.42);
+  --glass-light-top-hover: rgba(255, 255, 255, 0.66);
+  --glass-light-bottom-hover: rgba(255, 255, 255, 0.50);
+  --glass-light-top-active: rgba(255, 255, 255, 0.70);
+  --glass-light-bottom-active: rgba(255, 255, 255, 0.54);
+  --glass-ink: #4A060F;
+  --glass-ink-soft: rgba(74, 6, 15, 0.74);
+  --glass-ink-edge-strong: rgba(74, 6, 15, 0.42);
+  --glass-ink-edge-soft: rgba(74, 6, 15, 0.12);
+
+  --glass-edge-bright: rgba(255, 255, 255, 0.68);
+  --glass-edge-mid: rgba(255, 255, 255, 0.16);
+  --glass-edge-return: rgba(255, 255, 255, 0.34);
+  --glass-highlight: rgba(255, 255, 255, 0.40);
+  --glass-highlight-hover: rgba(255, 255, 255, 0.50);
+  --glass-highlight-active: rgba(255, 255, 255, 0.22);
+
+  --glass-shadow-ambient: 0 18px 48px rgba(12, 12, 16, 0.18);
+  --glass-shadow-contact: 0 2px 8px rgba(12, 12, 16, 0.16);
+  --glass-shadow-ambient-hover: 0 26px 64px rgba(12, 12, 16, 0.24);
+  --glass-shadow-contact-hover: 0 3px 10px rgba(12, 12, 16, 0.18);
+  --glass-shadow-ambient-active: 0 8px 20px rgba(12, 12, 16, 0.18);
+}
+
+.glass-btn.glass-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 30px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--glass-radius);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+  text-decoration: none;
+  color: #FFFFFF;
+  background-color: transparent;
+  background-image: linear-gradient(180deg, var(--glass-fill-top), var(--glass-fill-bottom));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow-ambient), var(--glass-shadow-contact), inset 0 1px 0 var(--glass-highlight);
+  cursor: pointer;
+  white-space: nowrap;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-image 0.38s var(--ease-embassy), box-shadow 0.38s var(--ease-embassy), transform 0.38s var(--ease-embassy);
+}
+
+/* The edge: a gradient hairline, brightest top-left, fading through the sides,
+   faintly returning bottom-right. This is what makes it read as glass. */
+.glass-btn.glass-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    140deg,
+    var(--glass-edge-bright) 0%,
+    var(--glass-edge-mid) 38%,
+    var(--glass-edge-mid) 62%,
+    var(--glass-edge-return) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.glass-btn__label { position: relative; z-index: 1; }
+
+.glass-btn__sub {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Taller blocks keep the radius family, never squared off. */
+.glass-btn.glass-btn[data-shape='block'] {
+  flex-direction: column;
+  gap: 0;
+  min-height: 88px;
+  padding: 18px 30px;
+  border-radius: var(--glass-radius-block);
+  white-space: normal;
+}
+
+/* Tone: flat light or mid grounds keep a glass fill and take the deep ink label. */
+.glass-btn.glass-btn[data-tone='light'] {
+  background-image: linear-gradient(180deg, var(--glass-light-top), var(--glass-light-bottom));
+  color: var(--glass-ink);
+}
+.glass-btn.glass-btn[data-tone='light']::before {
+  background: linear-gradient(
+    140deg,
+    var(--glass-ink-edge-strong) 0%,
+    var(--glass-ink-edge-soft) 38%,
+    var(--glass-ink-edge-soft) 62%,
+    var(--glass-ink-edge-strong) 100%
+  );
+}
+.glass-btn.glass-btn[data-tone='light'] .glass-btn__sub {
+  color: var(--glass-ink-soft);
+}
+
+.glass-btn.glass-btn:hover {
+  background-image: linear-gradient(180deg, var(--glass-fill-top-hover), var(--glass-fill-bottom-hover));
+  box-shadow: var(--glass-shadow-ambient-hover), var(--glass-shadow-contact-hover), inset 0 1px 0 var(--glass-highlight-hover);
+  transform: translateY(-1px);
+}
+.glass-btn.glass-btn[data-tone='light']:hover {
+  background-image: linear-gradient(180deg, var(--glass-light-top-hover), var(--glass-light-bottom-hover));
+}
+
+.glass-btn.glass-btn:active {
+  background-image: linear-gradient(180deg, var(--glass-fill-top-active), var(--glass-fill-bottom-active));
+  box-shadow: var(--glass-shadow-ambient-active), inset 0 1px 0 var(--glass-highlight-active);
+  transform: translateY(1px);
+}
+.glass-btn.glass-btn[data-tone='light']:active {
+  background-image: linear-gradient(180deg, var(--glass-light-top-active), var(--glass-light-bottom-active));
+}
+
+.glass-btn.glass-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.9),
+    0 0 0 4px rgba(12, 12, 16, 0.8),
+    var(--glass-shadow-ambient);
+}
+
+.glass-btn.glass-btn[disabled],
+.glass-btn.glass-btn[aria-disabled='true'] {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.glass-btn--full { width: 100%; }
+
+/* Fallback: no backdrop-filter. Identical geometry and edge, solid tinted fill. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-btn.glass-btn {
+    background-color: rgba(20, 20, 26, 0.34);
+  }
+  .glass-btn.glass-btn[data-tone='light'] {
+    background-color: rgba(255, 255, 255, 0.62);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-btn,
+  .glass-btn:hover,
+  .glass-btn.glass-btn:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .glass-btn.glass-btn {
+    min-height: 48px;
+    padding: 0 22px;
+    font-size: 13px;
+  }
+  .glass-btn.glass-btn[data-shape='block'] {
+    min-height: 80px;
+    padding: 16px 22px;
+  }
+}
+
+/* Selection state for tab and chip buttons, in the same material. */
+.glass-btn.glass-btn.is-active,
+.glass-btn.glass-btn.active {
+  color: #FFFFFF !important;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.18));
+  box-shadow: var(--glass-shadow-contact), inset 0 1px 0 rgba(255, 255, 255, 0.60);
+}
+.glass-btn.glass-btn.is-active[data-tone='light'],
+.glass-btn.glass-btn.active[data-tone='light'] {
+  color: var(--glass-ink) !important;
+  font-weight: 600;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.62));
+  box-shadow: var(--glass-shadow-contact), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+.glass-btn.glass-btn.is-active[data-tone='light']::before,
+.glass-btn.glass-btn.active[data-tone='light']::before {
+  background: linear-gradient(140deg, rgba(74, 6, 15, 0.68) 0%, rgba(74, 6, 15, 0.30) 38%, rgba(74, 6, 15, 0.26) 62%, rgba(74, 6, 15, 0.60) 100%);
+}
+
+/* Small size for tab rows and chips. Same material, same edge. */
+.glass-btn.glass-btn--sm {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 12px;
+}

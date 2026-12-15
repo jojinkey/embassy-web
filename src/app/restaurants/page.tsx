@@ -213,8 +213,8 @@ export default function RestaurantsPage() {
                   <p className="type-eyebrow rest-card-eyebrow">{r.location}</p>
                   <h3 className="type-h3 rest-card-name">{r.name}</h3>
                   <p className="type-body rest-card-desc">{r.desc}</p>
-                  <span className="rest-card-cta type-eyebrow">
-                    {r.cta}
+                  <span className="rest-cta-slot glass-btn glass-btn--sm" data-tone="clear">
+                    <span className="glass-btn__label">{r.cta}</span>
                     <span className="rest-card-cta-mark" aria-hidden="true">
                       ↗
                     </span>
@@ -237,8 +237,8 @@ export default function RestaurantsPage() {
               receptions and corporate galas since 1948.
             </p>
             <div style={{ display: 'flex', gap: 'var(--space-md)', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link href="/contact" className="luxury-btn-white type-button">Plan an Event</Link>
-              <Link href="/weddings" className="rest-ghost-btn type-button">Wedding Catering</Link>
+              <Link href="/contact" className="glass-btn" data-tone="light">Plan an Event</Link>
+              <Link href="/weddings" className="glass-btn" data-tone="light">Wedding Catering</Link>
             </div>
           </div>
         </section>
@@ -413,6 +413,8 @@ export default function RestaurantsPage() {
           color: var(--ink-soft);
           font-size: 15px;
         }
+        /* Brand-card CTA: kept as the client approved it — brand ink, one hairline,
+           outbound mark. These two cards are not part of the glass button layer. */
         .rest-card-cta {
           margin-top: auto;
           border-top: 1px solid var(--rule);
@@ -453,9 +455,6 @@ export default function RestaurantsPage() {
           line-height: 1.75;
           margin-bottom: var(--space-xl);
         }
-        .rest-card--kampai .rest-card-cta {
-          padding-top: var(--space-lg);
-        }
         .rest-card--kampai .rest-lockup img {
           max-width: 190px;
         }
@@ -484,31 +483,11 @@ export default function RestaurantsPage() {
           line-height: 2;
           margin-bottom: var(--space-2xl);
         }
-        .rest-card--basque .rest-card-cta {
-          padding-top: var(--space-xl);
-        }
 
         .rest-cta {
           position: relative;
           background: var(--section-red-bg);
           overflow: hidden;
-        }
-        .rest-ghost-btn {
-          background: transparent !important;
-          color: var(--color-white) !important;
-          border: 1px solid rgba(255, 255, 255, 0.55) !important;
-          border-radius: 999px;
-          padding: var(--space-md) var(--space-xl);
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          text-decoration: none;
-          transition: all var(--dur-hover) var(--ease-embassy);
-        }
-        .rest-ghost-btn:hover {
-          transform: translateY(-3px);
-          border-color: var(--color-white) !important;
-          background: rgba(255, 255, 255, 0.1) !important;
         }
         .rest-cta::before {
           content: '';

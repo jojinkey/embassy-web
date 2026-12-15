@@ -1,8 +1,9 @@
-// EMBASSY CATERING — src/components/primitives/ButtonSecondary.tsx — Optimized June 8, 2026
+// EMBASSY CATERING — src/components/primitives/ButtonSecondary.tsx
+// Kept as the site's secondary API; renders the same one glass material.
 'use client';
 
-import React, { ButtonHTMLAttributes, AnchorHTMLAttributes } from 'react';
-import Link from 'next/link';
+import React from 'react';
+import GlassButton from './GlassButton';
 
 type ButtonSecondaryProps = {
   children: React.ReactNode;
@@ -12,8 +13,14 @@ type ButtonSecondaryProps = {
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
   fullWidth?: boolean;
-  theme?: 'light' | 'dark'; // Preserved for API compatibility
-} & (ButtonHTMLAttributes<HTMLButtonElement> | AnchorHTMLAttributes<HTMLAnchorElement>);
+  theme?: 'light' | 'dark';
+  style?: React.CSSProperties;
+  tone?: 'auto' | 'clear' | 'light';
+  target?: string;
+  rel?: string;
+  sublabel?: React.ReactNode;
+  [key: string]: unknown;
+};
 
 export default function ButtonSecondary({
   children,
@@ -23,48 +30,41 @@ export default function ButtonSecondary({
   type = 'button',
   disabled = false,
   fullWidth = false,
-  theme = 'light',
-  ...rest
+  style,
+  tone = 'auto',
+  target,
+  rel,
+  sublabel,
 }: ButtonSecondaryProps) {
-  
-  // Combine global tokens.
-  // .luxury-btn-white enforces the brand-approved ghost/outline secondary aesthetic
-  // .type-button enforces the strict Jost typography hierarchy.
-  const combinedClasses = `luxury-btn-white type-button ${className}`.trim();
-
-  // Minimal inline styles to handle layout constraints and state
-  const dynamicStyles: React.CSSProperties = {
-    width: fullWidth ? '100%' : 'auto',
-    opacity: disabled ? 0.5 : 1,
-    pointerEvents: disabled ? 'none' : 'auto',
-    whiteSpace: 'nowrap',
-    // Apply subtle border overrides if placed in a dark theme context to maintain contrast
-    borderColor: theme === 'dark' ? 'var(--color-border-dark)' : undefined,
-  };
-
   if (href) {
     return (
-      <Link
+      <GlassButton
         href={href}
-        className={combinedClasses}
-        style={dynamicStyles}
-        {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
+        className={className}
+        style={style}
+        tone={tone}
+        fullWidth={fullWidth}
+        target={target}
+        rel={rel}
+        sublabel={sublabel}
+        onClick={onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>}
       >
         {children}
-      </Link>
+      </GlassButton>
     );
   }
-
   return (
-    <button
+    <GlassButton
       type={type}
-      className={combinedClasses}
-      style={dynamicStyles}
-      onClick={onClick}
+      className={className}
+      style={style}
+      tone={tone}
+      fullWidth={fullWidth}
       disabled={disabled}
-      {...(rest as ButtonHTMLAttributes<HTMLButtonElement>)}
+      sublabel={sublabel}
+      onClick={onClick as unknown as React.MouseEventHandler<HTMLButtonElement>}
     >
       {children}
-    </button>
+    </GlassButton>
   );
 }

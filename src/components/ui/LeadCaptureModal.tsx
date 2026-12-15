@@ -139,7 +139,7 @@ export default function LeadCaptureModal({ isOpen, onClose }: LeadCaptureModalPr
                 </p>
                 <button
                   onClick={onClose}
-                  className="luxury-btn-white"
+                  className="glass-btn" data-tone="light"
                   style={{ marginTop: '32px' }}
                 >
                   Return to Website

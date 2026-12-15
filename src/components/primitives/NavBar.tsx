@@ -176,40 +176,10 @@ export default function NavBar() {
           {/* CONTACT US CTA BUTTON */}
           <Link
             href="/contact"
-            className="nav-contact-cta type-eyebrow"
-            style={{
-              position: 'relative',
-              overflow: 'hidden',
-              display: 'inline-block',
-              fontFamily: 'var(--font-body)',
-              fontSize: '11px',
-              letterSpacing: '0.14em',
-              fontWeight: 600,
-              textTransform: 'uppercase',
-              color: '#FFFFFF',
-              textDecoration: 'none',
-              padding: '10px 24px',
-              background: 'rgba(255,255,255,0.15)',
-              border: '1px solid rgba(255,255,255,0.35)',
-              borderRadius: '2px',
-              transition: 'all 0.3s var(--ease-embassy)',
-              animation: 'cta-pulse 2.5s infinite',
-            } as React.CSSProperties}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = 'rgba(255,255,255,0.25)';
-              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.8)';
-              e.currentTarget.style.animation = 'none'; // Pause pulse on hover
-              e.currentTarget.style.transform = 'scale(1.02)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = 'rgba(255,255,255,0.15)';
-              e.currentTarget.style.borderColor = 'rgba(255,255,255,0.35)';
-              e.currentTarget.style.animation = 'cta-pulse 2.5s infinite';
-              e.currentTarget.style.transform = 'scale(1)';
-            }}
+            className="nav-contact-cta glass-btn glass-btn--sm"
+            data-tone="light"
           >
-            <span style={{ position: 'relative', zIndex: 2 }}>Contact Us</span>
-            <span className="cta-shimmer" />
+            Contact Us
           </Link>
         </div>
 

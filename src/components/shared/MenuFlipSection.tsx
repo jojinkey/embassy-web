@@ -219,7 +219,7 @@ export default function MenuFlipSection({ variant, extra }: MenuFlipSectionProps
       {/* Homepage CTA */}
       {isHomepage && (
         <div className="mfs-cta-row">
-          <Link href="/menu" className="mfs-cta-link">
+          <Link href="/menu" className="mfs-cta-link glass-btn" data-tone="light">
             <span>Explore the Full Menu</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M5 12h14M13 6l6 6-6 6" />

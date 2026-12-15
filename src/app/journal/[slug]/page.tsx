@@ -184,13 +184,8 @@ export default async function BlogPostPage({ params }: Props) {
           <div style={{ textAlign: 'center' }}>
             <Link
               href="/journal"
-              className="luxury-btn-red type-button"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '14px 32px',
-              }}
+              className="glass-btn"
+              data-tone="light"
             >
               &larr; Back to Blogs
             </Link>

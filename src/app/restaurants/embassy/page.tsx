@@ -146,8 +146,8 @@ export default function EmbassyRestaurantPage() {
               outlasted every trend, and three rooms across Delhi and Gurugram.
             </p>
             <div className="rest-hero-actions">
-              <a href="#rooms" className="luxury-btn-red type-button">Reserve a Table</a>
-              <a href="tel:+911123416434" className="luxury-btn-white type-button">
+              <a href="#rooms" className="glass-btn" data-tone="clear">Reserve a Table</a>
+              <a href="tel:+911123416434" className="glass-btn" data-tone="clear">
                 Call Connaught Place
               </a>
             </div>
@@ -252,11 +252,11 @@ export default function EmbassyRestaurantPage() {
                   </div>
 
                   {o.reserveUrl ? (
-                    <a href={o.reserveUrl} className="luxury-btn-red type-button rest-room-cta">
+                    <a href={o.reserveUrl} className="glass-btn rest-room-cta" data-tone="light">
                       Reserve a Table
                     </a>
                   ) : (
-                    <a href={o.phoneHref} className="luxury-btn-red type-button rest-room-cta">
+                    <a href={o.phoneHref} className="glass-btn rest-room-cta" data-tone="light">
                       Book by Phone
                     </a>
                   )}
@@ -317,9 +317,9 @@ export default function EmbassyRestaurantPage() {
               receptions since the restaurant opened. A part of {GROUP_NAME}.
             </p>
             <div style={{ display: 'flex', gap: 'var(--space-md)', justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link href="/weddings" className="luxury-btn-white type-button">Wedding Catering</Link>
-              <Link href="/events" className="luxury-btn-white type-button">Event Catering</Link>
-              <Link href="/restaurants" className="luxury-btn-white type-button">All Our Restaurants</Link>
+              <Link href="/weddings" className="glass-btn" data-tone="light">Wedding Catering</Link>
+              <Link href="/events" className="glass-btn" data-tone="light">Event Catering</Link>
+              <Link href="/restaurants" className="glass-btn" data-tone="light">All Our Restaurants</Link>
             </div>
           </div>
         </section>

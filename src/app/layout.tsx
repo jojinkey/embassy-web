@@ -7,6 +7,7 @@ import { Cormorant_Garamond, Great_Vibes, Jost } from 'next/font/google';
 import '@/styles/variables.css';
 import '@/styles/typography.css';
 import './globals.css';
+import '@/styles/glass-button.css';
 
 import CustomCursor from '@/components/ui/CustomCursor';
 import SmoothScroll from '@/components/providers/SmoothScroll';

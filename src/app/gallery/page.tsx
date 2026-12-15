@@ -310,7 +310,7 @@ export default function GalleryPage() {
         }}>
           <div style={{
             maxWidth: '1200px', margin: '0 auto', overflowX: 'auto',
-            display: 'flex', gap: 0, scrollbarWidth: 'none',
+            display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 0, scrollbarWidth: 'none',
           }}>
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab.value;
@@ -318,17 +318,9 @@ export default function GalleryPage() {
                 <button
                   key={tab.value}
                   onClick={() => { setActiveFilter(tab.value); setVisibleCount(12); }}
-                  style={{
-                    background: 'none', border: 'none', cursor: 'pointer',
-                    padding: '18px 20px', whiteSpace: 'nowrap',
-                    fontFamily: 'var(--font-body)', fontSize: '11px',
-                    letterSpacing: '0.14em', fontWeight: isActive ? 600 : 400,
-                    textTransform: 'uppercase',
-                    color: isActive ? 'var(--color-primary)' : 'rgba(26,26,26,0.5)',
-                    borderBottom: isActive ? '2px solid var(--color-primary)' : '2px solid transparent',
-                    marginBottom: '-1px',
-                    transition: 'all 0.25s ease',
-                  }}
+                  className={`glass-btn glass-btn--sm ${isActive ? 'is-active' : ''}`}
+                  data-tone="light"
+                  style={{ margin: '12px 6px' }}
                 >
                   {tab.label}
                 </button>

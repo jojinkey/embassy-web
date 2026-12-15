@@ -33,7 +33,8 @@ export default function FloatingContactCTA() {
     <>
       <motion.button
         key={docked ? 'docked' : 'floating'}
-        className={`fcta ${docked ? 'fcta--docked' : ''}`}
+        className={`fcta glass-btn ${docked ? 'fcta--docked' : ''}`}
+        data-tone="light"
         initial={docked ? { y: -30, x: '-50%', opacity: 0 } : { y: 100, opacity: 0, scale: 0.8 }}
         animate={docked ? { y: 0, x: '-50%', opacity: 1 } : { y: 0, opacity: 1, scale: 1 }}
         transition={{
@@ -70,7 +71,7 @@ export default function FloatingContactCTA() {
           cursor: pointer;
           white-space: nowrap;
           box-shadow: 0 12px 40px rgba(201, 168, 76, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.5);
-          animation: cta-pulse-gold 2.5s infinite, shimmer-bg 6s infinite linear;
+          
         }
         .fcta:hover {
           box-shadow: 0 16px 56px rgba(201, 168, 76, 0.7), inset 0 2px 4px rgba(255, 255, 255, 0.6);
@@ -85,7 +86,7 @@ export default function FloatingContactCTA() {
           padding: 11px 26px;
           font-size: 11px;
           box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.5);
-          animation: shimmer-bg 6s infinite linear;
+          
         }
         .fcta--docked:hover {
           box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.6);
