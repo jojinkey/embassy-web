@@ -127,6 +127,18 @@
 }
 
 /* Tone: flat light or mid grounds keep a glass fill and take the deep ink label. */
+/* On the crimson bar the glass is almost pure edge: the bar shows through, the
+   white label holds 5.3:1, and the hairline is what makes it a button. */
+.glass-btn.glass-btn[data-tone='bar'] {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  color: #FFFFFF;
+}
+.glass-btn.glass-btn[data-tone='bar']::before {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.22) 38%, rgba(255, 255, 255, 0.18) 62%, rgba(255, 255, 255, 0.55) 100%);
+}
+.glass-btn.glass-btn[data-tone='bar']:hover {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.11));
+}
 .glass-btn.glass-btn[data-tone='light'] {
   background-image: linear-gradient(180deg, var(--glass-light-top), var(--glass-light-bottom));
   color: var(--glass-ink);
@@ -183,7 +195,19 @@
   .glass-btn.glass-btn {
     background-color: rgba(20, 20, 26, 0.34);
   }
-  .glass-btn.glass-btn[data-tone='light'] {
+  /* On the crimson bar the glass is almost pure edge: the bar shows through, the
+   white label holds 5.3:1, and the hairline is what makes it a button. */
+.glass-btn.glass-btn[data-tone='bar'] {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  color: #FFFFFF;
+}
+.glass-btn.glass-btn[data-tone='bar']::before {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.22) 38%, rgba(255, 255, 255, 0.18) 62%, rgba(255, 255, 255, 0.55) 100%);
+}
+.glass-btn.glass-btn[data-tone='bar']:hover {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.11));
+}
+.glass-btn.glass-btn[data-tone='light'] {
     background-color: rgba(255, 255, 255, 0.62);
   }
 }
@@ -219,13 +243,14 @@
 .glass-btn.glass-btn.is-active[data-tone='light'],
 .glass-btn.glass-btn.active[data-tone='light'] {
   color: var(--glass-ink) !important;
-  font-weight: 600;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.62));
-  box-shadow: var(--glass-shadow-contact), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  font-weight: 700;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.74));
+  box-shadow: 0 4px 14px rgba(74, 6, 15, 0.18), inset 0 2px 0 rgba(255, 255, 255, 1);
 }
 .glass-btn.glass-btn.is-active[data-tone='light']::before,
 .glass-btn.glass-btn.active[data-tone='light']::before {
-  background: linear-gradient(140deg, rgba(74, 6, 15, 0.68) 0%, rgba(74, 6, 15, 0.30) 38%, rgba(74, 6, 15, 0.26) 62%, rgba(74, 6, 15, 0.60) 100%);
+  background: linear-gradient(140deg, rgba(74, 6, 15, 0.92) 0%, rgba(74, 6, 15, 0.42) 38%, rgba(74, 6, 15, 0.38) 62%, rgba(74, 6, 15, 0.85) 100%);
+  padding: 1.5px;
 }
 
 /* Small size for tab rows and chips. Same material, same edge. */

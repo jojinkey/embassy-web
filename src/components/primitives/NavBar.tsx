@@ -177,7 +177,7 @@ export default function NavBar() {
           <Link
             href="/contact"
             className="nav-contact-cta glass-btn glass-btn--sm"
-            data-tone="light"
+            data-tone="bar"
           >
             Contact Us
           </Link>
