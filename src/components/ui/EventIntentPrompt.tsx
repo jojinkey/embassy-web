@@ -1,12 +1,21 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useScrollLock } from '@/lib/useScrollLock';
 
 export default function EventIntentPrompt() {
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
+
+  // Scoped suppression, nothing else. The restaurant pages exist to give a diner
+  // three addresses and three phone numbers, and a modal asking which catering
+  // event they need is the wrong question there and covers the very thing they
+  // came for. Every other route keeps the prompt, its timing and its styling.
+  // Revert by deleting this flag and its guard below.
+  const suppressed =
+    pathname === '/restaurants' || (pathname?.startsWith('/restaurants/') ?? false);
   useScrollLock(isOpen);
 
   useEffect(() => {
@@ -15,6 +24,7 @@ export default function EventIntentPrompt() {
       seen = sessionStorage.getItem('eventPromptDismissed') === 'true';
     } catch {}
     if (seen) return;
+    if (suppressed) return;
 
     const timer = setTimeout(() => {
       try {
@@ -24,7 +34,7 @@ export default function EventIntentPrompt() {
     }, 5000);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [suppressed]);
 
   const handleDismiss = () => {
     setIsOpen(false);
