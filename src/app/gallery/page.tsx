@@ -339,7 +339,7 @@ export default function GalleryPage() {
 
             {filtered.length === 0 ? (
               <div style={{ textAlign: 'center', padding: 'var(--space-5xl) 0' }}>
-                <p style={{ fontFamily: 'var(--font-display)', fontSize: '24px', color: 'rgba(26,26,26,0.35)' }}>
+                <p style={{ fontFamily: 'var(--font-display)', fontSize: '24px', color: 'rgba(26,26,26,0.6)' }}>
                   No items in this category yet.
                 </p>
               </div>
