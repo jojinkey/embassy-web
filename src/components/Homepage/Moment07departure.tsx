@@ -64,7 +64,7 @@ export default function Moment07Departure() {
             <div aria-label="Explore pages">
               <h3 
                 className="type-eyebrow"
-                style={{ color: 'rgba(255, 255, 255, 0.65)', marginBottom: 'var(--space-md)' } as React.CSSProperties}
+                style={{ color: 'rgba(255, 255, 255, 0.86)', marginBottom: 'var(--space-md)' } as React.CSSProperties}
               >
                 Explore
               </h3>
@@ -87,7 +87,7 @@ export default function Moment07Departure() {
             <div aria-label="Our rooms">
               <h3
                 className="type-eyebrow"
-                style={{ color: 'rgba(255, 255, 255, 0.65)', marginBottom: 'var(--space-md)' } as React.CSSProperties}
+                style={{ color: 'rgba(255, 255, 255, 0.86)', marginBottom: 'var(--space-md)' } as React.CSSProperties}
               >
                 Our Rooms
               </h3>
@@ -111,7 +111,7 @@ export default function Moment07Departure() {
             <div aria-label="The group's other rooms">
               <h3
                 className="type-eyebrow"
-                style={{ color: 'rgba(255, 255, 255, 0.65)', marginBottom: 'var(--space-md)' } as React.CSSProperties}
+                style={{ color: 'rgba(255, 255, 255, 0.86)', marginBottom: 'var(--space-md)' } as React.CSSProperties}
               >
                 The Group
               </h3>
@@ -137,7 +137,7 @@ export default function Moment07Departure() {
             <address aria-label="Contact information" style={{ fontStyle: 'normal' } as React.CSSProperties}>
               <h3 
                 className="type-eyebrow"
-                style={{ color: 'rgba(255, 255, 255, 0.65)', marginBottom: 'var(--space-md)' } as React.CSSProperties}
+                style={{ color: 'rgba(255, 255, 255, 0.86)', marginBottom: 'var(--space-md)' } as React.CSSProperties}
               >
                 Reach Us
               </h3>
