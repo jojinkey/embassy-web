@@ -27,15 +27,12 @@ const SIGNATURE_PHOTOS = [
   },
   // A different shoot from the pair above: no placemat, no props, a plate on a
   // clean surface. It gets its own row rather than sitting beside the styled set.
+  // Chana Bhatura is not here: its only photograph is 768 by 512 and cannot carry
+  // a 534px card on a retina screen, so it is named beneath with the others.
   {
     name: 'Butter Chicken',
     src: '/restaurants/signatures/butter-chicken.jpg',
     alt: 'Butter chicken in a white bowl at The Embassy',
-  },
-  {
-    name: 'Chana Bhatura',
-    src: '/restaurants/signatures/chana-bhatura.jpg',
-    alt: 'Chana bhatura at The Embassy, the bhatura on a plate beside the chana pot',
   },
 ];
 
