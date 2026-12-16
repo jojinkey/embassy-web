@@ -10,8 +10,8 @@ const HIDDEN_PATHS = ['/contact', '/book-a-tasting'];
 export default function WhatsappButton() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
-  // The footer already carries the phone number and the email, and its skyline band
-  // runs to the bottom edge, so this steps back while the footer is on screen.
+  // The footer already carries the phone number and the email, so this steps
+  // back while the footer is on screen.
   const [atFooter, setAtFooter] = useState(false);
 
   useEffect(() => {

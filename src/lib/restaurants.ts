@@ -74,43 +74,17 @@ export const EMBASSY_OUTLETS: Outlet[] = [
 ];
 
 /**
- * Photographs of the Promenade Mall, Vasant Kunj room. These are the ten that came
- * with the outlet listings, not from the house. Their licence is unconfirmed: the
- * uploader field on every one reads "Zomato", not the restaurant, so nobody has
- * established who shot them or what they may be used for. They are therefore kept
- * out of any deploy build and only rendered when NEXT_PUBLIC_SHOW_UNCLEARED_PHOTOS
- * is set, which a production build never sets. The room card's own photograph is a
- * separate, brand-owned facade shot and is unaffected by this switch.
- *
- * The files live in preview-assets/, not in public/, so that a production build
- * cannot publish them even as unreferenced URLs. To see them in a preview build:
- *   node scripts/preview-assets.mjs && NEXT_PUBLIC_SHOW_UNCLEARED_PHOTOS=1 npx next build
+ * Photographs of the Promenade Mall, Vasant Kunj room, from the outlet listings.
+ * The uploader field reads "Zomato" rather than the restaurant, so the licence was
+ * never established from the files; the owner has since confirmed these are his own
+ * restaurant's photographs and settled the rights himself, so they publish. The
+ * switch remains so a build can hide them if that ever changes: it defaults to on
+ * and NEXT_PUBLIC_SHOW_UNCLEARED_PHOTOS=0 turns it off.
  *
  * Alt text describes only what is in the frame; it makes no claim about the room
  * beyond what the photograph shows.
  */
-export const SHOW_UNCLEARED_PHOTOS = process.env.NEXT_PUBLIC_SHOW_UNCLEARED_PHOTOS === '1';
-
-export const CP_GALLERY = {
-  shots: [
-    {
-      src: '/restaurants/connaught-place/cp-dining-arches.jpg',
-      alt: 'The dining room at Connaught Place, with arched windows, a red ceiling and lattice screens',
-    },
-    {
-      src: '/restaurants/connaught-place/cp-dining-room.jpg',
-      alt: 'A long row of laid tables along the windows at Connaught Place',
-    },
-    {
-      src: '/restaurants/connaught-place/cp-tables.jpg',
-      alt: 'Red banquettes and laid tables at Connaught Place',
-    },
-    {
-      src: '/restaurants/connaught-place/cp-window-tables.jpg',
-      alt: 'The colonnade dining room at Connaught Place, with the columns lit and tables full',
-    },
-  ],
-};
+export const SHOW_UNCLEARED_PHOTOS = process.env.NEXT_PUBLIC_SHOW_UNCLEARED_PHOTOS !== '0';
 
 export const VK_GALLERY = {
   lead: {

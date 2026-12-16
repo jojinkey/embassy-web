@@ -4,7 +4,6 @@
 import React from 'react';
 import Link from 'next/link';
 import BrandMark from '../primitives/BrandMark';
-import FooterSkyline from '../shared/FooterSkyline';
 import { WHATSAPP_URL } from '@/lib/whatsapp';
 import { EMBASSY_OUTLETS, GROUP_ROOMS } from '@/lib/restaurants';
 
@@ -28,11 +27,12 @@ export default function Moment07Departure() {
           borderTop: '1px solid rgba(255, 255, 255, 0.18)',
           position: 'relative',
           zIndex: 10,
+          paddingBottom: 'var(--section-gap-desktop)',
         } as React.CSSProperties}
       >
         <div 
           className="container footer-grid"
-          style={{ padding: 'var(--space-4xl) var(--space-xl) 0' } as React.CSSProperties}
+          style={{ padding: '0 var(--space-xl)' } as React.CSSProperties}
         >
           {/* BRAND PANEL */}
           <div className="footer-brand-panel">
@@ -184,8 +184,6 @@ export default function Moment07Departure() {
           <p className="footer-base__note">New Delhi &middot; Gurugram &middot; Dehradun</p>
         </div>
 
-        {/* THE CITY THE RESTAURANT OPENED INTO — decorative band, aria-hidden */}
-        <FooterSkyline />
       </footer>
 
       {/* REACT-SAFE STYLESHEET (Handles structural layout & link interactions) */}
@@ -279,19 +277,8 @@ export default function Moment07Departure() {
               border-left: 1px solid rgba(255, 255, 255, 0.14);
               padding-left: var(--space-3xl);
             }
-
-            #moment-07-departure { padding-bottom: 0 !important; }
-            .footer-skyline {
-              position: relative;
-              z-index: 1;
-              margin-top: 0;
-              line-height: 0;
-              pointer-events: none;
-            }
             .footer-skyline { display: flex; justify-content: center; align-items: flex-end; }
-            .footer-skyline img { display: block; width: min(100%, 1680px); height: auto; }
             .footer-skyline .footer-skyline__narrow { width: 100%; height: auto; }
-            .footer-skyline .footer-skyline__wide { display: block; }
             .footer-skyline .footer-skyline__narrow { display: none; }
 
             .footer-links-grid {
@@ -357,7 +344,6 @@ export default function Moment07Departure() {
 
             @media (max-width: 700px) {
               /* fewer monuments, larger: crop to Humayun's Tomb through Jama Masjid */
-              .footer-skyline .footer-skyline__wide { display: none; }
               .footer-skyline .footer-skyline__narrow { display: block; }
             }
 

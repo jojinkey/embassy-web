@@ -5,7 +5,7 @@ import Moment07Departure from '@/components/Homepage/Moment07departure';
 import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import Link from 'next/link';
-import { EMBASSY_OUTLETS, SIGNATURES, CUISINES, RESERVE_NOTE, GROUP_NAME, SHOW_UNCLEARED_PHOTOS, VK_GALLERY, CP_GALLERY } from '@/lib/restaurants';
+import { EMBASSY_OUTLETS, SIGNATURES, CUISINES, RESERVE_NOTE, GROUP_NAME, SHOW_UNCLEARED_PHOTOS, VK_GALLERY } from '@/lib/restaurants';
 import { dims } from '@/lib/imageDimensions';
 
 /**
@@ -334,11 +334,6 @@ export default function EmbassyRestaurantPage() {
 
             {SHOW_UNCLEARED_PHOTOS && (
               <>
-                <RoomGallery
-                  eyebrow="Inside Connaught Place"
-                  heading="The room the house was built on."
-                  shots={CP_GALLERY.shots}
-                />
                 <RoomGallery
                   eyebrow="Inside Vasant Kunj"
                   heading="Forty-five covers inside, thirty-five more on the terrace."
