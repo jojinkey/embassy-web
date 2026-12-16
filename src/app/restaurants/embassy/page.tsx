@@ -26,17 +26,26 @@ const SIGNATURE_PHOTOS = [
     alt: 'Rampuri seekh kebab on a plate at The Embassy, with mint chutney and pickled onion',
   },
   // A different shoot from the pair above: no placemat, no props, a plate on a
-  // clean surface. It gets its own row rather than sitting beside the styled set.
-  // Chana Bhatura is not here: its only photograph is 768 by 512 and cannot carry
-  // a 534px card on a retina screen, so it is named beneath with the others.
-  {
-    name: 'Butter Chicken',
-    src: '/restaurants/signatures/butter-chicken.jpg',
-    alt: 'Butter chicken in a white bowl at The Embassy',
-  },
+  // clean surface. It gets its own full-width card rather than sitting beside the
+  // styled set. Chana Bhatura is not here: its only photograph is 768 by 512 and
+  // cannot carry a card this size on a retina screen, so it is named beneath.
 ];
 
-const PHOTOGRAPHED = new Set(SIGNATURE_PHOTOS.map((dish) => dish.name));
+/**
+ * The one signature photograph that belongs to its own shoot, shown full width.
+ * 3:2 is the widest ratio that holds the whole dish without upscaling: the bowl
+ * and its stand are 1480px tall in a 2400px square source, so a 16:9 frame would
+ * need 2631px of width and the stand already touches the bottom edge.
+ */
+const WIDE_SIGNATURE = {
+  name: 'Butter Chicken',
+  src: '/restaurants/signatures/butter-chicken-wide.jpg',
+  width: 1600,
+  height: 1067,
+  alt: 'Butter chicken in a white bowl on a stand at The Embassy',
+};
+
+const PHOTOGRAPHED = new Set([...SIGNATURE_PHOTOS.map((dish) => dish.name), WIDE_SIGNATURE.name]);
 
 export const metadata: Metadata = {
   title: 'The Embassy Restaurant Since 1948 | Connaught Place, Vasant Kunj, Elan Epic',
@@ -386,6 +395,17 @@ export default function EmbassyRestaurantPage() {
                   </figure>
                 ))}
               </div>
+              <figure className="rest-signature-wide">
+                <img
+                  src={WIDE_SIGNATURE.src}
+                  alt={WIDE_SIGNATURE.alt}
+                  width={WIDE_SIGNATURE.width}
+                  height={WIDE_SIGNATURE.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption className="rest-signature-name">{WIDE_SIGNATURE.name}</figcaption>
+              </figure>
               <p className="rest-signature-line">
                 Also on the card: {SIGNATURES.filter((dish) => !PHOTOGRAPHED.has(dish)).join(', ')}.
               </p>
@@ -666,6 +686,16 @@ export default function EmbassyRestaurantPage() {
           color: var(--color-text-dark);
           padding: var(--space-md) 0 var(--space-sm);
           border-bottom: 1px solid rgba(26, 26, 26, 0.12);
+        }
+        .rest-signature-wide {
+          margin: var(--space-xl) 0 0;
+        }
+        .rest-signature-wide img {
+          display: block;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 3 / 2;
+          object-fit: cover;
         }
         .rest-signature-line {
           font-family: var(--font-body);
