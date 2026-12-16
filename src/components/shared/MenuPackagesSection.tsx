@@ -55,7 +55,7 @@ export default function MenuPackagesSection() {
                   <span style={{ fontFamily: 'var(--font-body)', fontSize: '13px', color: 'var(--color-text-dark)', fontWeight: 500 }}>
                     {pkg.guestSize}
                   </span>
-                  <button type="button" onClick={() => setModalOpen(true)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}>
+                  <button className="tap-44" type="button" onClick={() => setModalOpen(true)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--color-primary)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                       View Sample &rarr;
                     </span>

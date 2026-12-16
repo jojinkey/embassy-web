@@ -437,6 +437,7 @@ function NavOverlay({
             </Link>
             {link.dropdown && (
               <button
+              className="tap-44"
                 onClick={(e) => {
                   e.stopPropagation();
                   setExpandedDropdown(expandedDropdown === link.label ? null : link.label);

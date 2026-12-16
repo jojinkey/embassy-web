@@ -194,19 +194,31 @@ export default function Moment07Departure() {
           __html: `
             .footer-grid {
               display: grid;
-              grid-template-columns: 30% minmax(0, 1fr);
-              gap: var(--space-2xl);
-              align-items: start;
+              grid-template-columns: 25% minmax(0, 1fr);
+              gap: var(--space-3xl);
+              align-items: stretch;
             }
+
+            /* the brand column holds its own height instead of floating at the top */
+            .footer-brand-panel {
+              display: flex;
+              flex-direction: column;
+              height: 100%;
+            }
+            .footer-brand-panel .type-editorial {
+              font-size: clamp(21px, 1.7vw, 26px);
+              line-height: 1.35;
+            }
+            .footer-blurb { margin-top: auto; }
 
             .footer-blurb {
               font-family: var(--font-body);
-              font-size: 13px;
-              line-height: 1.8;
-              letter-spacing: 0.04em;
-              color: rgba(255, 255, 255, 0.7);
-              margin-top: var(--space-lg);
-              max-width: 320px;
+              font-size: 14px;
+              line-height: 1.75;
+              letter-spacing: 0.03em;
+              color: rgba(255, 255, 255, 0.72);
+              padding-top: var(--space-xl);
+              max-width: 340px;
             }
 
             .footer-social {
@@ -218,7 +230,7 @@ export default function Moment07Departure() {
             .footer-sub {
               display: block;
               font-family: var(--font-body);
-              font-size: 11px;
+              font-size: 12px;
               letter-spacing: 0.06em;
               color: rgba(255, 255, 255, 0.55);
               margin-top: 2px;
@@ -226,7 +238,7 @@ export default function Moment07Departure() {
 
             .footer-address {
               font-family: var(--font-body);
-              font-size: 13px;
+              font-size: 14px;
               line-height: 1.8;
               letter-spacing: 0.06em;
               color: rgba(255, 255, 255, 0.9);
@@ -245,7 +257,7 @@ export default function Moment07Departure() {
               justify-content: space-between;
               gap: var(--space-lg);
               padding: var(--space-lg) var(--space-xl) 0;
-              margin-top: var(--space-2xl);
+              margin-top: var(--space-xl);
               border-top: 1px solid rgba(255, 255, 255, 0.14);
             }
 
@@ -272,23 +284,25 @@ export default function Moment07Departure() {
             .footer-skyline {
               position: relative;
               z-index: 1;
-              margin-top: var(--space-md);
+              margin-top: 0;
               line-height: 0;
               pointer-events: none;
             }
             .footer-skyline { display: flex; justify-content: center; align-items: flex-end; }
-            .footer-skyline img { display: block; width: auto; height: clamp(200px, 30vw, 430px); }
+            .footer-skyline img { display: block; width: min(100%, 1680px); height: auto; }
             .footer-skyline .footer-skyline__narrow { width: 100%; height: auto; }
             .footer-skyline .footer-skyline__wide { display: block; }
             .footer-skyline .footer-skyline__narrow { display: none; }
 
             .footer-links-grid {
               display: grid;
-              grid-template-columns: repeat(4, 1fr);
-              gap: var(--space-md);
+              grid-template-columns: repeat(4, minmax(0, 1fr));
+              gap: var(--space-xl);
+              align-content: start;
               overflow-wrap: break-word;
               min-width: 0;
             }
+            .footer-links-grid h3 { font-size: 12px; letter-spacing: 0.16em; margin-bottom: var(--space-lg) !important; }
 
             .footer-links-grid > * { min-width: 0; }
 
@@ -296,8 +310,9 @@ export default function Moment07Departure() {
             .footer-link {
               font-family: var(--font-body);
               font-weight: 400;
-              font-size: 13px;
-              letter-spacing: 0.06em;
+              font-size: 15px;
+              line-height: 1.9;
+              letter-spacing: 0.04em;
               text-decoration: none;
               display: inline-block;
               transition: color var(--dur-hover) var(--ease-heritage), transform var(--dur-hover) var(--ease-heritage);

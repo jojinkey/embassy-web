@@ -116,7 +116,7 @@ export default function ContactPage() {
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.12em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: '3px' }}>WhatsApp</span>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '16px', color: '#25D366', fontWeight: 500 }}>Chat with us ↗</span>
                   </a>
-                  <a href="mailto:events@embassycatering.in" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none' }}>
+                  <a href="mailto:events@embassycatering.in" className="tap-44" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none' }}>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '10px', letterSpacing: '0.12em', color: 'rgba(26,26,26,0.45)', textTransform: 'uppercase', marginBottom: '3px' }}>Email</span>
                     <span style={{ fontFamily: 'var(--font-body)', fontSize: '14px', color: 'var(--color-primary)', fontWeight: 400 }}>events@embassycatering.in</span>
                   </a>

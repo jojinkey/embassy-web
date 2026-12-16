@@ -213,7 +213,7 @@ export default function GoogleReviews({ placeId, maxReviews = 6 }: GoogleReviews
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '14px', lineHeight: '1.7', color: 'rgba(26,26,26,0.75)', margin: 0, paddingBottom: '24px' }}>
                   {displayedText}
                   {isLong && (
-                    <button
+                    <button className="tap-44"
                       onClick={() => toggleReadMore(idx)}
                       style={{
                         background: 'none',

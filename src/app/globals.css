@@ -358,3 +358,39 @@ summary:focus-visible,
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
+/* Tap targets — a hit area of at least 44px, added without moving anything.
+   Text links get padding pulled back by an equal negative margin: the text stays
+   exactly where it was and the box around it grows. Controls that paint their
+   own background use a transparent child overlay instead, so no visible box
+   changes size. Neither touches .underline-draw, which owns its own ::after. */
+.footer-link,
+.rest-room-phone,
+.rest-room-dir,
+.rest-card-link {
+  padding-top: 11px;
+  padding-bottom: 11px;
+  margin-top: -11px;
+  margin-bottom: -11px;
+}
+
+.tap-44,
+.glass-btn--sm,
+.nav-contact-cta,
+.quote-dot {
+  position: relative;
+}
+.tap-44::after,
+.glass-btn--sm::after,
+.nav-contact-cta::after,
+.quote-dot::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  background: transparent;
+  pointer-events: auto;
+}
