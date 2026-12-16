@@ -12,6 +12,7 @@ import ButtonPrimary from '@/components/primitives/ButtonPrimary';
 import ButtonSecondary from '@/components/primitives/ButtonSecondary';
 import MenuFlipSection from '@/components/shared/MenuFlipSection';
 import MenuPeek from '@/components/shared/MenuPeek';
+import { dims } from '@/lib/imageDimensions';
 
 export const metadata: Metadata = {
   title: 'Wedding Catering Delhi NCR | Premium Banquet & Live Counter Since 1948',
@@ -138,7 +139,7 @@ export default function WeddingsPage() {
                     position: 'relative',
                     zIndex: 1
                   }}>
-                    <img src={d.image} alt={d.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src={d.image} alt={d.title} {...dims(d.image)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                   
                   <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>

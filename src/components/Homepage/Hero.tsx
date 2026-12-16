@@ -159,6 +159,7 @@ export default function Hero() {
       ) : (
         <img
           src="/assets/hero-bg-poster.webp"
+          width={1920} height={1080}
           alt="The Embassy Catering Event Atmosphere"
           style={{
             position: 'absolute',

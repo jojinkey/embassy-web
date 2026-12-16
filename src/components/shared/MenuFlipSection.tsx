@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import SampleMenuCard from './SampleMenuCard';
 import { FEATURED_STATIONS, ALL_STATIONS, type MenuStation } from '@/data/menuStations';
+import { dims } from '@/lib/imageDimensions';
 
 interface MenuFlipSectionProps {
   variant: 'homepage' | 'full';
@@ -52,6 +53,7 @@ function FlipCard({ station, index }: { station: MenuStation; index: number }) {
           {/* Background Image */}
           <img
             src={station.image}
+            {...dims(station.image)}
             alt={station.name}
             className="mfs-front-bg"
             loading="lazy"

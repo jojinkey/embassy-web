@@ -188,7 +188,7 @@ export default function GoogleReviews({ placeId, maxReviews = 6 }: GoogleReviews
                       <img 
                         src={review.profile_photo_url} 
                         alt={review.author_name} 
-                        style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover' }}
+                        width={32} height={32} style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover' }}
                       />
                     ) : (
                       <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(177,18,38,0.1)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 600 }}>

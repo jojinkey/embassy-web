@@ -10,6 +10,7 @@ import WhatsappButton from '@/components/ui/WhatsappButton';
 import TrustedByMarquee from '@/components/Homepage/TrustedByMarquee';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import ButtonPrimary from '@/components/primitives/ButtonPrimary';
+import { dims } from '@/lib/imageDimensions';
 
 export const metadata: Metadata = {
   title: 'Corporate & Diplomatic Event Catering Delhi | Embassy Since 1948',
@@ -138,7 +139,7 @@ export default function EventsPage() {
                     position: 'relative',
                     zIndex: 1
                   }}>
-                    <img src={e.image} alt={e.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src={e.image} alt={e.title} {...dims(e.image)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
 
                   <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>

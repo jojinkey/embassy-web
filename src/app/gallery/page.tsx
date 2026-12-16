@@ -254,6 +254,7 @@ export default function GalleryPage() {
         {/* BACKGROUND IMAGE */}
         <img
           src="/assets/event-gala.png"
+          width={1024} height={1024}
           alt="Gallery Background"
           style={{
             position: 'absolute',

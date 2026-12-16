@@ -7,6 +7,7 @@ import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import ButtonPrimary from '@/components/primitives/ButtonPrimary';
 import Link from 'next/link';
 import { EMBASSY_OUTLETS, GROUP_ROOMS, GROUP_NAME } from '@/lib/restaurants';
+import { dims } from '@/lib/imageDimensions';
 
 export const metadata: Metadata = {
   title: 'Our Restaurants | The Embassy Since 1948 — Connaught Place, Vasant Kunj, Elan Epic',
@@ -168,7 +169,7 @@ export default function RestaurantsPage() {
                 <article key={o.id} className="rest-card">
                   <div className="rest-card-photo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={o.photo} alt={o.photoAlt} loading="lazy" />
+                    <img src={o.photo} alt={o.photoAlt} {...dims(o.photo)} loading="lazy" />
                   </div>
                   <p className="type-eyebrow" style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>
                     The Embassy · {o.eyebrow}
@@ -204,11 +205,11 @@ export default function RestaurantsPage() {
                 >
                   <div className="rest-card-photo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={r.image} alt={r.imageAlt} loading="lazy" />
+                    <img src={r.image} alt={r.imageAlt} {...dims(r.image)} loading="lazy" />
                   </div>
                   <span className="rest-lockup">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={r.logo} alt="" loading="lazy" />
+                    <img src={r.logo} alt="" {...dims(r.logo)} loading="lazy" />
                   </span>
                   <p className="type-eyebrow rest-card-eyebrow">{r.location}</p>
                   <h3 className="type-h3 rest-card-name">{r.name}</h3>

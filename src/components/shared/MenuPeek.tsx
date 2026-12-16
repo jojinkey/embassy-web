@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import SampleMenuModal from './SampleMenuModal';
 import { warmSampleMenu } from '@/lib/sampleMenu';
+import { dims } from '@/lib/imageDimensions';
 
 const PAGES = [
   { src: '/menu/preview-coast-of-malabar.jpg', alt: 'Coast of Malabar menu page', rot: -7, y: 18 },
@@ -30,7 +31,7 @@ export default function MenuPeek() {
               aria-label="Preview and download the sample menu"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.src} alt={p.alt} loading="lazy" />
+              <img src={p.src} alt={p.alt} {...dims(p.src)} loading="lazy" />
             </button>
           ))}
         </div>

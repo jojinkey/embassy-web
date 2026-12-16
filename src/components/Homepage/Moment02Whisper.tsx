@@ -139,6 +139,7 @@ export default function Moment02Whisper() {
           >
             <img
               src="/assets/legacy-hero.webp"
+              width={1200} height={1600}
               alt="Connaught Place circa 1948"
               loading="lazy"
               style={{

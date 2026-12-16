@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { dims } from '@/lib/imageDimensions';
 
 const logos = [
   { src: '/logos/world-bank.jpg', alt: 'World Bank' },
@@ -108,6 +109,7 @@ export default function TrustedByMarquee() {
               >
                 <img
                   src={logo.src}
+                  {...dims(logo.src)}
                   alt={logo.alt}
                   style={{
                     width: '100%',

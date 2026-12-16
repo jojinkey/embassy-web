@@ -62,6 +62,7 @@ export default function BrandMark({
     >
       <img
         src="/assets/embassy-logo-transparent.png"
+        width={1354} height={1161}
         alt="The Embassy Catering"
         style={{
           width: '100%',

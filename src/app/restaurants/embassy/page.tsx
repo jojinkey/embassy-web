@@ -6,6 +6,7 @@ import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import Link from 'next/link';
 import { EMBASSY_OUTLETS, SIGNATURES, CUISINES, RESERVE_NOTE, GROUP_NAME, SHOW_UNCLEARED_PHOTOS, VK_GALLERY, CP_GALLERY } from '@/lib/restaurants';
+import { dims } from '@/lib/imageDimensions';
 
 /**
  * The signatures that have photography, and only those whose picture and name
@@ -282,7 +283,7 @@ export default function EmbassyRestaurantPage() {
                   {o.photo ? (
                     <div className="rest-room-photo">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={o.photo} alt={o.photoAlt} loading="lazy" />
+                      <img src={o.photo} alt={o.photoAlt} {...dims(o.photo)} loading="lazy" />
                     </div>
                   ) : (
                     <div className="rest-room-seal" aria-hidden="true">

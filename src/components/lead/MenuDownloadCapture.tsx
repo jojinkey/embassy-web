@@ -8,6 +8,7 @@ import {
   triggerMenuDownload,
   warmSampleMenu,
 } from '@/lib/sampleMenu';
+import { dims } from '@/lib/imageDimensions';
 
 export default function MenuDownloadCapture() {
   const [submitted, setSubmitted] = useState(false);
@@ -148,7 +149,7 @@ export default function MenuDownloadCapture() {
             className="mpk-page"
             style={{ ['--rot' as string]: `${p.rot}deg`, ['--y' as string]: `${p.y}px`, zIndex: i === 1 ? 2 : 1 }}
           >
-            <img src={p.src} alt="Menu preview" loading="lazy" />
+            <img src={p.src} alt="Menu preview" {...dims(p.src)} loading="lazy" />
           </div>
         ))}
       </div>

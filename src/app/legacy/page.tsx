@@ -6,6 +6,7 @@ import WhatsappButton from '@/components/ui/WhatsappButton';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import ButtonPrimary from '@/components/primitives/ButtonPrimary';
 import TrustedByMarquee from '@/components/Homepage/TrustedByMarquee';
+import { dims } from '@/lib/imageDimensions';
 
 export const metadata: Metadata = {
   title: 'About Us | The Embassy Catering — Since 1948 — 75+ Years of Heritage',
@@ -143,11 +144,11 @@ export default function LegacyPage() {
             <div className="heritage-photos" style={{ position: 'sticky', top: '120px' }}>
               <figure className="heritage-photo heritage-photo--a">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/about/heritage-1.jpg" alt="Archive photograph of The Embassy restaurant dining room" loading="lazy" />
+                <img src="/about/heritage-1.jpg" width={442} height={575} alt="Archive photograph of The Embassy restaurant dining room" loading="lazy" />
               </figure>
               <figure className="heritage-photo heritage-photo--b">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/about/heritage-2.jpg" alt="Archive photograph of guests dining at The Embassy" loading="lazy" />
+                <img src="/about/heritage-2.jpg" width={478} height={565} alt="Archive photograph of guests dining at The Embassy" loading="lazy" />
               </figure>
             </div>
           </div>
@@ -169,12 +170,12 @@ export default function LegacyPage() {
                 <article key={r.image} className={`restaurant-card${r.wide ? ' restaurant-card--wide' : ''}`}>
                   <div className="restaurant-logo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={r.logo} alt={`${r.name} logo`} loading="lazy" />
+                    <img src={r.logo} alt={`${r.name} logo`} {...dims(r.logo)} loading="lazy" />
                   </div>
                   <p className="restaurant-location">{r.location}</p>
                   <div className="restaurant-photo">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={r.image} alt={`${r.name}, ${r.location}`} loading="lazy" />
+                    <img src={r.image} alt={`${r.name}, ${r.location}`} {...dims(r.image)} loading="lazy" />
                   </div>
                   <p className="restaurant-desc">{r.desc}</p>
                 </article>

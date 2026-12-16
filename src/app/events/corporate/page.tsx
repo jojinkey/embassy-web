@@ -10,6 +10,7 @@ import WhatsappButton from '@/components/ui/WhatsappButton';
 import TrustedByMarquee from '@/components/Homepage/TrustedByMarquee';
 import ScriptEyebrow from '@/components/primitives/ScriptEyebrow';
 import ButtonPrimary from '@/components/primitives/ButtonPrimary';
+import { dims } from '@/lib/imageDimensions';
 
 export const metadata: Metadata = {
   title: 'Corporate Event Catering Delhi | Embassy Since 1948',
@@ -121,7 +122,7 @@ export default function CorporateEventsPage() {
                 <div key={e.title} className="event-card" style={{ padding: 'var(--space-xl)', background: '#FFFDF9', borderRadius: '0px', border: 'var(--border-luxury-gold)', display: 'flex', flexDirection: 'column', position: 'relative' }}>
                   <div style={{ position: 'absolute', inset: '4px', border: '1px solid rgba(201, 168, 76, 0.12)', pointerEvents: 'none' }} />
                   <div style={{ width: '100%', aspectRatio: '16/10', overflow: 'hidden', border: '1px solid rgba(201, 168, 76, 0.18)', marginBottom: 'var(--space-lg)', position: 'relative', zIndex: 1 }}>
-                    <img src={e.image} alt={e.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src={e.image} alt={e.title} {...dims(e.image)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                   <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
                     <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(16px, 1.4vw, 20px)', fontWeight: 600, color: 'var(--color-text-dark)', marginBottom: '8px', lineHeight: 1.3 }}>

@@ -112,6 +112,7 @@ export default function Moment03Mastery() {
             ) : (
               <img
                 src="/assets/chef-plating-poster.webp"
+                width={720} height={1280}
                 alt="Embassy chef plating a dish — craftsmanship at the kitchen"
                 loading="lazy"
                 style={{
