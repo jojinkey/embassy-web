@@ -106,6 +106,9 @@ export default function NavBar() {
           href="/"
           aria-label="Home"
           style={{
+            // without this the anchor keeps the browser's default link blue, which
+            // is also the colour its keyboard focus ring takes
+            color: 'inherit',
             position: 'absolute',
             top: '50%',
             left: logoSettled ? '18px' : '50%',
