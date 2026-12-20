@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import LeadCaptureModal from './LeadCaptureModal';
@@ -9,6 +10,10 @@ export default function FloatingContactCTA() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [docked, setDocked] = useState(false);
   const pathname = usePathname();
+  const onRestaurants =
+    pathname === '/restaurants' || (pathname?.startsWith('/restaurants/') ?? false);
+  // Always shown on the restaurant pages, so the way back to Catering is in reach.
+  const showSwitch = docked || onRestaurants;
 
   useEffect(() => {
     const update = () => setDocked(window.scrollY > window.innerHeight * 0.85);
@@ -22,27 +27,39 @@ export default function FloatingContactCTA() {
   }, [pathname]);
 
   useEffect(() => {
-    if (docked) document.body.dataset.ctaDocked = 'true';
+    if (showSwitch) document.body.dataset.ctaDocked = 'true';
     else delete document.body.dataset.ctaDocked;
     return () => {
       delete document.body.dataset.ctaDocked;
     };
-  }, [docked]);
+  }, [showSwitch]);
 
   return (
     <>
+      {showSwitch && (
+        <motion.nav
+          className="brand-switch"
+          aria-label="Switch between Catering and Our Legacy"
+          initial={{ y: -30, x: '-50%', opacity: 0 }}
+          animate={{ y: 0, x: '-50%', opacity: 1 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+        >
+          <span className="brand-switch-thumb" data-side={onRestaurants ? 'right' : 'left'} aria-hidden="true" />
+          <Link href="/" className="brand-switch-option" aria-current={!onRestaurants ? 'true' : undefined}>
+            Catering
+          </Link>
+          <Link href="/restaurants" className="brand-switch-option" aria-current={onRestaurants ? 'true' : undefined}>
+            Our Legacy
+          </Link>
+        </motion.nav>
+      )}
+
       <motion.button
-        key={docked ? 'docked' : 'floating'}
-        className={`fcta glass-btn ${docked ? 'fcta--docked' : ''}`}
-        data-tone={docked ? 'bar' : 'light'}
-        initial={docked ? { y: -30, x: '-50%', opacity: 0 } : { y: 100, opacity: 0, scale: 0.8 }}
-        animate={docked ? { y: 0, x: '-50%', opacity: 1 } : { y: 0, opacity: 1, scale: 1 }}
-        transition={{
-          type: 'spring',
-          stiffness: 260,
-          damping: 22,
-          delay: docked ? 0 : 1.5,
-        }}
+        className="fcta glass-btn"
+        data-tone="light"
+        initial={{ y: 100, opacity: 0, scale: 0.8 }}
+        animate={{ y: 0, opacity: 1, scale: 1 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 22, delay: 1.5 }}
         onClick={() => setIsModalOpen(true)}
         aria-label="Get in touch with us"
       >
@@ -86,19 +103,62 @@ export default function FloatingContactCTA() {
         .fcta.fcta[data-tone='light'] {
           background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.74));
         }
-        .fcta.fcta--docked {
+        .brand-switch {
+          position: fixed;
           top: 20px;
-          bottom: auto;
-          right: auto;
           left: 50%;
-          z-index: 250;
-          padding: 11px 26px;
-          font-size: 11px;
-          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.5);
-          
+          z-index: 205;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          padding: 4px;
+          border-radius: 999px;
+          background: rgba(60, 4, 10, 0.55);
+          border: 1px solid rgba(255, 255, 255, 0.28);
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
         }
-        .fcta--docked:hover {
-          box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+        .brand-switch-thumb {
+          position: absolute;
+          top: 4px;
+          bottom: 4px;
+          left: 4px;
+          width: calc(50% - 4px);
+          border-radius: 999px;
+          background: #fff;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+          transition: transform 0.45s var(--ease-embassy);
+        }
+        .brand-switch-thumb[data-side='right'] { transform: translateX(100%); }
+        .brand-switch-option {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 34px;
+          padding: 0 20px;
+          border-radius: 999px;
+          font-family: var(--font-body);
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          text-decoration: none;
+          white-space: nowrap;
+          color: #fff;
+          transition: color 0.3s ease;
+        }
+        .brand-switch-option[aria-current='true'] { color: var(--color-primary); }
+        .brand-switch-option:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 1px; }
+        /* Not enough room beside the nav links: sit just under the header instead. */
+        @media (min-width: 900px) and (max-width: 1399px) {
+          .brand-switch { top: 92px; }
+        }
+        @media (max-width: 899px) {
+          .brand-switch { top: 86px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .brand-switch-thumb { transition: none; }
         }
 
         @keyframes shimmer-bg {
@@ -119,7 +179,6 @@ export default function FloatingContactCTA() {
         .fcta.fcta[data-tone='light'] {
           background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.74));
         }
-        .fcta.fcta--docked { top: 19px; bottom: auto; right: auto; padding: 9px 18px; font-size: 10px; letter-spacing: 0.14em; }
         }
       `}} />
     </>

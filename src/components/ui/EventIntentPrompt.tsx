@@ -6,6 +6,7 @@ import { useScrollLock } from '@/lib/useScrollLock';
 
 export default function EventIntentPrompt() {
   const [isOpen, setIsOpen] = useState(false);
+  const [step, setStep] = useState<'intent' | 'event'>('intent');
   const router = useRouter();
   const pathname = usePathname();
 
@@ -31,7 +32,7 @@ export default function EventIntentPrompt() {
         sessionStorage.setItem('eventPromptDismissed', 'true');
       } catch {}
       setIsOpen(true);
-    }, 5000);
+    }, 10000);
 
     return () => clearTimeout(timer);
   }, [suppressed]);
@@ -92,10 +93,31 @@ export default function EventIntentPrompt() {
           Welcome to Embassy
         </p>
         <h2 className="type-display" style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', color: 'var(--color-text-dark)', marginBottom: '3rem', lineHeight: 1.1 }}>
-          Which event can <br />
-          <span style={{ color: 'var(--color-primary)', fontStyle: 'italic' }}>Embassy cater for you?</span>
+          {step === 'intent' ? 'How can' : 'Which event can'} <br />
+          <span style={{ color: 'var(--color-primary)', fontStyle: 'italic' }}>
+            {step === 'intent' ? 'Embassy host you?' : 'Embassy cater for you?'}
+          </span>
         </h2>
 
+        {step === 'intent' ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <button
+            className="glass-btn" data-tone="light"
+            onClick={() => handleNavigate('/restaurants/embassy#rooms')}
+            style={{ width: '100%', padding: '1.2rem', justifyContent: 'center', fontSize: '1.1rem', whiteSpace: 'normal' }}
+          >
+            Book a Table at Our Legacy Outlet
+          </button>
+
+          <button
+            className="glass-btn" data-tone="light"
+            onClick={() => setStep('event')}
+            style={{ width: '100%', padding: '1.2rem', justifyContent: 'center', fontSize: '1.1rem', whiteSpace: 'normal' }}
+          >
+            I want my special occasion catered by Embassy
+          </button>
+        </div>
+        ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <button
             className="glass-btn" data-tone="light"
@@ -129,6 +151,7 @@ export default function EventIntentPrompt() {
             Custom
           </button>
         </div>
+        )}
 
         <div style={{ marginTop: '2rem' }}>
           <button
